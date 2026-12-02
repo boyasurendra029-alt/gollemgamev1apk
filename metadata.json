@@ -1,0 +1,6 @@
+{
+  "name": "1 Sub = Golem",
+  "description": "Minecraft-style 3D Golem vs Fighter arena game with pulsing crater floor, pumpkin spawning, and endless golem battles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
