@@ -31,19 +31,19 @@
       left: 50%;
       top: 50%;
       width: 720px;
-      height: 1602px;
+      height: 1280px;
       background: #000000;
       overflow: hidden;
       transform-origin: center center;
-      transform: translate(-50%, -50%) scale(0.45);
+      transform: translate(-50%, -50%) scale(0.5);
       cursor: pointer;
     }
     #viewport {
       position: absolute;
       left: 0;
-      top: 327px;
+      top: 138px;
       width: 720px;
-      height: 890px;
+      height: 1142px;
       overflow: hidden;
       background: #6d98f0;
     }
@@ -52,7 +52,7 @@
       left: 0;
       top: 0;
       width: 720px;
-      height: 890px;
+      height: 1142px;
       display: block;
     }
     #hudCanvas {
@@ -60,88 +60,19 @@
       left: 0;
       top: 0;
       width: 720px;
-      height: 890px;
+      height: 1142px;
       display: block;
       pointer-events: none;
     }
     #bannerCanvas {
       position: absolute;
       left: 0;
-      top: 230px;
+      top: 26px;
       width: 720px;
       height: 150px;
       display: block;
       pointer-events: none;
       z-index: 10;
-    }
-    #controlsBar {
-      position: absolute;
-      left: 50%;
-      top: 1252px;
-      transform: translateX(-50%);
-      z-index: 20;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-      width: 680px;
-    }
-    #controlsRow {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .gameBtn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 22px;
-      background: #18181b;
-      color: #ffffff;
-      border: 3px solid #ffd21c;
-      border-radius: 6px;
-      font-family: monospace;
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      cursor: pointer;
-      box-shadow: 0 4px 0 #7a5f00;
-      transition: transform 0.08s ease, background 0.12s ease;
-    }
-    .gameBtn:hover {
-      background: #26262b;
-    }
-    .gameBtn:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #7a5f00;
-    }
-    .gameBtn.povBtn {
-      border-color: #38bdf8;
-      box-shadow: 0 4px 0 #0c4a6e;
-    }
-    .gameBtn.povBtn:active {
-      box-shadow: 0 1px 0 #0c4a6e;
-    }
-    .gameBtn svg {
-      width: 22px;
-      height: 22px;
-      flex-shrink: 0;
-    }
-    #arenaStats {
-      color: #b4b8c2;
-      font-family: monospace;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      text-align: center;
-    }
-    #arenaHint {
-      color: #6e7380;
-      font-family: monospace;
-      font-size: 16px;
-      text-align: center;
     }
   </style>
   <script id="threeCdn" src="/three.min.js"></script>
@@ -149,34 +80,10 @@
 <body>
   <div id="stage">
     <div id="viewport">
-      <canvas id="glCanvas" width="720" height="890"></canvas>
-      <canvas id="hudCanvas" width="720" height="890"></canvas>
+      <canvas id="glCanvas" width="720" height="1142"></canvas>
+      <canvas id="hudCanvas" width="720" height="1142"></canvas>
     </div>
     <canvas id="bannerCanvas" width="720" height="150"></canvas>
-    <div id="controlsBar">
-      <div id="controlsRow">
-        <button id="povBtn" class="gameBtn povBtn" type="button" aria-label="Toggle camera POV mode">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="square" stroke-linejoin="miter">
-            <circle cx="12" cy="12" r="3" />
-            <path d="M3 12a9 9 0 0 1 15.5-6.3" />
-            <path d="M18.5 2.5v3.5h-3.5" />
-            <path d="M21 12a9 9 0 0 1-15.5 6.3" />
-            <path d="M5.5 21.5V18h3.5" />
-          </svg>
-          <span id="povBtnLabel">POV: Cinema Fight</span>
-        </button>
-        <button id="downloadBtn" class="gameBtn" type="button" aria-label="Download game as one HTML file">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter">
-            <path d="M12 3v12" />
-            <path d="M7 10l5 5 5-5" />
-            <path d="M4 20h16" />
-          </svg>
-          <span id="downloadBtnLabel">Download Game (.html)</span>
-        </button>
-      </div>
-      <div id="arenaStats">Golem #1/100 • Boss #1/12 (Zombie Boss) • KOs: 0</div>
-      <div id="arenaHint">Tap / Space: Power Strike Boss • Drag: Pan Fight View</div>
-    </div>
   </div>
 
   <script id="gameScript">
@@ -184,18 +91,17 @@
     'use strict';
 
     // =========================================================================
-    // 1. STAGE SCALING (720x1602 portrait, fit window, pure black background)
+    // 1. STAGE SCALING (True 9:16 720x1280, full left-to-right edge touch!)
     // =========================================================================
     const STAGE_W = 720;
-    const STAGE_H = 1602;
+    const STAGE_H = 1280;
     const VP_W = 720;
-    const VP_H = 890;
+    const VP_H = 1142;
 
     const stageEl = document.getElementById('stage');
     const glCanvas = document.getElementById('glCanvas');
     const hudCanvas = document.getElementById('hudCanvas');
     const bannerCanvas = document.getElementById('bannerCanvas');
-    const arenaStatsEl = document.getElementById('arenaStats');
     const hudCtx = hudCanvas.getContext('2d');
     const bannerCtx = bannerCanvas.getContext('2d');
 
@@ -208,7 +114,11 @@
       if (w === lastFitW && h === lastFitH) return;
       lastFitW = w;
       lastFitH = h;
-      const scale = Math.max(0.08, Math.min(w / STAGE_W, h / STAGE_H));
+      // In 9:16 and portrait viewports (w/h <= 0.64), always touch left & right edges with 0 empty space!
+      const aspect = w / h;
+      const scale = aspect <= 0.64
+        ? Math.max(0.08, w / STAGE_W)
+        : Math.max(0.08, Math.min(w / STAGE_W, h / STAGE_H));
       stageEl.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
     }
     fitStage();
@@ -662,16 +572,16 @@
     // Opening order immediately showcases block-based HP variety (Oak 10 -> Glass 4 -> Diamond 38 -> Stone 15 -> TNT 8 -> Gold 26...)
     // -------------------------------------------------------------------------
     const GOLEM_CATALOG = [
-      // 1-12: Iconic Showcase Opener (huge contrast between fragile & mythic!)
-      ['Oak Log Golem',            10, 11, 'log',        '#6d5232', '#4c381f', '#b28d57', 0x000000, 1.00],
+      // 1-12: Iconic Showcase Opener (Iron Golem 2.7m -> Mini Copper Golem 0.98m -> Glass -> Diamond -> Oak -> TNT -> Gold...)
+      ['Iron Golem',               25, 22, 'metal',      '#dcdce0', '#a6a4a0', '#f6f4f0', 0x000000, 1.00],
+      ['Copper Golem',             12, 14, 'metal',      '#d27048', '#8e4426', '#f2a47e', 0x000000, 1.00],
       ['Glass Golem',               4,  6, 'glass',      '#cdeef8', '#7fb9cc', '#ffffff', 0x000000, 0.76],
       ['Diamond Golem',            38, 30, 'gem',        '#3ee6df', '#1aa8a6', '#b8fffb', 0x0d3638, 1.00],
-      ['Smooth Stone Golem',       15, 14, 'smooth',     '#9ea2a6', '#7b7f84', '#c5c9cd', 0x000000, 1.00],
+      ['Oak Log Golem',            10, 11, 'log',        '#6d5232', '#4c381f', '#b28d57', 0x000000, 1.00],
       ['TNT Golem',                 8, 28, 'tnt',        '#d43222', '#9c1c12', '#f2f2f2', 0x180404, 1.00],
       ['Gold Golem',               26, 22, 'metal',      '#f4cc2e', '#b98912', '#fff49c', 0x1e1500, 1.00],
-      ['Sandstone Golem',          13, 13, 'sand',       '#dfd39f', '#c2b27c', '#f2e8bd', 0x000000, 1.00],
+      ['Smooth Stone Golem',       15, 14, 'smooth',     '#9ea2a6', '#7b7f84', '#c5c9cd', 0x000000, 1.00],
       ['Emerald Golem',            33, 27, 'gem',        '#22d864', '#108e3e', '#a8ffca', 0x083016, 1.00],
-      ['Ice Golem',                 6,  8, 'ice',        '#96ccff', '#62a2e8', '#e6f6ff', 0x081828, 0.80],
       ['Obsidian Golem',           44, 34, 'obsidian',   '#140f20', '#27173d', '#4b2d70', 0x0d0618, 1.00],
       ['Sea Lantern Golem',        20, 18, 'lantern',    '#b8ece2', '#64a296', '#ebfffb', 0x264844, 1.00],
       ['Netherite Golem',          48, 38, 'metal',      '#3d383c', '#221e22', '#6e646a', 0x0c090e, 1.00],
@@ -751,8 +661,8 @@
       ['Coal Block Golem',         19, 18, 'cobble',     '#1e1e20', '#0e0e10', '#38383c', 0x000000, 1.00],
       ['Quartz Golem',             21, 19, 'smooth',     '#ece8de', '#c8c2b4', '#ffffff', 0x000000, 1.00],
       ['Chiseled Quartz Golem',    22, 19, 'metal',      '#e8e4da', '#beb8aa', '#ffffff', 0x000000, 1.00],
-      ['Copper Block Golem',       21, 19, 'metal',      '#c86c48', '#8e4428', '#ee9c76', 0x000000, 1.00],
-      ['Oxidized Copper Golem',    22, 20, 'metal',      '#52a486', '#326e58', '#84d6b8', 0x000000, 1.00],
+      ['Sandstone Golem',          13, 13, 'sand',       '#dfd39f', '#c2b27c', '#f2e8bd', 0x000000, 1.00],
+      ['Oxidized Copper Golem',    14, 15, 'metal',      '#52a486', '#326e58', '#84d6b8', 0x000000, 1.00],
       ['Redstone Block Golem',     22, 21, 'gem',        '#dc2418', '#8e0e08', '#ff7a64', 0x340604, 1.00],
       ['Sculk Golem',              23, 21, 'mottled',    '#0c242c', '#06141a', '#24d4dc', 0x062c34, 1.00],
       ['Lapis Block Golem',        24, 21, 'gem',        '#2654c4', '#143082', '#6492ff', 0x081434, 1.00],
@@ -760,12 +670,12 @@
       ['Amethyst Golem',           25, 22, 'crystal',    '#8a56cc', '#5a2e98', '#d6a4ff', 0x1b0b30, 1.00],
 
       // 86-100: High-Tier Ores, Metals, Precious Gems & Mythic Blocks (20-50 hearts)
-      ['Copper Ore Golem',         20, 18, 'ore',        '#828488', '#d8764c', '#58b494', 0x000000, 1.00],
+      ['Copper Ore Golem',         14, 15, 'ore',        '#828488', '#d8764c', '#58b494', 0x000000, 1.00],
       ['Iron Ore Golem',           20, 18, 'ore',        '#828488', '#d6b498', '#f2dcc4', 0x000000, 1.00],
       ['Gold Ore Golem',           21, 19, 'ore',        '#828488', '#f2c628', '#fff296', 0x000000, 1.00],
       ['Redstone Ore Golem',       21, 19, 'ore',        '#828488', '#e22618', '#ff7264', 0x200404, 1.00],
       ['Lapis Ore Golem',          22, 20, 'ore',        '#828488', '#2452c8', '#6898ff', 0x000000, 1.00],
-      ['Iron Block Golem',         25, 22, 'metal',      '#dcdce0', '#a2a4aa', '#ffffff', 0x000000, 1.00],
+      ['Ice Golem',                 6,  8, 'ice',        '#96ccff', '#62a2e8', '#e6f6ff', 0x081828, 0.80],
       ['Raw Iron Golem',           22, 20, 'mottled',    '#b89a82', '#826854', '#e4cbb4', 0x000000, 1.00],
       ['Raw Gold Golem',           23, 21, 'mottled',    '#e2b42a', '#a47812', '#ffe678', 0x000000, 1.00],
       ['Emerald Ore Golem',        28, 24, 'ore',        '#7a7c80', '#24d460', '#96ffc0', 0x062010, 1.00],
@@ -787,9 +697,10 @@
 
       const entry = GOLEM_CATALOG[idx];
       const [name, rawHearts, rawAtk, pattern, c1, c2, c3, emissive, opacity] = entry;
-      // Balanced durability: fragile Glass (8♥) survives several blows, while Diamond (47♥) & Bedrock (60♥) feel legendary!
-      const hearts = Math.min(60, Math.round(rawHearts * 1.15 + 3));
-      const atk = Math.max(3, Math.round(rawAtk * 0.42));
+      // Block-true hearts: Glass = 4♥ -> Wood = 7-8♥ -> Stone = 10♥ -> Iron = 16♥ -> Diamond = 23♥ -> Obsidian = 27♥ -> Bedrock = 30♥!
+      const hearts = Math.max(4, Math.min(30, Math.round(4 + ((rawHearts - 4) / 46) * 26)));
+      // Balanced raid damage: Glass = 1 -> Wood = 2 -> Iron = 4 -> Diamond = 5 -> Bedrock = 7
+      const atk = Math.max(1, Math.min(7, Math.round(1 + ((rawAtk - 6) / 36) * 6)));
       const seed = 1000 + idx * 73;
       const sideCanvas = drawBlockPattern(pattern, c1, c2, c3, seed, false);
       const topCanvas = drawBlockPattern(pattern, c1, c2, c3, seed, true);
@@ -904,379 +815,254 @@
     }
 
     // =========================================================================
-    // 6. 12 TOWERING BOSSES (3.8 - 4.3 blocks tall, BIGGER THAN EVERY GOLEM!)
-    //    Includes Zombie Boss, Peter Boss, Spidey Boss + 9 more distinct titans!
+    // 6. THE 6 COLOSSAL RAID BOSSES FROM UPLOADED LINEUP (~5.0 - 5.5 BLOCKS TALL!)
+    //    1. Abyssal Sculk Warden Titan  2. Void Ender Dragon Titan  3. Inferno Magma Colossus
+    //    4. Frost Lich King Titan       5. Crimson Halo Overlord    6. Ancient Forest Titan
     // =========================================================================
     const BOSS_TYPES = [
       {
-        id: 'zombie',
-        name: 'Zombie Boss',
-        maxHp: 170,
-        atk: 1.6,
-        scale: 1.88,
-        chipColor: '#568c44',
-        skin: '#5a8e46',
-        skinDark: '#3c662e',
-        hair: '#355428',
-        shirt: '#2a8e9c',
-        shirtAccent: '#1c5a66',
-        pants: '#463882',
-        boots: '#36343a',
-        eyeColor: '#b8ff52',
-        accentColor: '#d4ccb8',
-        emissive: 0x061404,
-        accessory: 'zombie_spikes',
-        soundPitch: 105
-      },
-      {
-        id: 'peter',
-        name: 'Peter Boss',
-        maxHp: 180,
-        atk: 1.75,
-        scale: 1.84,
-        chipColor: '#36a846',
-        skin: '#f0bfa0',
-        skinDark: '#d29b7a',
-        hair: '#6b3e22',
-        shirt: '#f4f6f8',
-        shirtAccent: '#d6dce2',
-        pants: '#2c9e3e',
-        boots: '#5c3820',
-        eyeColor: '#1a1a1a',
-        accentColor: '#e4be38',
-        emissive: 0x000000,
-        accessory: 'peter_belly_glasses',
-        soundPitch: 130
-      },
-      {
-        id: 'spidey',
-        name: 'Spidey Boss',
-        maxHp: 190,
-        atk: 1.85,
-        scale: 1.90,
-        chipColor: '#dc242c',
-        skin: '#d62028',
-        skinDark: '#8c1016',
-        hair: '#c81c24',
-        shirt: '#d62028',
-        shirtAccent: '#1c3e9c',
-        pants: '#1c3e9c',
-        boots: '#d62028',
-        eyeColor: '#ffffff',
-        accentColor: '#181a24',
-        emissive: 0x100406,
-        accessory: 'spidey_legs',
-        soundPitch: 175
-      },
-      {
-        id: 'skeleton_king',
-        name: 'Skeleton King',
-        maxHp: 200,
-        atk: 1.95,
-        scale: 1.96,
-        chipColor: '#e2ded0',
-        skin: '#e6e2d4',
-        skinDark: '#b2ae9e',
-        hair: '#dcd8c8',
-        shirt: '#302c36',
-        shirtAccent: '#e6e2d4',
-        pants: '#3a3642',
-        boots: '#242028',
-        eyeColor: '#38f0ff',
-        accentColor: '#f4c828',
-        emissive: 0x08161a,
-        accessory: 'crown_sword_cape',
-        soundPitch: 155
-      },
-      {
-        id: 'creeper',
-        name: 'Creeper Colossus',
-        maxHp: 205,
-        atk: 2.05,
-        scale: 1.90,
-        chipColor: '#48b83c',
-        skin: '#48b43c',
-        skinDark: '#2a7824',
-        hair: '#3ca032',
-        shirt: '#42aa36',
-        shirtAccent: '#7ef25a',
-        pants: '#36942c',
-        boots: '#1c241c',
-        eyeColor: '#0c100c',
-        accentColor: '#d83024',
-        emissive: 0x082006,
-        accessory: 'tnt_pods',
-        soundPitch: 120
-      },
-      {
-        id: 'lava_titan',
-        name: 'Lava Titan',
-        maxHp: 215,
-        atk: 2.15,
-        scale: 1.98,
-        chipColor: '#f06218',
-        skin: '#302224',
-        skinDark: '#1a1012',
-        hair: '#ff6e14',
-        shirt: '#281a1c',
-        shirtAccent: '#ff7a18',
-        pants: '#24181a',
-        boots: '#ff5210',
-        eyeColor: '#ffe844',
-        accentColor: '#ff8a1e',
-        emissive: 0x2e0c02,
-        accessory: 'lava_horns',
-        soundPitch: 88
-      },
-      {
-        id: 'frost_giant',
-        name: 'Frost Giant',
-        maxHp: 220,
-        atk: 2.2,
-        scale: 1.98,
-        chipColor: '#7ec8ff',
-        skin: '#86c8f8',
-        skinDark: '#5298d4',
-        hair: '#e8f6ff',
-        shirt: '#3e628c',
-        shirtAccent: '#b4e4ff',
-        pants: '#2c4668',
-        boots: '#d4f0ff',
-        eyeColor: '#ffffff',
-        accentColor: '#a6e4ff',
-        emissive: 0x081c2c,
-        accessory: 'frost_hammer',
-        soundPitch: 96
-      },
-      {
-        id: 'shadow_warden',
-        name: 'Shadow Warden',
-        maxHp: 230,
-        atk: 2.3,
-        scale: 2.04,
-        chipColor: '#1896a4',
-        skin: '#102832',
-        skinDark: '#08161c',
-        hair: '#0c1e26',
-        shirt: '#122c38',
-        shirtAccent: '#28f0f4',
-        pants: '#0c2028',
-        boots: '#08141a',
-        eyeColor: '#2cf4ff',
-        accentColor: '#2cf4ff',
-        emissive: 0x06242c,
-        accessory: 'warden_horns',
-        soundPitch: 76
-      },
-      {
-        id: 'cyber_mech',
-        name: 'Cyber Mech Boss',
-        maxHp: 235,
-        atk: 2.35,
-        scale: 1.96,
-        chipColor: '#8e98a8',
-        skin: '#7c8696',
-        skinDark: '#4a5260',
-        hair: '#586272',
-        shirt: '#626c7c',
-        shirtAccent: '#2ce2ff',
-        pants: '#444c5a',
-        boots: '#2e3440',
-        eyeColor: '#ff2424',
-        accentColor: '#ff3434',
-        emissive: 0x10141c,
-        accessory: 'mech_pods',
-        soundPitch: 142
-      },
-      {
-        id: 'pirate',
-        name: 'Pirate Captain',
-        maxHp: 225,
-        atk: 2.25,
-        scale: 1.92,
-        chipColor: '#b82834',
-        skin: '#e0ad86',
-        skinDark: '#ba8864',
-        hair: '#261a14',
-        shirt: '#a8222e',
-        shirtAccent: '#f0c434',
-        pants: '#2c3242',
-        boots: '#3a2416',
-        eyeColor: '#1a1410',
-        accentColor: '#f0c434',
-        emissive: 0x000000,
-        accessory: 'pirate_hat_cutlass',
-        soundPitch: 112
-      },
-      {
-        id: 'pharaoh',
-        name: 'Pharaoh Boss',
-        maxHp: 240,
-        atk: 2.45,
-        scale: 1.98,
-        chipColor: '#ecc034',
-        skin: '#d4a672',
-        skinDark: '#a87c4e',
-        hair: '#1e429e',
-        shirt: '#e8dcc0',
-        shirtAccent: '#f2c428',
-        pants: '#d6c8a8',
-        boots: '#f2c428',
-        eyeColor: '#28ff86',
-        accentColor: '#f2c428',
-        emissive: 0x161204,
-        accessory: 'pharaoh_nemes',
-        soundPitch: 102
-      },
-      {
-        id: 'void_dragon',
-        name: 'Void Dragon Lord',
-        maxHp: 260,
-        atk: 2.6,
-        scale: 2.08,
-        chipColor: '#b842ff',
-        skin: '#1a1426',
-        skinDark: '#0e0a16',
-        hair: '#2a1a42',
-        shirt: '#181224',
-        shirtAccent: '#cc44ff',
-        pants: '#120e1c',
-        boots: '#241638',
-        eyeColor: '#ff42ff',
-        accentColor: '#d452ff',
-        emissive: 0x1c082c,
-        accessory: 'dragon_wings',
+        id: 'sculk_warden_titan',
+        name: 'Sculk Warden Titan',
+        maxHp: 160,
+        atk: 4.0,
+        height: 5.2,
+        chipColor: '#12c8dc',
+        skin: '#071822',
+        skinDark: '#040c12',
+        hair: '#0a2230',
+        shirt: '#071822',
+        shirtAccent: '#1cf0ff',
+        pants: '#06151e',
+        boots: '#1298ac',
+        eyeColor: '#26f4ff',
+        accentColor: '#18d4e8',
+        emissive: 0x041e26,
         soundPitch: 70
+      },
+      {
+        id: 'void_dragon_titan',
+        name: 'Void Ender Dragon',
+        maxHp: 170,
+        atk: 4.2,
+        height: 5.4,
+        chipColor: '#b428ff',
+        skin: '#120a1a',
+        skinDark: '#09050e',
+        hair: '#1c1028',
+        shirt: '#120a1a',
+        shirtAccent: '#c432ff',
+        pants: '#0f0816',
+        boots: '#9820e0',
+        eyeColor: '#ea5cff',
+        accentColor: '#a820f0',
+        emissive: 0x160624,
+        soundPitch: 66
+      },
+      {
+        id: 'magma_colossus',
+        name: 'Inferno Magma Colossus',
+        maxHp: 175,
+        atk: 4.3,
+        height: 5.1,
+        chipColor: '#ff5e10',
+        skin: '#1a0e0e',
+        skinDark: '#0d0606',
+        hair: '#241010',
+        shirt: '#180c0c',
+        shirtAccent: '#ff6a10',
+        pants: '#160a0a',
+        boots: '#ff8a18',
+        eyeColor: '#ffbe1c',
+        accentColor: '#ff5208',
+        emissive: 0x260802,
+        soundPitch: 78
+      },
+      {
+        id: 'frost_lich_king',
+        name: 'Frost Lich King',
+        maxHp: 180,
+        atk: 4.5,
+        height: 5.4,
+        chipColor: '#6cd2ff',
+        skin: '#0e2240',
+        skinDark: '#081428',
+        hair: '#16345c',
+        shirt: '#0d203c',
+        shirtAccent: '#38e8ff',
+        pants: '#86b6e0',
+        boots: '#c8e8ff',
+        eyeColor: '#36eeff',
+        accentColor: '#f2c42a',
+        emissive: 0x061b2c,
+        soundPitch: 84
+      },
+      {
+        id: 'crimson_overlord',
+        name: 'Crimson Halo Overlord',
+        maxHp: 190,
+        atk: 4.7,
+        height: 5.5,
+        chipColor: '#ff1e2c',
+        skin: '#141116',
+        skinDark: '#0a080c',
+        hair: '#1b161e',
+        shirt: '#141116',
+        shirtAccent: '#ff1e28',
+        pants: '#120f14',
+        boots: '#e61822',
+        eyeColor: '#ff242c',
+        accentColor: '#ff1a24',
+        emissive: 0x220408,
+        soundPitch: 74
+      },
+      {
+        id: 'forest_titan',
+        name: 'Ancient Forest Titan',
+        maxHp: 185,
+        atk: 4.6,
+        height: 5.2,
+        chipColor: '#68b824',
+        skin: '#5a4326',
+        skinDark: '#362614',
+        hair: '#487e1c',
+        shirt: '#4e3820',
+        shirtAccent: '#82d82a',
+        pants: '#44301a',
+        boots: '#5aa620',
+        eyeColor: '#b4ff38',
+        accentColor: '#6ec824',
+        emissive: 0x0a1c04,
+        soundPitch: 72
       }
     ];
 
-    // Procedural 16x16 Boss texture helpers
+    // Procedural 16x16 Boss texture helpers tailored to each of the 6 uploaded titans
     function drawBossFaceCanvas(cfg) {
       const c = makeCanvas(16, 16);
       const ctx = c.getContext('2d');
       const [sr, sg, sb] = hexToRgb(cfg.skin);
-      const [hr, hg, hb] = hexToRgb(cfg.hair);
       const rand = mulberry32(cfg.name.length * 911 + cfg.maxHp);
 
       for (let y = 0; y < 16; y++) {
         for (let x = 0; x < 16; x++) {
-          const j = (rand() - 0.5) * 14;
+          const j = (rand() - 0.5) * 16;
           ctx.fillStyle = rgbStr(sr + j, sg + j, sb + j);
           ctx.fillRect(x, y, 1, 1);
         }
       }
 
-      if (cfg.id === 'spidey') {
-        // Subtle black web grid across red mask
-        ctx.fillStyle = 'rgba(18,10,12,0.55)';
-        for (let i = 0; i < 16; i += 4) {
-          ctx.fillRect(i, 0, 1, 16);
-          ctx.fillRect(0, i, 16, 1);
-        }
-        // Iconic angular white mask lenses with bold black rim
-        ctx.fillStyle = '#0e0e12';
-        ctx.fillRect(1, 5, 6, 5);
-        ctx.fillRect(9, 5, 6, 5);
+      if (cfg.id === 'sculk_warden_titan') {
+        // Dark sculk cranium with glowing cyan fissure brows + menacing cyan toothy grin
+        ctx.fillStyle = '#0e4c5c';
+        ctx.fillRect(1, 1, 14, 2);
+        ctx.fillRect(1, 3, 2, 10);
+        ctx.fillRect(13, 3, 2, 10);
+        ctx.fillStyle = '#18d8ec';
+        ctx.fillRect(2, 2, 3, 1);
+        ctx.fillRect(11, 2, 3, 1);
+        ctx.fillStyle = '#03080c';
+        ctx.fillRect(2, 5, 12, 8);
+        ctx.fillStyle = '#2ef6ff';
+        ctx.fillRect(3, 6, 3, 2);
+        ctx.fillRect(10, 6, 3, 2);
+        ctx.fillRect(4, 9, 8, 3);
+        ctx.fillStyle = '#051018';
+        ctx.fillRect(5, 10, 1, 2);
+        ctx.fillRect(8, 10, 1, 2);
+        ctx.fillRect(10, 10, 1, 2);
+      } else if (cfg.id === 'void_dragon_titan') {
+        // Obsidian dragon snout with glowing violet eyes + roaring magenta maw
+        ctx.fillStyle = '#28143a';
+        ctx.fillRect(0, 0, 16, 3);
+        ctx.fillStyle = '#e048ff';
+        ctx.fillRect(2, 4, 4, 2);
+        ctx.fillRect(10, 4, 4, 2);
         ctx.fillStyle = '#ffffff';
+        ctx.fillRect(3, 4, 2, 1);
+        ctx.fillRect(11, 4, 2, 1);
+        ctx.fillStyle = '#240438';
+        ctx.fillRect(2, 8, 12, 6);
+        ctx.fillStyle = '#e868ff';
+        ctx.fillRect(3, 9, 10, 4);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(6, 10, 4, 2);
+        ctx.fillStyle = '#14081e';
+        ctx.fillRect(4, 9, 1, 2);
+        ctx.fillRect(11, 9, 1, 2);
+      } else if (cfg.id === 'magma_colossus') {
+        // Black basalt skull with glowing lava brow ring + fierce jagged flaming grin
+        ctx.fillStyle = '#ff6a08';
+        ctx.fillRect(0, 3, 16, 2);
+        ctx.fillStyle = '#ffe038';
+        ctx.fillRect(2, 3, 12, 1);
+        ctx.fillStyle = '#ff5204';
         ctx.fillRect(2, 6, 4, 3);
         ctx.fillRect(10, 6, 4, 3);
-        ctx.fillRect(3, 5, 2, 1);
-        ctx.fillRect(11, 5, 2, 1);
-      } else if (cfg.id === 'creeper') {
-        // Signature pixel frown face
-        ctx.fillStyle = '#0a0f0a';
-        ctx.fillRect(2, 4, 4, 4);
-        ctx.fillRect(10, 4, 4, 4);
-        ctx.fillRect(6, 8, 4, 3);
-        ctx.fillRect(4, 10, 8, 4);
-        ctx.fillRect(4, 14, 2, 2);
-        ctx.fillRect(10, 14, 2, 2);
-      } else if (cfg.id === 'cyber_mech') {
-        // Armored faceplate + glowing red visor strip
-        ctx.fillStyle = cfg.skinDark;
-        ctx.fillRect(0, 0, 16, 4);
-        ctx.fillRect(0, 11, 16, 5);
-        ctx.fillStyle = '#180606';
-        ctx.fillRect(1, 5, 14, 4);
-        ctx.fillStyle = '#ff2222';
-        ctx.fillRect(2, 6, 12, 2);
+        ctx.fillStyle = '#fff060';
+        ctx.fillRect(3, 7, 2, 2);
+        ctx.fillRect(11, 7, 2, 2);
+        ctx.fillStyle = '#ff4800';
+        ctx.fillRect(2, 10, 12, 5);
+        ctx.fillStyle = '#ffd828';
+        ctx.fillRect(3, 11, 10, 3);
+        ctx.fillStyle = '#1a0a0a';
+        ctx.fillRect(5, 11, 2, 2);
+        ctx.fillRect(9, 11, 2, 2);
+      } else if (cfg.id === 'frost_lich_king') {
+        // Deep frost-navy skull face with glowing icy-blue eyes + screaming frosty mouth
+        ctx.fillStyle = '#071224';
+        ctx.fillRect(1, 2, 14, 12);
+        ctx.fillStyle = '#2284c4';
+        ctx.fillRect(2, 3, 12, 1);
+        ctx.fillStyle = '#38f4ff';
+        ctx.fillRect(2, 5, 4, 3);
+        ctx.fillRect(10, 5, 4, 3);
+        ctx.fillStyle = '#d8ffff';
+        ctx.fillRect(3, 6, 2, 1);
+        ctx.fillRect(11, 6, 2, 1);
+        ctx.fillStyle = '#24dcff';
+        ctx.fillRect(3, 10, 10, 5);
+        ctx.fillStyle = '#b8f8ff';
+        ctx.fillRect(5, 11, 6, 3);
+        ctx.fillStyle = '#08162a';
+        ctx.fillRect(5, 10, 1, 2);
+        ctx.fillRect(8, 10, 1, 2);
+        ctx.fillRect(10, 10, 1, 2);
+      } else if (cfg.id === 'crimson_overlord') {
+        // Obsidian cyber-demon face with blazing red eyes + glowing crimson jaw slits
+        ctx.fillStyle = '#2a080e';
+        ctx.fillRect(1, 2, 14, 12);
+        ctx.fillStyle = '#ff1c24';
+        ctx.fillRect(2, 5, 4, 3);
+        ctx.fillRect(10, 5, 4, 3);
         ctx.fillStyle = '#ffaaaa';
-        ctx.fillRect(4, 6, 4, 1);
-      } else if (cfg.id === 'shadow_warden') {
-        // Blind deep-dark skull with glowing bioluminescent mouth chasm
-        ctx.fillStyle = '#061218';
-        ctx.fillRect(2, 5, 12, 7);
-        ctx.fillStyle = '#28f0f4';
-        ctx.fillRect(3, 6, 10, 1);
-        ctx.fillRect(4, 9, 8, 2);
-      } else {
-        // Hair/crown cap on top of head
-        if (cfg.id !== 'skeleton_king' && cfg.id !== 'lava_titan' && cfg.id !== 'void_dragon') {
-          for (let y = 0; y < 4; y++) {
-            for (let x = 0; x < 16; x++) {
-              if (y < 3 || x < 2 || x > 13 || (x >= 5 && x <= 7)) {
-                const j = (rand() - 0.5) * 14;
-                ctx.fillStyle = rgbStr(hr + j, hg + j, hb + j);
-                ctx.fillRect(x, y, 1, 1);
-              }
-            }
-          }
-        }
-        // Eyes
-        if (cfg.id === 'peter') {
-          // Big round pixel glasses + cheerful smirk + chunky chin outline
-          ctx.fillStyle = '#262428';
-          ctx.fillRect(2, 6, 5, 4);
-          ctx.fillRect(9, 6, 5, 4);
-          ctx.fillRect(7, 7, 2, 1);
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(3, 7, 3, 2);
-          ctx.fillRect(10, 7, 3, 2);
-          ctx.fillStyle = '#141414';
-          ctx.fillRect(4, 7, 1, 2);
-          ctx.fillRect(11, 7, 1, 2);
-          ctx.fillStyle = '#c88c6c';
-          ctx.fillRect(7, 9, 2, 2);
-          ctx.fillStyle = '#6c3c2c';
-          ctx.fillRect(5, 12, 6, 1);
-          ctx.fillStyle = '#d49a7a';
-          ctx.fillRect(6, 14, 4, 2);
-        } else if (cfg.id === 'pirate') {
-          // Eyepatch over left eye + stern right eye + thick dark beard
-          ctx.fillStyle = '#141214';
-          ctx.fillRect(2, 6, 5, 3);
-          ctx.fillRect(0, 6, 16, 1);
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(10, 7, 3, 2);
-          ctx.fillStyle = '#1a1410';
-          ctx.fillRect(11, 7, 1, 2);
-          ctx.fillStyle = '#2a1c14';
-          ctx.fillRect(1, 11, 14, 5);
-          ctx.fillStyle = '#f2e8dc';
-          ctx.fillRect(5, 12, 6, 1);
-        } else {
-          // Dramatic glowing / monster eyes
-          ctx.fillStyle = '#120e12';
-          ctx.fillRect(2, 6, 4, 3);
-          ctx.fillRect(10, 6, 4, 3);
-          ctx.fillStyle = cfg.eyeColor;
-          ctx.fillRect(3, 7, 2, 2);
-          ctx.fillRect(11, 7, 2, 2);
-          // Grim mouth / fangs
-          ctx.fillStyle = '#140c10';
-          ctx.fillRect(4, 11, 8, 3);
-          if (cfg.id === 'skeleton_king' || cfg.id === 'zombie' || cfg.id === 'void_dragon') {
-            ctx.fillStyle = '#eae6dc';
-            ctx.fillRect(5, 11, 1, 2);
-            ctx.fillRect(8, 11, 1, 2);
-            ctx.fillRect(10, 11, 1, 2);
-          }
-          if (cfg.id === 'lava_titan') {
-            ctx.fillStyle = '#ff7214';
-            ctx.fillRect(1, 3, 14, 1);
-            ctx.fillRect(7, 4, 2, 6);
-          }
-        }
+        ctx.fillRect(3, 6, 2, 1);
+        ctx.fillRect(11, 6, 2, 1);
+        ctx.fillStyle = '#ff1820';
+        ctx.fillRect(3, 10, 10, 4);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(4, 11, 2, 2);
+        ctx.fillRect(10, 11, 2, 2);
+        ctx.fillStyle = '#14060a';
+        ctx.fillRect(7, 10, 2, 4);
+      } else if (cfg.id === 'forest_titan') {
+        // Mossy pale-lime ancient wood skull with glowing neon-green eyes + jagged bark maw
+        ctx.fillStyle = '#7cb82e';
+        ctx.fillRect(1, 1, 14, 14);
+        ctx.fillStyle = '#48761c';
+        ctx.fillRect(0, 0, 16, 3);
+        ctx.fillRect(0, 13, 16, 3);
+        ctx.fillStyle = '#18240c';
+        ctx.fillRect(2, 5, 4, 3);
+        ctx.fillRect(10, 5, 4, 3);
+        ctx.fillStyle = '#c8ff42';
+        ctx.fillRect(3, 6, 2, 2);
+        ctx.fillRect(11, 6, 2, 2);
+        ctx.fillStyle = '#1c280e';
+        ctx.fillRect(3, 10, 10, 4);
+        ctx.fillStyle = '#92d834';
+        ctx.fillRect(5, 10, 2, 2);
+        ctx.fillRect(9, 10, 2, 2);
       }
       return c;
     }
@@ -1285,56 +1071,116 @@
       const c = makeCanvas(16, 16);
       const ctx = c.getContext('2d');
       const [r1, g1, b1] = hexToRgb(cfg.shirt);
-      const [r2, g2, b2] = hexToRgb(cfg.shirtAccent);
       const rand = mulberry32(cfg.name.length * 431 + 17);
 
       for (let y = 0; y < 16; y++) {
         for (let x = 0; x < 16; x++) {
-          const j = (rand() - 0.5) * 14;
+          const j = (rand() - 0.5) * 16;
           ctx.fillStyle = rgbStr(r1 + j, g1 + j, b1 + j);
           ctx.fillRect(x, y, 1, 1);
         }
       }
 
-      if (cfg.id === 'peter') {
-        // White shirt collar + center button placket + black belt with gold buckle
-        ctx.fillStyle = '#d4dae0';
-        ctx.fillRect(5, 0, 6, 3);
-        ctx.fillRect(7, 3, 2, 11);
-        ctx.fillStyle = '#241e1c';
-        ctx.fillRect(0, 13, 16, 3);
-        ctx.fillStyle = '#f2c834';
-        ctx.fillRect(6, 13, 4, 3);
-      } else if (cfg.id === 'spidey') {
-        // Blue side panels + black spider emblem in center chest
-        ctx.fillStyle = cfg.shirtAccent;
-        ctx.fillRect(0, 2, 3, 14);
-        ctx.fillRect(13, 2, 3, 14);
-        ctx.fillStyle = '#121218';
-        ctx.fillRect(6, 4, 4, 5);
-        ctx.fillRect(4, 3, 2, 1); ctx.fillRect(10, 3, 2, 1);
-        ctx.fillRect(4, 6, 2, 1); ctx.fillRect(10, 6, 2, 1);
-        ctx.fillRect(4, 9, 2, 1); ctx.fillRect(10, 9, 2, 1);
-      } else if (cfg.id === 'skeleton_king') {
-        // Ribcage bone bars across dark void torso
-        ctx.fillStyle = cfg.shirtAccent;
+      if (cfg.id === 'sculk_warden_titan') {
+        // Horizontal glowing electric-cyan sculk rib bars flanking dark spine!
+        ctx.fillStyle = '#0e4c5c';
+        ctx.fillRect(2, 2, 12, 12);
+        ctx.fillStyle = '#24f4ff';
+        for (const ry of [2, 5, 8, 11]) {
+          ctx.fillRect(2, ry, 5, 2);
+          ctx.fillRect(9, ry, 5, 2);
+        }
+        ctx.fillStyle = '#06141c';
         ctx.fillRect(7, 1, 2, 14);
-        ctx.fillRect(2, 2, 12, 2);
-        ctx.fillRect(2, 6, 12, 2);
-        ctx.fillRect(3, 10, 10, 2);
-      } else if (cfg.id === 'zombie') {
-        // Tattered rips revealing green skin/ribs
-        ctx.fillStyle = cfg.skin;
-        ctx.fillRect(3, 4, 4, 3);
-        ctx.fillRect(10, 9, 4, 3);
-        ctx.fillStyle = cfg.shirtAccent;
-        ctx.fillRect(0, 14, 16, 2);
-      } else {
-        // Glowing core / armor trim / collar
-        ctx.fillStyle = rgbStr(r2, g2, b2);
-        ctx.fillRect(5, 4, 6, 6);
-        ctx.fillRect(0, 0, 16, 2);
-        ctx.fillRect(0, 14, 16, 2);
+      } else if (cfg.id === 'void_dragon_titan') {
+        // Glowing neon-purple draconic chest plates & energy spine
+        ctx.fillStyle = '#3a0e58';
+        ctx.fillRect(2, 1, 12, 14);
+        ctx.fillStyle = '#c83cff';
+        ctx.fillRect(7, 1, 2, 14);
+        for (const ry of [2, 6, 10]) {
+          ctx.fillRect(2, ry, 4, 2);
+          ctx.fillRect(10, ry, 4, 2);
+        }
+        ctx.fillStyle = '#f4a8ff';
+        ctx.fillRect(7, 4, 2, 5);
+      } else if (cfg.id === 'magma_colossus') {
+        // Cracked volcanic rock with blazing orange-yellow lava fissures & molten V-core!
+        ctx.fillStyle = '#ff4400';
+        ctx.fillRect(2, 3, 3, 2); ctx.fillRect(11, 3, 3, 2);
+        ctx.fillRect(4, 5, 8, 3);
+        ctx.fillRect(6, 8, 4, 5);
+        ctx.fillStyle = '#ffbe18';
+        ctx.fillRect(5, 6, 6, 2);
+        ctx.fillRect(7, 8, 2, 4);
+        ctx.fillStyle = '#fff072';
+        ctx.fillRect(7, 6, 2, 2);
+      } else if (cfg.id === 'frost_lich_king') {
+        // Dark frost armor + ornate golden chest clasps + glowing icy cyan rib core
+        ctx.fillStyle = '#2cecff';
+        ctx.fillRect(5, 4, 6, 8);
+        ctx.fillStyle = '#c4fbff';
+        ctx.fillRect(7, 5, 2, 6);
+        ctx.fillStyle = '#0b1c36';
+        ctx.fillRect(5, 7, 6, 1);
+        ctx.fillRect(5, 10, 6, 1);
+        ctx.fillStyle = '#f2c42a';
+        ctx.fillRect(1, 0, 3, 5);
+        ctx.fillRect(12, 0, 3, 5);
+        ctx.fillRect(0, 13, 16, 2);
+      } else if (cfg.id === 'crimson_overlord') {
+        // Glowing bright crimson energy core pillar segmented by dark obsidian ribs!
+        ctx.fillStyle = '#5c060c';
+        ctx.fillRect(4, 1, 8, 14);
+        ctx.fillStyle = '#ff1822';
+        ctx.fillRect(5, 2, 6, 12);
+        ctx.fillStyle = '#ff8888';
+        ctx.fillRect(7, 3, 2, 10);
+        ctx.fillStyle = '#120e14';
+        for (const ry of [4, 8, 12]) ctx.fillRect(4, ry, 8, 1);
+      } else if (cfg.id === 'forest_titan') {
+        // Gnarled oak bark streaks + lush lime moss patches
+        ctx.fillStyle = '#382614';
+        for (let x = 1; x < 16; x += 3) ctx.fillRect(x, 0, 1, 16);
+        ctx.fillStyle = '#5aa620';
+        ctx.fillRect(0, 0, 6, 5);
+        ctx.fillRect(10, 4, 6, 6);
+        ctx.fillRect(2, 10, 7, 5);
+        ctx.fillStyle = '#94e436';
+        ctx.fillRect(1, 1, 3, 2);
+        ctx.fillRect(11, 5, 3, 3);
+        ctx.fillRect(4, 11, 3, 2);
+      }
+      return c;
+    }
+
+    function drawBossFissureCanvas(baseHex, crackHex, brightHex, seed) {
+      const c = makeCanvas(16, 16);
+      const ctx = c.getContext('2d');
+      const [r1, g1, b1] = hexToRgb(baseHex);
+      const rand = mulberry32(seed);
+      for (let y = 0; y < 16; y++) {
+        for (let x = 0; x < 16; x++) {
+          const j = (rand() - 0.5) * 18;
+          ctx.fillStyle = rgbStr(r1 + j, g1 + j, b1 + j);
+          ctx.fillRect(x, y, 1, 1);
+        }
+      }
+      // Procedural glowing energy cracks / veins / moss patches matching voxel art style
+      ctx.fillStyle = crackHex;
+      for (let k = 0; k < 6; k++) {
+        let cx = Math.floor(rand() * 14) + 1;
+        let cy = Math.floor(rand() * 14) + 1;
+        for (let step = 0; step < 5; step++) {
+          ctx.fillRect(cx, cy, 1, 1);
+          if (brightHex && step === 2) {
+            ctx.fillStyle = brightHex;
+            ctx.fillRect(cx, cy, 1, 1);
+            ctx.fillStyle = crackHex;
+          }
+          cx = Math.max(0, Math.min(15, cx + (rand() > 0.5 ? 1 : -1)));
+          cy = Math.max(0, Math.min(15, cy + (rand() > 0.4 ? 1 : 0)));
+        }
       }
       return c;
     }
@@ -1496,6 +1342,54 @@
         g.connect(this.ctx.destination);
         osc.start(t);
         osc.stop(t + 0.31);
+      },
+      playBossSwipe(pitch) {
+        if (!this.ctx || this.ctx.state !== 'running') return;
+        const t = this.ctx.currentTime;
+        const src = this.ctx.createBufferSource();
+        src.buffer = this.noiseBuf;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(620, t);
+        filter.frequency.exponentialRampToValueAtTime(160, t + 0.19);
+        filter.Q.value = 1.6;
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(0.28, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.20);
+        src.connect(filter);
+        filter.connect(g);
+        g.connect(this.ctx.destination);
+        src.start(t);
+        src.stop(t + 0.21);
+        const osc = this.ctx.createOscillator();
+        const og = this.ctx.createGain();
+        osc.type = 'triangle';
+        const base = (pitch || 75) * 1.4;
+        osc.frequency.setValueAtTime(base, t);
+        osc.frequency.exponentialRampToValueAtTime(base * 0.45, t + 0.16);
+        og.gain.setValueAtTime(0.18, t);
+        og.gain.exponentialRampToValueAtTime(0.001, t + 0.17);
+        osc.connect(og);
+        og.connect(this.ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.18);
+      },
+      playBossSlam(pitch) {
+        if (!this.ctx || this.ctx.state !== 'running') return;
+        this.playBossLand();
+        const t = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'sawtooth';
+        const base = pitch || 72;
+        osc.frequency.setValueAtTime(base * 1.35, t);
+        osc.frequency.exponentialRampToValueAtTime(24, t + 0.36);
+        g.gain.setValueAtTime(0.26, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
+        osc.connect(g);
+        g.connect(this.ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.39);
       },
       playPoof() {
         if (!this.ctx || this.ctx.state !== 'running') return;
@@ -1744,9 +1638,12 @@
       return { group, typeIndex: asset.index, x: worldX, z: worldZ, consumed: false };
     }
 
-    // Iron-Golem style composite character (~2.72 blocks tall, bottom-center pivot)
+    // Authentic Block Golem Factory:
+    // - Standard/Iron Golem: EXACT 2.70 blocks tall x 1.40 blocks wide!
+    // - Copper Golem (any Copper variant): EXACT 0.98 blocks tall x 0.56 blocks wide (with lightning rod)!
     function createGolemMesh(typeIndex) {
       const asset = getGolemAsset(typeIndex);
+      const isCopperMini = /copper/i.test(asset.name);
       const isTrans = asset.opacity < 0.99;
       const bodyMat = new THREE.MeshLambertMaterial({
         map: asset.golemBodyTex,
@@ -1766,351 +1663,621 @@
       const bodyPivot = new THREE.Group();
       root.add(bodyPivot);
 
-      const legGeo = new THREE.BoxGeometry(0.36, 1.0, 0.34);
-      const leftLegPivot = new THREE.Group();
-      leftLegPivot.position.set(-0.27, 1.0, 0);
-      const leftLeg = new THREE.Mesh(legGeo, bodyMat);
-      leftLeg.position.y = -0.5;
-      leftLegPivot.add(leftLeg);
-      bodyPivot.add(leftLegPivot);
+      let leftLegPivot, rightLegPivot, leftArmPivot, rightArmPivot, headPivot, shadow;
+      let golemHeight, golemWidth;
+      const extraDisposables = [];
 
-      const rightLegPivot = new THREE.Group();
-      rightLegPivot.position.set(0.27, 1.0, 0);
-      const rightLeg = new THREE.Mesh(legGeo, bodyMat);
-      rightLeg.position.y = -0.5;
-      rightLegPivot.add(rightLeg);
-      bodyPivot.add(rightLegPivot);
+      if (isCopperMini) {
+        // EXACT Copper Golem: 0.98 blocks tall x 0.56 blocks wide (within 0.49-0.60)
+        golemHeight = 0.98;
+        golemWidth = 0.56;
 
-      const waist = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.34, 0.38), bodyMat);
-      waist.position.set(0, 1.17, 0);
-      bodyPivot.add(waist);
+        const legGeo = new THREE.BoxGeometry(0.15, 0.24, 0.16);
+        leftLegPivot = new THREE.Group();
+        leftLegPivot.position.set(-0.10, 0.24, 0);
+        const leftLeg = new THREE.Mesh(legGeo, bodyMat);
+        leftLeg.position.y = -0.12;
+        leftLegPivot.add(leftLeg);
+        bodyPivot.add(leftLegPivot);
 
-      const chest = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.80, 0.68), bodyMat);
-      chest.position.set(0, 1.74, 0);
-      bodyPivot.add(chest);
+        rightLegPivot = new THREE.Group();
+        rightLegPivot.position.set(0.10, 0.24, 0);
+        const rightLeg = new THREE.Mesh(legGeo, bodyMat);
+        rightLeg.position.y = -0.12;
+        rightLegPivot.add(rightLeg);
+        bodyPivot.add(rightLegPivot);
 
-      const headPivot = new THREE.Group();
-      headPivot.position.set(0, 2.42, 0.18);
-      const head = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.60, 0.48), headMats);
-      headPivot.add(head);
-      const nose = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.26, 0.14), bodyMat);
-      nose.position.set(0, -0.14, 0.29);
-      headPivot.add(nose);
-      bodyPivot.add(headPivot);
+        const chest = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.30, 0.26), bodyMat);
+        chest.position.set(0, 0.39, 0);
+        bodyPivot.add(chest);
 
-      const armGeo = new THREE.BoxGeometry(0.26, 1.88, 0.36);
-      const leftArmPivot = new THREE.Group();
-      leftArmPivot.position.set(-0.76, 2.05, 0);
-      const leftArm = new THREE.Mesh(armGeo, bodyMat);
-      leftArm.position.y = -0.84;
-      leftArmPivot.add(leftArm);
-      bodyPivot.add(leftArmPivot);
+        headPivot = new THREE.Group();
+        headPivot.position.set(0, 0.67, 0.02);
+        const head = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.26, 0.30), headMats);
+        headPivot.add(head);
+        const nose = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.12, 0.08), bodyMat);
+        nose.position.set(0, -0.05, 0.17);
+        headPivot.add(nose);
+        // Signature Copper Lightning Rod Antenna reaching exact y = 0.98!
+        const rodStem = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.10, 0.06), bodyMat);
+        rodStem.position.set(0, 0.18, 0);
+        headPivot.add(rodStem);
+        const rodTip = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.08, 0.11), bodyMat);
+        rodTip.position.set(0, 0.27, 0);
+        headPivot.add(rodTip);
+        bodyPivot.add(headPivot);
 
-      const rightArmPivot = new THREE.Group();
-      rightArmPivot.position.set(0.76, 2.05, 0);
-      const rightArm = new THREE.Mesh(armGeo, bodyMat);
-      rightArm.position.y = -0.84;
-      rightArmPivot.add(rightArm);
-      bodyPivot.add(rightArmPivot);
+        const armGeo = new THREE.BoxGeometry(0.10, 0.38, 0.12);
+        leftArmPivot = new THREE.Group();
+        leftArmPivot.position.set(-0.23, 0.50, 0);
+        const leftArm = new THREE.Mesh(armGeo, bodyMat);
+        leftArm.position.y = -0.16;
+        leftArmPivot.add(leftArm);
+        bodyPivot.add(leftArmPivot);
 
-      const shadowMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.32, depthWrite: false });
-      const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.2), shadowMat);
-      shadow.rotation.x = -Math.PI / 2;
-      shadow.position.y = 0.02;
-      root.add(shadow);
+        rightArmPivot = new THREE.Group();
+        rightArmPivot.position.set(0.23, 0.50, 0);
+        const rightArm = new THREE.Mesh(armGeo, bodyMat);
+        rightArm.position.y = -0.16;
+        rightArmPivot.add(rightArm);
+        bodyPivot.add(rightArmPivot);
+
+        const shadowMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.32, depthWrite: false });
+        extraDisposables.push(shadowMat);
+        shadow = new THREE.Mesh(new THREE.PlaneGeometry(0.65, 0.55), shadowMat);
+        shadow.rotation.x = -Math.PI / 2;
+        shadow.position.y = 0.02;
+        root.add(shadow);
+      } else {
+        // EXACT Iron Golem proportions: 2.70 blocks tall x 1.40 blocks wide!
+        golemHeight = 2.70;
+        golemWidth = 1.40;
+
+        const legGeo = new THREE.BoxGeometry(0.38, 0.84, 0.36);
+        leftLegPivot = new THREE.Group();
+        leftLegPivot.position.set(-0.25, 0.84, 0);
+        const leftLeg = new THREE.Mesh(legGeo, bodyMat);
+        leftLeg.position.y = -0.42;
+        leftLegPivot.add(leftLeg);
+        bodyPivot.add(leftLegPivot);
+
+        rightLegPivot = new THREE.Group();
+        rightLegPivot.position.set(0.25, 0.84, 0);
+        const rightLeg = new THREE.Mesh(legGeo, bodyMat);
+        rightLeg.position.y = -0.42;
+        rightLegPivot.add(rightLeg);
+        bodyPivot.add(rightLegPivot);
+
+        const waist = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.30, 0.38), bodyMat);
+        waist.position.set(0, 0.99, 0);
+        bodyPivot.add(waist);
+
+        const chest = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.94, 0.62), bodyMat);
+        chest.position.set(0, 1.61, 0);
+        bodyPivot.add(chest);
+
+        headPivot = new THREE.Group();
+        headPivot.position.set(0, 2.39, 0.12);
+        const head = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.62, 0.50), headMats);
+        headPivot.add(head);
+        const nose = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.25, 0.14), bodyMat);
+        nose.position.set(0, -0.14, 0.29);
+        headPivot.add(nose);
+        bodyPivot.add(headPivot);
+
+        // Arms positioned at ±0.58 with width 0.24 -> outer shoulder width EXACT 1.40 blocks!
+        const armGeo = new THREE.BoxGeometry(0.24, 1.78, 0.34);
+        leftArmPivot = new THREE.Group();
+        leftArmPivot.position.set(-0.58, 1.98, 0);
+        const leftArm = new THREE.Mesh(armGeo, bodyMat);
+        leftArm.position.y = -0.82;
+        leftArmPivot.add(leftArm);
+        bodyPivot.add(leftArmPivot);
+
+        rightArmPivot = new THREE.Group();
+        rightArmPivot.position.set(0.58, 1.98, 0);
+        const rightArm = new THREE.Mesh(armGeo, bodyMat);
+        rightArm.position.y = -0.82;
+        rightArmPivot.add(rightArm);
+        bodyPivot.add(rightArmPivot);
+
+        const shadowMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.32, depthWrite: false });
+        extraDisposables.push(shadowMat);
+        shadow = new THREE.Mesh(new THREE.PlaneGeometry(1.45, 1.15), shadowMat);
+        shadow.rotation.x = -Math.PI / 2;
+        shadow.position.y = 0.02;
+        root.add(shadow);
+      }
 
       return {
         root, bodyPivot, leftLegPivot, rightLegPivot, leftArmPivot, rightArmPivot, headPivot, shadow,
         materials: [bodyMat, faceMat],
-        extraDisposables: [shadowMat],
+        extraDisposables,
         baseEmissive: asset.emissive,
         name: asset.name,
+        height: golemHeight,
+        width: golemWidth,
+        isCopperMini,
         maxHearts: asset.hearts,
         atk: asset.atk,
         chipColor: asset.chipColor
       };
     }
 
-    // Towering Composite Boss Factory (~3.8 to 4.3 blocks tall — visibly BIGGER than Golems!)
+    // =========================================================================
+    // COLOSSAL 6-TITAN VOXEL BOSS FACTORY (~5.1 - 5.5 BLOCKS TALL, TOWERING OVER ALL GOLEMS!)
+    // Built directly from the 6 uploaded Minecraft-inspired mega-boss silhouettes!
+    // =========================================================================
     function createBossMesh(bossIndex) {
       const cfg = BOSS_TYPES[((bossIndex % BOSS_TYPES.length) + BOSS_TYPES.length) % BOSS_TYPES.length];
-      const s = cfg.scale; // ~1.84 to 2.08 -> total height ~3.8 to 4.3 blocks!
 
       const faceTex = makeBlockTexture(drawBossFaceCanvas(cfg));
-      const hairTex = makeBlockTexture(drawSolidNoiseCanvas(cfg.hair, cfg.skinDark, 301 + bossIndex * 11));
       const torsoTex = makeBlockTexture(drawBossTorsoCanvas(cfg));
-      const pantsTex = makeBlockTexture(drawSolidNoiseCanvas(cfg.pants, cfg.boots, 401 + bossIndex * 13, 12));
-      const armTex = makeBlockTexture(drawSolidNoiseCanvas(cfg.shirt, cfg.skin, 501 + bossIndex * 17, 7));
-      const accentTex = makeBlockTexture(drawSolidNoiseCanvas(cfg.accentColor, cfg.skinDark, 601 + bossIndex * 19));
+      const limbTex = makeBlockTexture(drawBossFissureCanvas(cfg.shirt, cfg.shirtAccent, cfg.eyeColor, 501 + bossIndex * 31));
+      const darkTex = makeBlockTexture(drawBossFissureCanvas(cfg.hair, cfg.skinDark, cfg.boots, 301 + bossIndex * 23));
+      const accentTex = makeBlockTexture(drawSolidNoiseCanvas(cfg.accentColor, cfg.eyeColor, 601 + bossIndex * 19));
 
       const faceMat = new THREE.MeshLambertMaterial({ map: faceTex, emissive: cfg.emissive });
-      const hairMat = new THREE.MeshLambertMaterial({ map: hairTex, emissive: cfg.emissive });
+      const darkMat = new THREE.MeshLambertMaterial({ map: darkTex, emissive: cfg.emissive });
       const shirtMat = new THREE.MeshLambertMaterial({ map: torsoTex, emissive: cfg.emissive });
-      const pantsMat = new THREE.MeshLambertMaterial({ map: pantsTex, emissive: cfg.emissive });
-      const armMat = new THREE.MeshLambertMaterial({ map: armTex, emissive: cfg.emissive });
+      const limbMat = new THREE.MeshLambertMaterial({ map: limbTex, emissive: cfg.emissive });
       const accentMat = new THREE.MeshLambertMaterial({ map: accentTex, emissive: cfg.emissive });
-      const glowMat = new THREE.MeshLambertMaterial({ color: cfg.eyeColor, emissive: cfg.eyeColor, emissiveIntensity: 0.55 });
-      const allMats = [faceMat, hairMat, shirtMat, pantsMat, armMat, accentMat, glowMat];
-      const allTex = [faceTex, hairTex, torsoTex, pantsTex, armTex, accentTex];
+      const glowMat = new THREE.MeshLambertMaterial({
+        color: cfg.shirtAccent,
+        emissive: cfg.shirtAccent,
+        emissiveIntensity: 0.42
+      });
+      const brightGlowMat = new THREE.MeshLambertMaterial({
+        color: cfg.eyeColor,
+        emissive: cfg.eyeColor,
+        emissiveIntensity: 0.56
+      });
+
+      const allMats = [faceMat, darkMat, shirtMat, limbMat, accentMat, glowMat, brightGlowMat];
+      const allTex = [faceTex, torsoTex, limbTex, darkTex, accentTex];
 
       const root = new THREE.Group();
       const bodyPivot = new THREE.Group();
-      bodyPivot.scale.set(s, s, s);
       root.add(bodyPivot);
-
-      // Sturdy legs
-      const legW = cfg.id === 'peter' ? 0.38 : 0.34;
-      const legGeo = new THREE.BoxGeometry(legW, 0.78, 0.36);
-      const leftLegPivot = new THREE.Group();
-      leftLegPivot.position.set(-0.22, 0.78, 0);
-      const leftLeg = new THREE.Mesh(legGeo, pantsMat);
-      leftLeg.position.y = -0.39;
-      leftLegPivot.add(leftLeg);
-      bodyPivot.add(leftLegPivot);
-
-      const rightLegPivot = new THREE.Group();
-      rightLegPivot.position.set(0.22, 0.78, 0);
-      const rightLeg = new THREE.Mesh(legGeo, pantsMat);
-      rightLeg.position.y = -0.39;
-      rightLegPivot.add(rightLeg);
-      bodyPivot.add(rightLegPivot);
-
-      // Broad imposing torso
-      const torsoW = cfg.id === 'peter' ? 1.04 : (cfg.id === 'shadow_warden' || cfg.id === 'lava_titan' ? 1.02 : 0.90);
-      const torsoD = cfg.id === 'peter' ? 0.68 : 0.54;
-      const torso = new THREE.Mesh(new THREE.BoxGeometry(torsoW, 0.80, torsoD), shirtMat);
-      torso.position.set(0, 1.18, 0);
-      bodyPivot.add(torso);
-
-      // Head
-      const headMats = [hairMat, hairMat, hairMat, hairMat, faceMat, hairMat];
-      const headPivot = new THREE.Group();
-      headPivot.position.set(0, 1.86, 0);
-      const headSize = cfg.id === 'peter' ? 0.60 : 0.56;
-      const head = new THREE.Mesh(new THREE.BoxGeometry(headSize, headSize, headSize), headMats);
-      headPivot.add(head);
-      bodyPivot.add(headPivot);
-
-      // Heavy arms
-      const armOffset = torsoW * 0.5 + 0.16;
-      const armGeo = new THREE.BoxGeometry(0.30, 0.78, 0.30);
-      const leftArmPivot = new THREE.Group();
-      leftArmPivot.position.set(-armOffset, 1.50, 0);
-      const leftArm = new THREE.Mesh(armGeo, armMat);
-      leftArm.position.y = -0.34;
-      leftArmPivot.add(leftArm);
-      bodyPivot.add(leftArmPivot);
-
-      const rightArmPivot = new THREE.Group();
-      rightArmPivot.position.set(armOffset, 1.50, 0);
-      const rightArm = new THREE.Mesh(armGeo, armMat);
-      rightArm.position.y = -0.34;
-      rightArmPivot.add(rightArm);
-      bodyPivot.add(rightArmPivot);
-
-      // Unique Boss-Specific 3D Accessories (wings, spider-legs, belly, crowns, weapons, horns!)
       const extraAnimParts = [];
 
-      if (cfg.accessory === 'zombie_spikes') {
-        // Jagged bone spikes protruding from shoulders + tattered cape strip
-        for (let side of [-1, 1]) {
-          const spike = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.34, 0.16), accentMat);
-          spike.position.set(side * 0.50, 1.66, 0);
-          spike.rotation.z = -side * 0.42;
-          bodyPivot.add(spike);
-        }
-      } else if (cfg.accessory === 'peter_belly_glasses') {
-        // Signature protruding round belly block + protruding chunky chin + thick-rimmed 3D glasses
-        const belly = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.54, 0.28), shirtMat);
-        belly.position.set(0, 1.04, 0.36);
-        bodyPivot.add(belly);
+      const addBox = (parent, w, h, d, mat, x, y, z, rx, ry, rz) => {
+        const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+        m.position.set(x, y, z);
+        if (rx) m.rotation.x = rx;
+        if (ry) m.rotation.y = ry;
+        if (rz) m.rotation.z = rz;
+        parent.add(m);
+        return m;
+      };
 
-        const chin = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.14, 0.12), faceMat);
-        chin.position.set(0, -0.26, 0.28);
-        headPivot.add(chin);
+      let leftLegPivot, rightLegPivot, leftArmPivot, rightArmPivot, headPivot;
+      const headMats = [darkMat, darkMat, darkMat, darkMat, faceMat, darkMat];
 
-        const glassBar = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.14, 0.08), accentMat);
-        glassBar.position.set(0, 0.04, 0.31);
-        headPivot.add(glassBar);
-      } else if (cfg.accessory === 'spidey_legs') {
-        // 4 articulated dark metallic back spider-legs fanning dramatically from upper back!
-        const legAngles = [
-          { y: 1.48, rx: -0.35, rz: 0.65, side: -1 },
-          { y: 1.24, rx: -0.15, rz: 1.05, side: -1 },
-          { y: 1.48, rx: -0.35, rz: -0.65, side: 1 },
-          { y: 1.24, rx: -0.15, rz: -1.05, side: 1 }
-        ];
-        for (let i = 0; i < legAngles.length; i++) {
-          const la = legAngles[i];
-          const piv = new THREE.Group();
-          piv.position.set(la.side * 0.26, la.y, -0.26);
-          const upper = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.72, 0.11), accentMat);
-          upper.position.set(la.side * 0.24, 0.28, -0.18);
-          upper.rotation.z = la.rz;
-          upper.rotation.x = la.rx;
-          piv.add(upper);
+      if (cfg.id === 'sculk_warden_titan') {
+        // 1. ABYSSAL SCULK WARDEN TITAN (~5.2m tall, 6.2m wide!)
+        // Thick sculk pillar legs + 4 outer spider-like dark tendrils
+        leftLegPivot = new THREE.Group();
+        leftLegPivot.position.set(-0.62, 1.65, 0);
+        addBox(leftLegPivot, 0.64, 1.65, 0.66, limbMat, 0, -0.82, 0);
+        addBox(leftLegPivot, 0.68, 0.24, 0.74, glowMat, 0, -1.52, 0.06);
+        bodyPivot.add(leftLegPivot);
 
-          const lower = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.78, 0.08), shirtMat);
-          lower.position.set(la.side * 0.62, 0.14, -0.06);
-          lower.rotation.z = la.side * -0.45;
-          piv.add(lower);
+        rightLegPivot = new THREE.Group();
+        rightLegPivot.position.set(0.62, 1.65, 0);
+        addBox(rightLegPivot, 0.64, 1.65, 0.66, limbMat, 0, -0.82, 0);
+        addBox(rightLegPivot, 0.68, 0.24, 0.74, glowMat, 0, -1.52, 0.06);
+        bodyPivot.add(rightLegPivot);
 
-          bodyPivot.add(piv);
-          extraAnimParts.push({ pivot: piv, type: 'spiderLeg', idx: i, side: la.side });
+        // 4 spider-like extra sculk back-legs curling down from waist
+        for (const side of [-1, 1]) {
+          for (let j = 0; j < 2; j++) {
+            const tp = new THREE.Group();
+            tp.position.set(side * (0.85 + j * 0.2), 1.95 - j * 0.22, -0.25 - j * 0.28);
+            addBox(tp, 0.34, 1.35, 0.34, limbMat, side * 0.58, -0.42, -0.1, 0, 0, side * 0.52);
+            addBox(tp, 0.28, 1.30, 0.28, darkMat, side * 0.96, -1.35, -0.05, 0, 0, side * 0.14);
+            bodyPivot.add(tp);
+            extraAnimParts.push({ pivot: tp, type: 'spiderLeg', idx: j * 2 + (side > 0 ? 1 : 0), side });
+          }
         }
-      } else if (cfg.accessory === 'crown_sword_cape') {
-        // Golden 3-prong crown
-        const crownBand = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.12, 0.62), accentMat);
-        crownBand.position.set(0, 0.33, 0);
-        headPivot.add(crownBand);
-        for (let px of [-0.22, 0, 0.22]) {
-          const prong = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.18, 0.12), accentMat);
-          prong.position.set(px, 0.45, 0.22);
-          headPivot.add(prong);
-        }
-        // Royal purple cape
-        const capeMat = new THREE.MeshLambertMaterial({ color: 0x5c1a84 });
-        allMats.push(capeMat);
-        const cape = new THREE.Mesh(new THREE.BoxGeometry(0.84, 1.18, 0.08), capeMat);
-        cape.position.set(0, 0.98, -0.32);
-        cape.rotation.x = 0.12;
-        bodyPivot.add(cape);
-        // Giant bone greatsword in right hand
-        const blade = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.05, 0.22), accentMat);
-        blade.position.set(0, -0.68, 0.48);
-        blade.rotation.x = Math.PI * 0.38;
-        rightArmPivot.add(blade);
-      } else if (cfg.accessory === 'tnt_pods') {
-        // Twin red TNT shoulder canisters + glowing lime chest core
-        for (let side of [-1, 1]) {
-          const pod = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.34, 0.28), accentMat);
-          pod.position.set(side * 0.58, 1.68, 0);
-          bodyPivot.add(pod);
-        }
-        const core = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.36, 0.12), glowMat);
-        core.position.set(0, 1.20, 0.28);
-        bodyPivot.add(core);
-      } else if (cfg.accessory === 'lava_horns') {
-        // Blazing lava horns + glowing magma gauntlets
-        for (let side of [-1, 1]) {
-          const horn = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.42, 0.14), glowMat);
-          horn.position.set(side * 0.28, 0.42, 0);
-          horn.rotation.z = -side * 0.32;
-          headPivot.add(horn);
-        }
-        const fistL = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.32, 0.36), glowMat);
-        fistL.position.set(0, -0.62, 0);
-        leftArmPivot.add(fistL);
-        const fistR = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.32, 0.36), glowMat);
-        fistR.position.set(0, -0.62, 0);
-        rightArmPivot.add(fistR);
-      } else if (cfg.accessory === 'frost_hammer') {
-        // Crystal shoulder pauldrons + frosty beard + giant frost warhammer
-        for (let side of [-1, 1]) {
-          const pauldron = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.24, 0.44), accentMat);
-          pauldron.position.set(side * 0.62, 1.62, 0);
-          bodyPivot.add(pauldron);
-        }
-        const beard = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.32, 0.14), hairMat);
-        beard.position.set(0, -0.26, 0.28);
-        headPivot.add(beard);
-        const handle = new THREE.Mesh(new THREE.BoxGeometry(0.10, 1.15, 0.10), hairMat);
-        handle.position.set(0, -0.68, 0.46);
-        handle.rotation.x = Math.PI * 0.38;
-        rightArmPivot.add(handle);
-        const headHammer = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.34, 0.34), accentMat);
-        headHammer.position.set(0, -0.96, 0.92);
-        rightArmPivot.add(headHammer);
-      } else if (cfg.accessory === 'warden_horns') {
-        // Wide curved sculk sensory antlers + pulsing glowing rib heart
-        for (let side of [-1, 1]) {
-          const h1 = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.14, 0.14), glowMat);
-          h1.position.set(side * 0.38, 0.18, 0);
-          headPivot.add(h1);
-          const h2 = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.38, 0.14), glowMat);
-          h2.position.set(side * 0.46, 0.36, 0);
-          headPivot.add(h2);
-        }
-        const heartCore = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.42, 0.10), glowMat);
-        heartCore.position.set(0, 1.22, 0.28);
-        bodyPivot.add(heartCore);
-      } else if (cfg.accessory === 'mech_pods') {
-        // Twin shoulder rocket launchers + glowing chest arc reactor
-        for (let side of [-1, 1]) {
-          const pod = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.32, 0.44), hairMat);
-          pod.position.set(side * 0.58, 1.72, -0.02);
-          bodyPivot.add(pod);
-          const tip = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.20, 0.08), glowMat);
-          tip.position.set(side * 0.58, 1.72, 0.22);
-          bodyPivot.add(tip);
-        }
-        const reactor = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.30, 0.10), accentMat);
-        reactor.position.set(0, 1.24, 0.28);
-        bodyPivot.add(reactor);
-      } else if (cfg.accessory === 'pirate_hat_cutlass') {
-        // Wide tricorn captain hat + gleaming steel cutlass sword
-        const brim = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.10, 0.78), hairMat);
-        brim.position.set(0, 0.32, 0);
-        headPivot.add(brim);
-        const crown = new THREE.Mesh(new THREE.BoxGeometry(0.60, 0.26, 0.58), hairMat);
-        crown.position.set(0, 0.48, 0);
-        headPivot.add(crown);
-        const emblem = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.16, 0.06), accentMat);
-        emblem.position.set(0, 0.46, 0.31);
-        headPivot.add(emblem);
-        const cutlass = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.98, 0.20), accentMat);
-        cutlass.position.set(0, -0.64, 0.46);
-        cutlass.rotation.x = Math.PI * 0.38;
-        rightArmPivot.add(cutlass);
-      } else if (cfg.accessory === 'pharaoh_nemes') {
-        // Wide gold-and-lapis striped nemes headdress + golden ankh staff
-        const nemesTop = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.22, 0.66), accentMat);
-        nemesTop.position.set(0, 0.32, -0.02);
-        headPivot.add(nemesTop);
-        for (let side of [-1, 1]) {
-          const flap = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.68, 0.24), hairMat);
-          flap.position.set(side * 0.40, -0.04, 0.06);
-          headPivot.add(flap);
-        }
-        const staff = new THREE.Mesh(new THREE.BoxGeometry(0.10, 1.42, 0.10), accentMat);
-        staff.position.set(0, -0.62, 0.42);
-        staff.rotation.x = Math.PI * 0.28;
-        rightArmPivot.add(staff);
-        const orb = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.26, 0.26), glowMat);
-        orb.position.set(0, -0.10, 0.88);
-        rightArmPivot.add(orb);
-      } else if (cfg.accessory === 'dragon_wings') {
-        // Curved obsidian horns + wide articulated flapping twin blocky dragon wings!
-        for (let side of [-1, 1]) {
-          const horn = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.46, 0.14), accentMat);
-          horn.position.set(side * 0.24, 0.44, -0.06);
-          horn.rotation.z = -side * 0.30;
-          horn.rotation.x = -0.25;
-          headPivot.add(horn);
 
-          const wingPivot = new THREE.Group();
-          wingPivot.position.set(side * 0.34, 1.44, -0.28);
-          const wingMain = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.72, 0.10), hairMat);
-          wingMain.position.set(side * 0.62, 0.12, -0.12);
-          wingPivot.add(wingMain);
-          const wingTrim = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.14, 0.14), glowMat);
-          wingTrim.position.set(side * 0.62, 0.46, -0.12);
-          wingPivot.add(wingTrim);
-          bodyPivot.add(wingPivot);
-          extraAnimParts.push({ pivot: wingPivot, type: 'wing', side });
+        // Broad dark-cyan glowing ribcage chest (y=1.65..3.85)
+        addBox(bodyPivot, 1.72, 2.20, 1.24, shirtMat, 0, 2.75, 0);
+        // Sculpted shoulder armor humps
+        for (const side of [-1, 1]) {
+          addBox(bodyPivot, 0.95, 0.95, 1.15, limbMat, side * 1.15, 3.45, 0, 0, 0, -side * 0.22);
+        }
+
+        // Horned grinning sculk head + HUGE branching glowing cyan antlers (reaching ~5.3m!)
+        headPivot = new THREE.Group();
+        headPivot.position.set(0, 4.30, 0.24);
+        const head = new THREE.Mesh(new THREE.BoxGeometry(1.18, 1.24, 1.04), headMats);
+        headPivot.add(head);
+        for (const side of [-1, 1]) {
+          addBox(headPivot, 0.95, 0.30, 0.28, limbMat, side * 0.95, 0.28, 0, 0, 0, side * 0.28);
+          addBox(headPivot, 0.34, 0.95, 0.28, glowMat, side * 1.48, 0.72, 0, 0, 0, -side * 0.25);
+          addBox(headPivot, 0.30, 0.75, 0.26, brightGlowMat, side * 1.88, 1.05, 0, 0, 0, -side * 0.42);
+          addBox(headPivot, 0.26, 0.52, 0.24, brightGlowMat, side * 1.15, 0.88, 0, 0, 0, side * 0.15);
+        }
+        bodyPivot.add(headPivot);
+
+        // GIGANTIC gorilla-like clawed sculk forearms hanging past knees with 3 long cyan claws!
+        leftArmPivot = new THREE.Group();
+        leftArmPivot.position.set(-1.58, 3.55, 0.08);
+        addBox(leftArmPivot, 0.86, 1.75, 0.86, limbMat, -0.35, -0.78, 0.06, 0, 0, -0.34);
+        addBox(leftArmPivot, 1.18, 1.95, 1.18, limbMat, -0.78, -2.25, 0.22, -0.15, 0, -0.16);
+        for (const cx of [-0.36, 0, 0.36]) {
+          addBox(leftArmPivot, 0.26, 1.05, 0.28, glowMat, -0.78 + cx, -3.45, 0.36, -0.18, 0, 0);
+        }
+        bodyPivot.add(leftArmPivot);
+
+        rightArmPivot = new THREE.Group();
+        rightArmPivot.position.set(1.58, 3.55, 0.08);
+        addBox(rightArmPivot, 0.86, 1.75, 0.86, limbMat, 0.35, -0.78, 0.06, 0, 0, 0.34);
+        addBox(rightArmPivot, 1.18, 1.95, 1.18, limbMat, 0.78, -2.25, 0.22, -0.15, 0, 0.16);
+        for (const cx of [-0.36, 0, 0.36]) {
+          addBox(rightArmPivot, 0.26, 1.05, 0.28, glowMat, 0.78 + cx, -3.45, 0.36, -0.18, 0, 0);
+        }
+        bodyPivot.add(rightArmPivot);
+
+      } else if (cfg.id === 'void_dragon_titan') {
+        // 2. VOID ENDER DRAGON TITAN (~5.4m tall, 7.6m purple wingspan!)
+        const wingTex = makeBlockTexture(drawSolidNoiseCanvas('#7e16d8', '#4c0a8a', 771));
+        const wingMembraneMat = new THREE.MeshLambertMaterial({
+          map: wingTex,
+          color: 0xb654ff,
+          emissive: 0x54089e,
+          emissiveIntensity: 0.52,
+          side: THREE.DoubleSide
+        });
+        allTex.push(wingTex);
+        allMats.push(wingMembraneMat);
+
+        leftLegPivot = new THREE.Group();
+        leftLegPivot.position.set(-0.62, 1.65, 0);
+        addBox(leftLegPivot, 0.56, 1.65, 0.62, limbMat, 0, -0.82, 0);
+        addBox(leftLegPivot, 0.62, 0.26, 0.78, glowMat, 0, -1.52, 0.12);
+        bodyPivot.add(leftLegPivot);
+
+        rightLegPivot = new THREE.Group();
+        rightLegPivot.position.set(0.62, 1.65, 0);
+        addBox(rightLegPivot, 0.56, 1.65, 0.62, limbMat, 0, -0.82, 0);
+        addBox(rightLegPivot, 0.62, 0.26, 0.78, glowMat, 0, -1.52, 0.12);
+        bodyPivot.add(rightLegPivot);
+
+        // Armored purple-veined draconic chest + arched neck
+        addBox(bodyPivot, 1.62, 2.05, 1.38, shirtMat, 0, 2.68, 0);
+        addBox(bodyPivot, 0.96, 1.05, 1.02, limbMat, 0, 3.85, 0.38, 0.22, 0, 0);
+
+        // Elongated horned dragon head + glowing purple roaring jaws
+        headPivot = new THREE.Group();
+        headPivot.position.set(0, 4.45, 0.78);
+        const cranium = new THREE.Mesh(new THREE.BoxGeometry(1.06, 0.98, 1.15), headMats);
+        headPivot.add(cranium);
+        addBox(headPivot, 0.76, 0.42, 0.92, darkMat, 0, 0.08, 0.82);
+        addBox(headPivot, 0.70, 0.24, 0.85, glowMat, 0, -0.34, 0.76, 0.26, 0, 0);
+        for (const side of [-1, 1]) {
+          addBox(headPivot, 0.22, 0.92, 0.24, darkMat, side * 0.48, 0.68, -0.22, -0.45, 0, -side * 0.28);
+          addBox(headPivot, 0.18, 0.62, 0.18, glowMat, side * 0.66, 0.48, -0.38, -0.35, 0, -side * 0.52);
+        }
+        bodyPivot.add(headPivot);
+
+        // MASSIVE articulated flapping voxel dragon wings (7.6 blocks total wingspan!)
+        for (const side of [-1, 1]) {
+          const wp = new THREE.Group();
+          wp.position.set(side * 0.78, 3.55, -0.42);
+          // Bone top spar
+          addBox(wp, 2.45, 0.34, 0.32, darkMat, side * 1.18, 0.95, -0.18, 0, 0, side * 0.36);
+          addBox(wp, 2.05, 0.26, 0.26, darkMat, side * 2.85, 0.72, -0.18, 0, 0, -side * 0.48);
+          // Glowing purple translucent wing panels
+          addBox(wp, 2.25, 1.65, 0.10, wingMembraneMat, side * 1.15, 0.15, -0.22, 0, 0, side * 0.14);
+          addBox(wp, 1.85, 1.45, 0.10, wingMembraneMat, side * 2.65, 0.05, -0.22, 0, 0, -side * 0.26);
+          // Wing rib struts
+          addBox(wp, 0.16, 1.85, 0.18, darkMat, side * 1.35, 0.10, -0.18, 0, 0, side * 0.18);
+          addBox(wp, 0.16, 1.75, 0.18, darkMat, side * 2.25, 0.12, -0.18, 0, 0, -side * 0.12);
+          bodyPivot.add(wp);
+          extraAnimParts.push({ pivot: wp, type: 'wing', side });
+        }
+
+        // Coiled spiked obsidian tail curling behind
+        const tailPivot = new THREE.Group();
+        tailPivot.position.set(0, 1.95, -0.70);
+        for (let k = 0; k < 6; k++) {
+          const ang = k * 0.34;
+          addBox(tailPivot, 0.44 - k * 0.04, 0.42 - k * 0.03, 0.56, limbMat, -Math.sin(ang) * (0.65 + k * 0.42), -0.12 + k * 0.16, -0.42 - k * 0.36, 0, ang, 0);
+        }
+        bodyPivot.add(tailPivot);
+        extraAnimParts.push({ pivot: tailPivot, type: 'tail' });
+
+        // Massive clawed obsidian forelimbs with glowing violet claws
+        leftArmPivot = new THREE.Group();
+        leftArmPivot.position.set(-1.35, 3.25, 0.24);
+        addBox(leftArmPivot, 0.80, 2.45, 0.84, limbMat, -0.45, -1.25, 0.26, -0.24, 0, -0.24);
+        for (const cx of [-0.26, 0, 0.26]) {
+          addBox(leftArmPivot, 0.20, 0.78, 0.24, brightGlowMat, -0.66 + cx, -2.65, 0.58, -0.35, 0, 0);
+        }
+        bodyPivot.add(leftArmPivot);
+
+        rightArmPivot = new THREE.Group();
+        rightArmPivot.position.set(1.35, 3.25, 0.24);
+        addBox(rightArmPivot, 0.80, 2.45, 0.84, limbMat, 0.45, -1.25, 0.26, -0.24, 0, 0.24);
+        for (const cx of [-0.26, 0, 0.26]) {
+          addBox(rightArmPivot, 0.20, 0.78, 0.24, brightGlowMat, 0.66 + cx, -2.65, 0.58, -0.35, 0, 0);
+        }
+        bodyPivot.add(rightArmPivot);
+
+      } else if (cfg.id === 'magma_colossus') {
+        // 3. INFERNO MAGMA COLOSSUS (~5.1m tall, 6.6m wide 4-armed volcanic titan!)
+        leftLegPivot = new THREE.Group();
+        leftLegPivot.position.set(-0.60, 1.45, 0);
+        addBox(leftLegPivot, 0.58, 1.45, 0.62, limbMat, 0, -0.72, 0);
+        addBox(leftLegPivot, 0.62, 0.26, 0.70, glowMat, 0, -1.32, 0.08);
+        bodyPivot.add(leftLegPivot);
+
+        rightLegPivot = new THREE.Group();
+        rightLegPivot.position.set(0.60, 1.45, 0);
+        addBox(rightLegPivot, 0.58, 1.45, 0.62, limbMat, 0, -0.72, 0);
+        addBox(rightLegPivot, 0.62, 0.26, 0.70, glowMat, 0, -1.32, 0.08);
+        bodyPivot.add(rightLegPivot);
+
+        // Massive hunched molten volcanic torso
+        addBox(bodyPivot, 1.88, 2.10, 1.38, shirtMat, 0, 2.45, 0);
+        addBox(bodyPivot, 0.76, 0.76, 0.24, brightGlowMat, 0, 2.38, 0.66);
+
+        // Fiery horned basalt head + 4 curved glowing magma crown-horns!
+        headPivot = new THREE.Group();
+        headPivot.position.set(0, 3.85, 0.34);
+        const head = new THREE.Mesh(new THREE.BoxGeometry(1.26, 1.38, 1.12), headMats);
+        headPivot.add(head);
+        for (const side of [-1, 1]) {
+          addBox(headPivot, 0.28, 1.05, 0.28, glowMat, side * 0.78, 0.78, 0, 0, 0, -side * 0.34);
+          addBox(headPivot, 0.24, 0.72, 0.24, brightGlowMat, side * 0.64, 1.25, 0, 0, 0, side * 0.28);
+          addBox(headPivot, 0.24, 0.85, 0.24, glowMat, side * 0.34, 0.92, -0.22, -0.18, 0, -side * 0.14);
+        }
+        bodyPivot.add(headPivot);
+
+        // 4 MASSIVE arachnid volcanic smasher arms (2 huge front arms + 2 wide outer magma crusher arms!)
+        leftArmPivot = new THREE.Group();
+        leftArmPivot.position.set(-1.35, 3.35, 0.18);
+        addBox(leftArmPivot, 0.86, 1.65, 0.86, limbMat, -0.58, -0.42, 0.14, 0, 0, -0.68);
+        addBox(leftArmPivot, 1.02, 2.15, 1.02, limbMat, -1.25, -1.95, 0.28, -0.18, 0, -0.12);
+        for (const cx of [-0.30, 0, 0.30]) {
+          addBox(leftArmPivot, 0.24, 0.82, 0.24, brightGlowMat, -1.25 + cx, -3.15, 0.42);
+        }
+        bodyPivot.add(leftArmPivot);
+
+        rightArmPivot = new THREE.Group();
+        rightArmPivot.position.set(1.35, 3.35, 0.18);
+        addBox(rightArmPivot, 0.86, 1.65, 0.86, limbMat, 0.58, -0.42, 0.14, 0, 0, 0.68);
+        addBox(rightArmPivot, 1.02, 2.15, 1.02, limbMat, 1.25, -1.95, 0.28, -0.18, 0, 0.12);
+        for (const cx of [-0.30, 0, 0.30]) {
+          addBox(rightArmPivot, 0.24, 0.82, 0.24, brightGlowMat, 1.25 + cx, -3.15, 0.42);
+        }
+        bodyPivot.add(rightArmPivot);
+
+        for (const side of [-1, 1]) {
+          const outer = new THREE.Group();
+          outer.position.set(side * 1.48, 3.05, -0.35);
+          addBox(outer, 0.72, 1.75, 0.72, limbMat, side * 0.92, -0.25, -0.15, 0, 0, side * 0.85);
+          addBox(outer, 0.76, 2.10, 0.76, limbMat, side * 1.68, -1.78, -0.05, 0, 0, side * 0.14);
+          addBox(outer, 0.44, 0.56, 0.44, glowMat, side * 1.75, -2.85, 0.05);
+          bodyPivot.add(outer);
+          extraAnimParts.push({ pivot: outer, type: 'spiderLeg', idx: side > 0 ? 1 : 0, side });
+        }
+
+      } else if (cfg.id === 'frost_lich_king') {
+        // 4. FROST LICH KING TITAN (~5.4m tall, gold crown + gold pauldrons + blazing blue flames + massive ice claws!)
+        const iceTex = makeBlockTexture(drawBossFissureCanvas('#86ccf8', '#d2f2ff', '#4094d8', 811));
+        const goldTex = makeBlockTexture(drawSolidNoiseCanvas('#f2c228', '#b87e0c', 823));
+        const iceMat = new THREE.MeshLambertMaterial({ map: iceTex, emissive: 0x10385a, emissiveIntensity: 0.35 });
+        const goldMat = new THREE.MeshLambertMaterial({ map: goldTex, emissive: 0x3a2600, emissiveIntensity: 0.35 });
+        allTex.push(iceTex, goldTex);
+        allMats.push(iceMat, goldMat);
+
+        // Jagged floating crystal robe/icicle legs
+        leftLegPivot = new THREE.Group();
+        leftLegPivot.position.set(-0.62, 1.55, 0);
+        addBox(leftLegPivot, 0.62, 1.55, 0.62, iceMat, 0, -0.78, 0);
+        bodyPivot.add(leftLegPivot);
+
+        rightLegPivot = new THREE.Group();
+        rightLegPivot.position.set(0.62, 1.55, 0);
+        addBox(rightLegPivot, 0.62, 1.55, 0.62, iceMat, 0, -0.78, 0);
+        bodyPivot.add(rightLegPivot);
+
+        // Swirling frost shard skirt around lower waist
+        for (let k = -2; k <= 2; k++) {
+          addBox(bodyPivot, 0.36, 1.25, 0.32, iceMat, k * 0.42, 1.32, -0.22, 0.25, 0, k * 0.26);
+        }
+
+        // Deep royal frost chest + ornate golden shoulder pauldrons & chest clasps!
+        addBox(bodyPivot, 1.84, 2.25, 1.32, shirtMat, 0, 2.75, 0);
+        for (const side of [-1, 1]) {
+          addBox(bodyPivot, 1.15, 0.42, 1.25, goldMat, side * 1.18, 3.85, 0, 0, 0, -side * 0.25);
+          addBox(bodyPivot, 0.24, 0.78, 0.24, goldMat, side * 0.62, 3.45, 0.68);
+          // Blazing bright icy-blue soul flames rising from shoulders!
+          const flamePiv = new THREE.Group();
+          flamePiv.position.set(side * 1.42, 4.15, -0.18);
+          addBox(flamePiv, 0.46, 1.15, 0.42, brightGlowMat, 0, 0.45, 0, 0, 0, -side * 0.18);
+          addBox(flamePiv, 0.28, 0.85, 0.28, glowMat, side * 0.28, 0.95, 0, 0, 0, -side * 0.28);
+          bodyPivot.add(flamePiv);
+          extraAnimParts.push({ pivot: flamePiv, type: 'flame', side });
+        }
+
+        // Frost skull head + GLEAMING 5-PRONG GOLDEN CROWN reaching ~5.4m!
+        headPivot = new THREE.Group();
+        headPivot.position.set(0, 4.25, 0.16);
+        const head = new THREE.Mesh(new THREE.BoxGeometry(1.16, 1.18, 1.06), headMats);
+        headPivot.add(head);
+        addBox(headPivot, 1.30, 0.28, 1.20, goldMat, 0, 0.68, 0);
+        for (const px of [-0.52, -0.26, 0, 0.26, 0.52]) {
+          addBox(headPivot, 0.18, px === 0 ? 0.58 : 0.42, 0.18, goldMat, px, 0.98, 0.44);
+          addBox(headPivot, 0.18, 0.34, 0.18, goldMat, px, 0.92, -0.44);
+        }
+        bodyPivot.add(headPivot);
+
+        // GIGANTIC pale-ice crystal gauntlet arms banded with gold + 3 huge icicle claws!
+        leftArmPivot = new THREE.Group();
+        leftArmPivot.position.set(-1.58, 3.55, 0.12);
+        addBox(leftArmPivot, 0.96, 1.65, 0.96, iceMat, -0.34, -0.78, 0.08, 0, 0, -0.28);
+        addBox(leftArmPivot, 1.08, 0.26, 1.08, goldMat, -0.56, -1.52, 0.14);
+        addBox(leftArmPivot, 1.28, 1.68, 1.24, iceMat, -0.74, -2.28, 0.22, -0.14, 0, -0.12);
+        for (const cx of [-0.42, 0, 0.42]) {
+          addBox(leftArmPivot, 0.28, 1.12, 0.30, iceMat, -0.74 + cx, -3.45, 0.38, -0.18, 0, 0);
+        }
+        bodyPivot.add(leftArmPivot);
+
+        rightArmPivot = new THREE.Group();
+        rightArmPivot.position.set(1.58, 3.55, 0.12);
+        addBox(rightArmPivot, 0.96, 1.65, 0.96, iceMat, 0.34, -0.78, 0.08, 0, 0, 0.28);
+        addBox(rightArmPivot, 1.08, 0.26, 1.08, goldMat, 0.56, -1.52, 0.14);
+        addBox(rightArmPivot, 1.28, 1.68, 1.24, iceMat, 0.74, -2.28, 0.22, -0.14, 0, 0.12);
+        for (const cx of [-0.42, 0, 0.42]) {
+          addBox(rightArmPivot, 0.28, 1.12, 0.30, iceMat, 0.74 + cx, -3.45, 0.38, -0.18, 0, 0);
+        }
+        bodyPivot.add(rightArmPivot);
+
+      } else if (cfg.id === 'crimson_overlord') {
+        // 5. CRIMSON VOID HALO OVERLORD (~5.5m tall, spinning red energy halo + orbiting floating obsidian cubes + giant red pincer claws!)
+        leftLegPivot = new THREE.Group();
+        leftLegPivot.position.set(-0.62, 1.65, 0);
+        addBox(leftLegPivot, 0.62, 1.65, 0.64, limbMat, 0, -0.82, 0);
+        addBox(leftLegPivot, 0.68, 0.26, 0.70, glowMat, 0, -0.95, 0);
+        bodyPivot.add(leftLegPivot);
+
+        rightLegPivot = new THREE.Group();
+        rightLegPivot.position.set(0.62, 1.65, 0);
+        addBox(rightLegPivot, 0.62, 1.65, 0.64, limbMat, 0, -0.82, 0);
+        addBox(rightLegPivot, 0.68, 0.26, 0.70, glowMat, 0, -0.95, 0);
+        bodyPivot.add(rightLegPivot);
+
+        // Central dark spiked tail
+        addBox(bodyPivot, 0.38, 1.25, 0.42, darkMat, 0, 0.95, -0.58, 0.35, 0, 0);
+
+        // Sleek armored dark obsidian chest with glowing bright-red core column
+        addBox(bodyPivot, 1.38, 2.25, 1.04, shirtMat, 0, 2.78, 0);
+
+        // Demon-horned dark head
+        headPivot = new THREE.Group();
+        headPivot.position.set(0, 4.25, 0.08);
+        const head = new THREE.Mesh(new THREE.BoxGeometry(1.06, 1.08, 1.00), headMats);
+        headPivot.add(head);
+        for (const side of [-1, 1]) {
+          addBox(headPivot, 0.24, 0.62, 0.24, darkMat, side * 0.48, 0.68, 0, 0, 0, -side * 0.26);
+          addBox(headPivot, 0.16, 0.24, 0.16, brightGlowMat, side * 0.56, 0.96, 0);
+        }
+        bodyPivot.add(headPivot);
+
+        // ICONIC SPINNING CRIMSON ENERGY HALO RING + 10 ORBITING FLOATING OBSIDIAN/RED CUBES!
+        const haloPivot = new THREE.Group();
+        haloPivot.position.set(0, 4.15, -0.35);
+        const haloRing = new THREE.Mesh(new THREE.TorusGeometry(1.95, 0.14, 8, 28), brightGlowMat);
+        haloPivot.add(haloRing);
+        for (let k = 0; k < 10; k++) {
+          const a = (k / 10) * Math.PI * 2;
+          const rad = (k % 2 === 0) ? 2.38 : 1.55;
+          const sz = (k % 3 === 0) ? 0.44 : 0.32;
+          addBox(haloPivot, sz, sz, sz, (k % 2 === 0) ? limbMat : glowMat, Math.cos(a) * rad, Math.sin(a) * rad, (k % 2 === 0 ? 0.25 : -0.25), a, a * 0.7, 0);
+        }
+        bodyPivot.add(haloPivot);
+        extraAnimParts.push({ pivot: haloPivot, type: 'halo' });
+
+        // Long articulated dark arms + MASSIVE curved crimson-tipped pincer claws!
+        leftArmPivot = new THREE.Group();
+        leftArmPivot.position.set(-0.98, 3.55, 0.05);
+        addBox(leftArmPivot, 0.56, 1.75, 0.56, limbMat, -0.78, -0.45, 0.10, 0, 0, -0.92);
+        addBox(leftArmPivot, 0.98, 1.65, 0.98, limbMat, -1.65, -1.55, 0.22, -0.18, 0, -0.25);
+        addBox(leftArmPivot, 0.34, 1.05, 0.34, brightGlowMat, -2.05, -2.55, 0.42, -0.22, 0, 0.35);
+        addBox(leftArmPivot, 0.34, 0.95, 0.34, brightGlowMat, -1.25, -2.52, 0.48, -0.22, 0, -0.45);
+        bodyPivot.add(leftArmPivot);
+
+        rightArmPivot = new THREE.Group();
+        rightArmPivot.position.set(0.98, 3.55, 0.05);
+        addBox(rightArmPivot, 0.56, 1.75, 0.56, limbMat, 0.78, -0.45, 0.10, 0, 0, 0.92);
+        addBox(rightArmPivot, 0.98, 1.65, 0.98, limbMat, 1.65, -1.55, 0.22, -0.18, 0, 0.25);
+        addBox(rightArmPivot, 0.34, 1.05, 0.34, brightGlowMat, 2.05, -2.55, 0.42, -0.22, 0, -0.35);
+        addBox(rightArmPivot, 0.34, 0.95, 0.34, brightGlowMat, 1.25, -2.52, 0.48, -0.22, 0, 0.45);
+        bodyPivot.add(rightArmPivot);
+
+      } else {
+        // 6. ANCIENT FOREST OVERGROWTH TITAN (~5.2m tall, branching tree antlers + leafy clusters + 4 gnarled root limbs!)
+        const leafTex = makeBlockTexture(drawSolidNoiseCanvas('#58b41c', '#2a6808', 907));
+        const vineTex = makeBlockTexture(drawSolidNoiseCanvas('#7ed82c', '#3c8810', 919));
+        const leafMat = new THREE.MeshLambertMaterial({ map: leafTex, emissive: 0x102804, emissiveIntensity: 0.25 });
+        const vineMat = new THREE.MeshLambertMaterial({ map: vineTex, emissive: 0x163406, emissiveIntensity: 0.28 });
+        allTex.push(leafTex, vineTex);
+        allMats.push(leafMat, vineMat);
+
+        leftLegPivot = new THREE.Group();
+        leftLegPivot.position.set(-0.68, 1.55, 0);
+        addBox(leftLegPivot, 0.66, 1.55, 0.68, limbMat, 0, -0.78, 0);
+        addBox(leftLegPivot, 0.74, 0.44, 0.74, leafMat, 0, -0.32, 0);
+        bodyPivot.add(leftLegPivot);
+
+        rightLegPivot = new THREE.Group();
+        rightLegPivot.position.set(0.68, 1.55, 0);
+        addBox(rightLegPivot, 0.66, 1.55, 0.68, limbMat, 0, -0.78, 0);
+        addBox(rightLegPivot, 0.74, 0.44, 0.74, leafMat, 0, -0.32, 0);
+        bodyPivot.add(rightLegPivot);
+
+        // Massive gnarled bark & moss torso + hanging forest vines beneath waist!
+        addBox(bodyPivot, 1.88, 2.15, 1.38, shirtMat, 0, 2.55, 0);
+        addBox(bodyPivot, 2.15, 0.68, 1.50, leafMat, 0, 3.45, 0);
+        for (const vx of [-0.65, -0.22, 0.22, 0.65]) {
+          addBox(bodyPivot, 0.16, 1.05, 0.16, vineMat, vx, 1.15, 0.56);
+        }
+
+        // Moss-carved skull head + BRANCHING ANCIENT TREE ANTLERS with leaves!
+        headPivot = new THREE.Group();
+        headPivot.position.set(0, 4.00, 0.26);
+        const head = new THREE.Mesh(new THREE.BoxGeometry(1.16, 1.24, 1.06), headMats);
+        headPivot.add(head);
+        addBox(headPivot, 0.22, 0.72, 0.22, leafMat, 0, 0.88, 0);
+        for (const side of [-1, 1]) {
+          addBox(headPivot, 0.88, 0.24, 0.24, darkMat, side * 0.82, 0.44, 0, 0, 0, side * 0.45);
+          addBox(headPivot, 0.24, 0.92, 0.24, darkMat, side * 1.25, 0.92, 0, 0, 0, -side * 0.24);
+          addBox(headPivot, 0.68, 0.48, 0.64, leafMat, side * 1.38, 1.25, 0);
+          addBox(headPivot, 0.14, 0.65, 0.14, vineMat, side * 1.55, 0.78, 0.12);
+        }
+        bodyPivot.add(headPivot);
+
+        // 4 giant gnarled bark-and-moss limb pillars (2 huge smasher arms + 2 wide outer root braces!)
+        leftArmPivot = new THREE.Group();
+        leftArmPivot.position.set(-1.38, 3.45, 0.16);
+        addBox(leftArmPivot, 0.82, 1.75, 0.82, limbMat, -0.58, -0.58, 0.12, 0, 0, -0.58);
+        addBox(leftArmPivot, 1.04, 0.78, 1.04, leafMat, -0.82, -0.22, 0.12);
+        addBox(leftArmPivot, 0.96, 2.25, 0.96, limbMat, -1.25, -2.05, 0.24, -0.14, 0, -0.14);
+        for (const cx of [-0.28, 0, 0.28]) {
+          addBox(leftArmPivot, 0.22, 0.68, 0.26, darkMat, -1.25 + cx, -3.28, 0.36);
+        }
+        bodyPivot.add(leftArmPivot);
+
+        rightArmPivot = new THREE.Group();
+        rightArmPivot.position.set(1.38, 3.45, 0.16);
+        addBox(rightArmPivot, 0.82, 1.75, 0.82, limbMat, 0.58, -0.58, 0.12, 0, 0, 0.58);
+        addBox(rightArmPivot, 1.04, 0.78, 1.04, leafMat, 0.82, -0.22, 0.12);
+        addBox(rightArmPivot, 0.96, 2.25, 0.96, limbMat, 1.25, -2.05, 0.24, -0.14, 0, 0.14);
+        for (const cx of [-0.28, 0, 0.28]) {
+          addBox(rightArmPivot, 0.22, 0.68, 0.26, darkMat, 1.25 + cx, -3.28, 0.36);
+        }
+        bodyPivot.add(rightArmPivot);
+
+        for (const side of [-1, 1]) {
+          const rootLimb = new THREE.Group();
+          rootLimb.position.set(side * 1.48, 3.10, -0.32);
+          addBox(rootLimb, 0.68, 1.85, 0.68, limbMat, side * 0.98, -0.28, -0.12, 0, 0, side * 0.82);
+          addBox(rootLimb, 0.88, 0.68, 0.88, leafMat, side * 1.45, -0.65, -0.12);
+          addBox(rootLimb, 0.74, 2.15, 0.74, limbMat, side * 1.82, -1.85, -0.05, 0, 0, side * 0.15);
+          bodyPivot.add(rootLimb);
+          extraAnimParts.push({ pivot: rootLimb, type: 'spiderLeg', idx: side > 0 ? 1 : 0, side });
         }
       }
 
-      const shadowMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.36, depthWrite: false });
-      const shadow = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.0), shadowMat);
+      const shadowMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.42, depthWrite: false });
+      const shadow = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 3.2), shadowMat);
       shadow.rotation.x = -Math.PI / 2;
       shadow.position.y = 0.02;
       root.add(shadow);
-
-      // Compute exact world height so heart grid floats cleanly above boss head/accessories
-      const topHeight = (cfg.accessory === 'pirate_hat_cutlass' || cfg.accessory === 'crown_sword_cape' || cfg.accessory === 'lava_horns' || cfg.accessory === 'dragon_wings')
-        ? 2.48 * s
-        : 2.25 * s;
 
       return {
         root, bodyPivot, leftLegPivot, rightLegPivot, leftArmPivot, rightArmPivot, headPivot, shadow,
@@ -2119,7 +2286,8 @@
         textures: allTex,
         extraDisposables: [shadowMat],
         baseEmissive: cfg.emissive,
-        height: topHeight,
+        height: cfg.height,
+        width: 2.2,
         config: cfg
       };
     }
@@ -2129,11 +2297,13 @@
     // =========================================================================
     const chipGeo = new THREE.BoxGeometry(0.18, 0.18, 0.18);
     const ringGeo = new THREE.RingGeometry(0.68, 1.0, 28);
+    const slashGeo = new THREE.RingGeometry(1.45, 2.55, 18, 1, -0.95, 1.90);
     const beamGeo = new THREE.CylinderGeometry(0.55, 0.95, 28, 12, 1, true);
     const chipParticles = [];
     const puffParticles = [];
     const sparkParticles = [];
     const shockwaves = [];
+    const slashArcs = [];
     const lightBeams = [];
     const floatingTexts = [];
     let impactFlashTimer = 0;
@@ -2186,6 +2356,32 @@
         life: duration || 0.36,
         maxLife: duration || 0.36,
         baseRadius: radiusScale || 1.0
+      });
+    }
+
+    function spawnSlashArc(x, y, z, yaw, roll, colorHex, scale, spinDir, duration) {
+      const mat = new THREE.MeshBasicMaterial({
+        color: colorHex || 0x38f0ff,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.94,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const mesh = new THREE.Mesh(slashGeo, mat);
+      mesh.position.set(x, y, z);
+      mesh.rotation.order = 'YXZ';
+      mesh.rotation.set(Math.PI * 0.48, yaw, roll);
+      const s = scale || 1.15;
+      mesh.scale.set(s, s, s);
+      scene.add(mesh);
+      slashArcs.push({
+        mesh,
+        mat,
+        life: duration || 0.24,
+        maxLife: duration || 0.24,
+        baseScale: s,
+        spinDir: spinDir || 1
       });
     }
 
@@ -2530,27 +2726,8 @@
     let bossKills = 0;
     let povMode = 'cinema'; // 'cinema' (Golden-Arc best views) | 'classic'
 
-    // Brief celebratory combat toast (e.g. "ZOMBIE BOSS DEFEATED!", "NEW BOSS: PETER BOSS!")
-    let toastText = '';
-    let toastColor = '#ffd21c';
-    let toastTimer = 0;
-
-    function showToast(text, color, duration) {
-      toastText = text;
-      toastColor = color || '#ffd21c';
-      toastTimer = duration || 1.9;
-    }
-
-    function updateStatsBar() {
-      if (!arenaStatsEl) return;
-      const gNum = (currentRoundIndex % GOLEM_CATALOG.length) + 1;
-      const bNum = (currentBossIndex % BOSS_TYPES.length) + 1;
-      const bName = BOSS_TYPES[currentBossIndex % BOSS_TYPES.length].name;
-      arenaStatsEl.textContent =
-        'Golem #' + gNum + '/' + GOLEM_CATALOG.length +
-        ' • Boss #' + bNum + '/' + BOSS_TYPES.length + ' (' + bName + ')' +
-        ' • KOs: ' + bossKills;
-    }
+    function showToast() {}
+    function updateStatsBar() {}
 
     // Active Boss state
     let bossObj = null;
@@ -2572,8 +2749,15 @@
       hitCounter: 0,
       rageSparkTimer: 0,
       hurtTimer: 0,
-      attackTimer: 0.78,
+      recoil: 0,
+      attackTimer: 0.55,
       attackSwing: 0,
+      attackActive: false,
+      attackProgress: 0,
+      attackDuration: 0.62,
+      attackType: 0,
+      attackHitFired: false,
+      comboIndex: 0,
       walkPhase: 0,
       animTime: 0,
       dying: false,
@@ -2612,8 +2796,15 @@
       boss.hitCounter = 0;
       boss.rageSparkTimer = 0;
       boss.hurtTimer = 0;
-      boss.attackTimer = 0.78;
+      boss.recoil = 0;
+      boss.attackTimer = 0.45;
       boss.attackSwing = 0;
+      boss.attackActive = false;
+      boss.attackProgress = 0;
+      boss.attackDuration = 0.62;
+      boss.attackType = 0;
+      boss.attackHitFired = false;
+      boss.comboIndex = 0;
       boss.walkPhase = 0;
       boss.dying = false;
       boss.deathTimer = 0;
@@ -2699,23 +2890,23 @@
     let phaseTimer = 0;
 
     ensureStatueQueue();
-    spawnBossEntity(0, 2.75, -13.4, false);
-    // t=0 opens mid-clash with durable Oak Log Golem (15♥) vs towering Zombie Boss (170♥)
-    spawnGolemEntity(0, 0.45, -11.4, 15);
+    spawnBossEntity(0, 3.25, -13.6, false);
+    // t=0 opens mid-clash: 2.70m Iron Golem vs Colossal 5.2m Sculk Warden Titan!
+    spawnGolemEntity(0, 0.20, -11.9, getGolemAsset(0).hearts);
 
-    // Camera state: Curated Golden-Arc Cinema Fight views (stays in best front angles!)
+    // Camera state: Curated Golden-Arc Cinema Fight framed in heroic 3/4 FRONT view of the colossal 5.2-5.5m Raid Titans!
     const camState = {
-      x: 5.2,
-      y: 3.10,
-      z: -4.4,
-      lookX: 1.1,
-      lookY: 2.15,
-      lookZ: -12.6,
-      directorTime: 0.45,
-      orbitAngle: -0.35,
+      x: -1.45,
+      y: 3.55,
+      z: -2.25,
+      lookX: 1.55,
+      lookY: 2.75,
+      lookZ: -12.8,
+      directorTime: 0.25,
+      orbitAngle: -0.28,
       userOrbitOffset: 0.0,
-      orbitRadius: 8.8,
-      orbitHeight: 3.15,
+      orbitRadius: 11.2,
+      orbitHeight: 3.55,
       swayTime: 0,
       shake: 0,
       classicYaw: 0
@@ -2747,22 +2938,30 @@
     }
 
     function setTint(materials, redAmount, baseEmissive) {
-      const br = ((baseEmissive || 0) >> 16) & 255;
-      const bg = ((baseEmissive || 0) >> 8) & 255;
-      const bb = (baseEmissive || 0) & 255;
       for (let i = 0; i < materials.length; i++) {
         const m = materials[i];
         if (!m || !m.color || !m.emissive) continue;
+        if (!m.userData) m.userData = {};
+        if (!m.userData._origColor) {
+          m.userData._origColor = m.color.clone();
+          m.userData._origEmissive = m.emissive.clone();
+        }
+        const oc = m.userData._origColor;
+        const oe = m.userData._origEmissive;
         if (redAmount > 0.01) {
-          m.color.setRGB(1.0, 1.0 - redAmount * 0.62, 1.0 - redAmount * 0.62);
+          m.color.setRGB(
+            Math.min(1, oc.r * (1.0 + redAmount * 0.25)),
+            oc.g * (1.0 - redAmount * 0.58),
+            oc.b * (1.0 - redAmount * 0.58)
+          );
           m.emissive.setRGB(
-            Math.min(1, br / 255 + redAmount * 0.48),
-            Math.min(1, bg / 255 + redAmount * 0.06),
-            Math.min(1, bb / 255 + redAmount * 0.08)
+            Math.min(1, oe.r + redAmount * 0.42),
+            oe.g * (1.0 - redAmount * 0.35),
+            oe.b * (1.0 - redAmount * 0.35)
           );
         } else {
-          m.color.setRGB(1, 1, 1);
-          m.emissive.setRGB(br / 255, bg / 255, bb / 255);
+          m.color.copy(oc);
+          m.emissive.copy(oe);
         }
       }
     }
@@ -2812,10 +3011,10 @@
         if (asset.pattern === 'tnt' && bossObj && !boss.dying) {
           spawnShockwave(activeGolem.x, activeGolem.z, 0xff7714, 7.2, 0.58);
           spawnSparks(activeGolem.x, 1.6, activeGolem.z, '#ffaa22', 22, 8.2);
-          spawnFloatingText(activeGolem.x, 3.2, activeGolem.z, 'BOOM -24!', '#ff8818', 1.55);
+          spawnFloatingText(activeGolem.x, 3.2, activeGolem.z, 'BOOM -16!', '#ff8818', 1.55);
           triggerImpactFlash('#ff7714', 0.28);
           hitStopTimer = 0.04;
-          damageBoss(24, true, true);
+          damageBoss(16, true, true);
         }
 
         if (phase === 'FIGHT') {
@@ -2828,8 +3027,9 @@
     function damageBoss(amount, isPlayerPowerStrike, isCrit) {
       if (!bossObj || boss.dying || boss.dropping) return;
       boss.hp = Math.max(0, boss.hp - amount);
-      boss.hurtTimer = 0.24;
+      boss.hurtTimer = 0.13;
       const bigHit = !!(isPlayerPowerStrike || isCrit);
+      boss.recoil = Math.max(boss.recoil, bigHit ? 1.0 : 0.62);
       camState.shake = Math.min(0.42, camState.shake + (bigHit ? 0.16 : 0.08));
       Sound.playBossHurt(bossObj.config.soundPitch);
 
@@ -2934,7 +3134,7 @@
         if (activeGolem && !activeGolem.dying) {
           activeGolem.attackSwing = 1.0;
         }
-        damageBoss(8, true, true);
+        damageBoss(5, true, true);
       } else if (phase === 'MOVE_CREATE') {
         placePumpkinNow();
       } else if (phase === 'PUMPKIN_ON') {
@@ -2942,89 +3142,6 @@
       } else if (phase === 'GOLEM_DEATH') {
         phaseTimer = Math.max(phaseTimer, 0.56);
       }
-    }
-
-    // POV Mode Toggle Button
-    const povBtn = document.getElementById('povBtn');
-    const povBtnLabel = document.getElementById('povBtnLabel');
-    if (povBtn) {
-      povBtn.addEventListener('pointerdown', (e) => { e.stopPropagation(); });
-      povBtn.addEventListener('pointerup', (e) => { e.stopPropagation(); });
-      povBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        povBtn.blur();
-        Sound.unlock();
-        povMode = (povMode === 'cinema') ? 'classic' : 'cinema';
-        if (povBtnLabel) {
-          povBtnLabel.textContent = (povMode === 'cinema') ? 'POV: Cinema Fight' : 'POV: Classic';
-        }
-      });
-    }
-
-    // Download Single-File Standalone HTML Button
-    const downloadBtn = document.getElementById('downloadBtn');
-    const downloadBtnLabel = document.getElementById('downloadBtnLabel');
-    let downloadFeedbackTimer = 0;
-    if (downloadBtn) {
-      downloadBtn.addEventListener('pointerdown', (e) => { e.stopPropagation(); });
-      downloadBtn.addEventListener('pointerup', (e) => { e.stopPropagation(); });
-      downloadBtn.addEventListener('click', async (e) => {
-        e.stopPropagation();
-        downloadBtn.blur();
-        if (downloadBtnLabel) {
-          downloadBtnLabel.textContent = 'Packaging offline .html...';
-        }
-        const clone = document.documentElement.cloneNode(true);
-        // Strip any dev-server injected scripts/styles/links so the downloaded file is 100% standalone
-        clone.querySelectorAll('script').forEach((s) => {
-          if (s.id !== 'threeCdn' && s.id !== 'gameScript') s.remove();
-        });
-        clone.querySelectorAll('style').forEach((st) => {
-          if (st.id !== 'gameStyle') st.remove();
-        });
-        clone.querySelectorAll('link[rel="modulepreload"], link[href*="@vite"]').forEach((l) => l.remove());
-        const clonedBtn = clone.querySelector('#downloadBtn');
-        if (clonedBtn) clonedBtn.remove();
-        const clonedStage = clone.querySelector('#stage');
-        if (clonedStage) clonedStage.removeAttribute('style');
-
-        // Inline Three.js so the downloaded 1-sub-golem.html works 100% offline as ONE file!
-        const clonedThree = clone.querySelector('#threeCdn');
-        if (clonedThree && clonedThree.getAttribute('src')) {
-          try {
-            const resp = await fetch('/three.min.js');
-            if (resp.ok) {
-              const threeCode = (await resp.text()).replace(/<\/script/gi, '<\\/script');
-              clonedThree.removeAttribute('src');
-              clonedThree.textContent = threeCode;
-            } else {
-              clonedThree.setAttribute('src', 'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js');
-            }
-          } catch (err) {
-            clonedThree.setAttribute('src', 'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js');
-          }
-        }
-
-        const html = '<!doctype html>\n' + clone.outerHTML;
-        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = '1-sub-golem.html';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 2000);
-
-        if (downloadBtnLabel) {
-          downloadBtnLabel.textContent = 'Downloaded 1-sub-golem.html!';
-          if (downloadFeedbackTimer) clearTimeout(downloadFeedbackTimer);
-          downloadFeedbackTimer = window.setTimeout(() => {
-            downloadBtnLabel.textContent = 'Download Game (.html)';
-            downloadFeedbackTimer = 0;
-          }, 2000);
-        }
-      });
     }
 
     stageEl.addEventListener('pointerdown', (e) => {
@@ -3061,9 +3178,6 @@
         handlePrimaryAction();
       } else if (e.code === 'KeyC') {
         povMode = (povMode === 'cinema') ? 'classic' : 'cinema';
-        if (povBtnLabel) {
-          povBtnLabel.textContent = (povMode === 'cinema') ? 'POV: Cinema Fight' : 'POV: Classic';
-        }
       }
     });
 
@@ -3081,7 +3195,6 @@
       camState.swayTime += dt;
       boss.animTime += dt;
 
-      if (toastTimer > 0) toastTimer = Math.max(0, toastTimer - dt);
       if (impactFlashTimer > 0) impactFlashTimer = Math.max(0, impactFlashTimer - dt);
       if (camState.shake > 0) camState.shake = Math.max(0, camState.shake - dt * 1.4);
 
@@ -3142,18 +3255,19 @@
             }
           }
 
-          // Maintain clean 2.55-block melee gap so towering Boss & Golem don't clip
+          // Maintain crisp melee gap proportional to golem size (1.95m for Iron Golem, 1.45m for 0.98m Copper Golem)
           const toBossX = boss.x - activeGolem.x;
           const toBossZ = boss.z - activeGolem.z;
           const distBetween = Math.hypot(toBossX, toBossZ) || 0.001;
           activeGolem.rotY = Math.atan2(toBossX, toBossZ);
           boss.rotY = Math.atan2(-toBossX, -toBossZ);
 
-          if (distBetween > 2.70) {
-            const gSpeed = 6.4;
+          const meleeRange = activeGolem.obj.isCopperMini ? 2.75 : 3.25;
+          if (distBetween > meleeRange) {
+            const gSpeed = activeGolem.obj.isCopperMini ? 5.6 : 6.4;
             activeGolem.x += (toBossX / distBetween) * gSpeed * dt;
             activeGolem.z += (toBossZ / distBetween) * gSpeed * dt;
-            activeGolem.walkPhase += dt * 10.5;
+            activeGolem.walkPhase += dt * (activeGolem.obj.isCopperMini ? 14.0 : 10.5);
           } else {
             // Balanced weighty melee clash!
             activeGolem.walkPhase += dt * 3.0;
@@ -3169,14 +3283,20 @@
             }
 
             if (phase === 'FIGHT' && !boss.dying) {
-              boss.attackTimer -= dt;
-              if (boss.attackTimer <= 0) {
-                boss.attackTimer = bossEnraged ? 0.66 : 0.78;
-                boss.attackSwing = 1.0;
-                boss.hitCounter++;
-                const isHeavySlam = (boss.hitCounter % 4 === 0);
-                const bDmg = isHeavySlam ? boss.atk * 1.5 : boss.atk;
-                damageGolem(bDmg, isHeavySlam);
+              if (!boss.attackActive) {
+                boss.attackTimer -= dt;
+                if (boss.attackTimer <= 0) {
+                  // Launch choreographed 3-phase Titan Attack (Windup -> Explosive Strike -> Follow-Through!)
+                  boss.attackActive = true;
+                  boss.attackProgress = 0;
+                  boss.attackHitFired = false;
+                  boss.attackType = boss.comboIndex % 4; // 0:Right Swipe, 1:Left Cleave, 2:Twin Overhead Crush, 3:Signature Ultimate!
+                  boss.comboIndex++;
+                  const speedMult = bossEnraged ? 0.86 : 1.0;
+                  const baseDur = boss.attackType === 3 ? 0.78 : (boss.attackType === 2 ? 0.68 : 0.58);
+                  boss.attackDuration = baseDur * speedMult;
+                  boss.attackTimer = bossEnraged ? 0.24 : 0.34;
+                }
               }
             }
           }
@@ -3330,46 +3450,253 @@
         boss.vz *= bDamp;
 
         if (boss.hurtTimer > 0) boss.hurtTimer = Math.max(0, boss.hurtTimer - dt);
-        if (boss.attackSwing > 0) boss.attackSwing = Math.max(0, boss.attackSwing - dt * 4.8);
+        if (boss.recoil > 0) boss.recoil = Math.max(0, boss.recoil - dt * 5.2);
+
+        // Advance choreographed 3-phase Boss Attack & fire synchronized impact frame!
+        let windupVal = 0;
+        let strikeVal = 0;
+        let followVal = 0;
+        if (boss.attackActive) {
+          if (boss.dying || boss.dropping || phase !== 'FIGHT') {
+            boss.attackActive = false;
+            boss.attackProgress = 0;
+          } else {
+            boss.attackProgress += dt / Math.max(0.25, boss.attackDuration);
+            const p = boss.attackProgress;
+            if (p < 0.42) {
+              // Phase 1: Anticipation / Telegraph windup (smooth ease-out coil)
+              const t = p / 0.42;
+              windupVal = 1 - Math.pow(1 - t, 2.4);
+            } else if (p < 0.60) {
+              // Phase 2: Explosive Snap Strike!
+              const t = (p - 0.42) / 0.18;
+              const snap = t * t * (3 - 2 * t);
+              windupVal = 1 - snap;
+              strikeVal = snap;
+            } else if (p < 1.0) {
+              // Phase 3: Heavy Follow-through & Elastic Recovery
+              const t = (p - 0.60) / 0.40;
+              strikeVal = Math.pow(1 - t, 1.8);
+              followVal = Math.sin(t * Math.PI) * (1 - t * 0.5);
+            } else {
+              boss.attackActive = false;
+              boss.attackProgress = 0;
+            }
+
+            // Fire exact synchronized hit impact + 3D Elemental Slash Arcs + Signature Ultimate VFX!
+            if (!boss.attackHitFired && p >= 0.48 && activeGolem && !activeGolem.dying) {
+              boss.attackHitFired = true;
+              boss.hitCounter++;
+              const atkType = boss.attackType;
+              const isHeavySlam = (atkType === 2 || atkType === 3);
+              const isUlt = (atkType === 3);
+              const bDmg = isUlt ? boss.atk * 1.55 : (atkType === 2 ? boss.atk * 1.25 : boss.atk);
+              const elemHex = bossObj.config.chipColor;
+              const elemNum = parseInt(elemHex.replace('#', ''), 16);
+              const hitX = (boss.x * 0.35 + activeGolem.x * 0.65);
+              const hitZ = (boss.z * 0.35 + activeGolem.z * 0.65);
+
+              // Forward lunge momentum into the blow
+              const fwdX = Math.sin(boss.rotY);
+              const fwdZ = Math.cos(boss.rotY);
+              boss.vx += fwdX * (isUlt ? 3.2 : 1.8);
+              boss.vz += fwdZ * (isUlt ? 3.2 : 1.8);
+
+              if (atkType === 0) {
+                // Right Heavy Claw Swipe -> diagonal slash arc + swipe whoosh
+                Sound.playBossSwipe(bossObj.config.soundPitch);
+                spawnSlashArc(hitX, 2.05, hitZ, boss.rotY, 0.48, elemNum, 1.35, 1, 0.24);
+                spawnSparks(hitX, 1.8, hitZ, elemHex, 10, 5.2);
+              } else if (atkType === 1) {
+                // Left Cross Cleave -> opposite diagonal arc + swipe whoosh
+                Sound.playBossSwipe(bossObj.config.soundPitch * 1.08);
+                spawnSlashArc(hitX, 2.15, hitZ, boss.rotY, -0.52, elemNum, 1.38, -1, 0.24);
+                spawnSparks(hitX, 1.9, hitZ, elemHex, 10, 5.6);
+              } else if (atkType === 2) {
+                // Twin Overhead Crush -> giant vertical slam arc + elemental shockwave!
+                Sound.playBossSlam(bossObj.config.soundPitch);
+                spawnSlashArc(hitX, 2.25, hitZ, boss.rotY, 0.08, elemNum, 1.65, 1, 0.28);
+                spawnShockwave(hitX, hitZ, elemNum, 5.4, 0.46);
+                spawnBlockChips(hitX, 0.4, hitZ, elemHex, 14, 1.8);
+                spawnSparks(hitX, 1.5, hitZ, elemHex, 16, 6.8);
+                hitStopTimer = 0.028;
+              } else {
+                // Move 3: BOSS SIGNATURE ELEMENTAL ULTIMATE!
+                Sound.playBossSlam(bossObj.config.soundPitch * 0.85);
+                hitStopTimer = 0.045;
+                camState.shake = Math.min(0.46, camState.shake + 0.24);
+                triggerImpactFlash(elemHex, 0.24);
+                spawnShockwave(hitX, hitZ, elemNum, 7.6, 0.58);
+                spawnShockwave(boss.x, boss.z, 0xffffff, 4.4, 0.38);
+                spawnBlockChips(hitX, 0.5, hitZ, elemHex, 20, 2.4);
+                spawnSparks(hitX, 2.1, hitZ, elemHex, 24, 8.2);
+
+                const bid = bossObj.config.id;
+                if (bid === 'crimson_overlord') {
+                  // Crossed X-rip crimson slash arcs!
+                  spawnSlashArc(hitX, 2.35, hitZ, boss.rotY, 0.65, 0xff1c28, 1.90, 1, 0.30);
+                  spawnSlashArc(hitX, 2.35, hitZ, boss.rotY, -0.65, 0xff5a64, 1.90, -1, 0.30);
+                } else if (bid === 'void_dragon_titan') {
+                  // Void breath pillar + sweeping purple wing-burst arc!
+                  spawnLightBeam(hitX, hitZ, 0xc432ff, 1.15, 0.36);
+                  spawnSlashArc(hitX, 2.20, hitZ, boss.rotY, 0.0, 0xd84dff, 2.05, 1, 0.30);
+                } else if (bid === 'frost_lich_king') {
+                  // Glacial shatter pillar + twin frost arcs!
+                  spawnLightBeam(hitX, hitZ, 0x4ef0ff, 1.05, 0.34);
+                  spawnSlashArc(hitX, 2.15, hitZ, boss.rotY, 0.36, 0x7ef6ff, 1.85, 1, 0.28);
+                  spawnSlashArc(hitX, 2.15, hitZ, boss.rotY, -0.36, 0xffffff, 1.65, -1, 0.26);
+                } else if (bid === 'sculk_warden_titan') {
+                  // Sonic boom cyan pulse rings + chest blast beam!
+                  spawnLightBeam(hitX, hitZ, 0x1cf0ff, 1.25, 0.34);
+                  spawnSlashArc(hitX, 2.25, hitZ, boss.rotY, 0.0, 0x26f4ff, 2.0, 1, 0.30);
+                } else if (bid === 'magma_colossus') {
+                  // Volcanic eruption double magma arcs + fiery pillar!
+                  spawnLightBeam(hitX, hitZ, 0xff6a10, 1.18, 0.34);
+                  spawnSlashArc(hitX, 1.95, hitZ, boss.rotY, 0.42, 0xff9a18, 1.90, 1, 0.28);
+                  spawnSlashArc(hitX, 1.95, hitZ, boss.rotY, -0.42, 0xff3b08, 1.90, -1, 0.28);
+                } else {
+                  // Ancient Forest Titan: Earthshaker emerald pillar + sweeping root slam!
+                  spawnLightBeam(hitX, hitZ, 0x76e026, 1.15, 0.34);
+                  spawnSlashArc(hitX, 2.05, hitZ, boss.rotY, 0.25, 0x9cff38, 1.92, -1, 0.28);
+                }
+              }
+
+              damageGolem(bDmg, isHeavySlam);
+            }
+          }
+        }
 
         bossObj.root.position.set(boss.x, boss.y, boss.z);
         bossObj.root.rotation.set(boss.rotX, boss.rotY, boss.rotZ);
         bossObj.shadow.visible = !boss.dying && !boss.dropping;
 
+        // Compute alive full-body titan kinematics: breathing + choreographed combo + directional hurt recoil!
         const bLeg = Math.sin(boss.walkPhase) * 0.42;
-        bossObj.leftLegPivot.rotation.x = bLeg;
-        bossObj.rightLegPivot.rotation.x = -bLeg;
+        const breath = Math.sin(boss.animTime * 3.0);
+        const breathBob = breath * 0.065;
+        const recoilPush = Math.sin(boss.recoil * Math.PI * 0.5);
 
-        if (bossObj.config.id === 'zombie') {
-          const zSlam = boss.attackSwing > 0 ? Math.sin(boss.attackSwing * Math.PI) * 0.85 : 0;
-          bossObj.leftArmPivot.rotation.x = -1.25 - zSlam + Math.sin(boss.animTime * 3) * 0.08;
-          bossObj.rightArmPivot.rotation.x = -1.25 - zSlam - Math.sin(boss.animTime * 3) * 0.08;
-        } else {
-          bossObj.leftArmPivot.rotation.x = -bLeg * 0.55;
-          bossObj.rightArmPivot.rotation.x = boss.attackSwing > 0
-            ? -Math.sin(boss.attackSwing * Math.PI) * 1.75
-            : bLeg * 0.55;
+        let bodyPitch = 0.05 + breath * 0.035 - recoilPush * 0.24;
+        let bodyYaw = Math.sin(boss.animTime * 1.6) * 0.05;
+        let bodyRoll = Math.sin(boss.walkPhase) * 0.04;
+        let bodyY = Math.max(0, breathBob);
+        let bodyZ = -recoilPush * 0.26;
+        let headPitch = -0.04 + breath * 0.04 - recoilPush * 0.32;
+        let headYaw = -bodyYaw * 0.45;
+
+        let lArmX = -0.22 - bLeg * 0.46 + breath * 0.07 - recoilPush * 0.35;
+        let rArmX = -0.22 + bLeg * 0.46 - breath * 0.07 - recoilPush * 0.35;
+        let lArmZ = -0.08 - breath * 0.04;
+        let rArmZ = 0.08 + breath * 0.04;
+
+        if (boss.attackActive && !boss.dying) {
+          const atkType = boss.attackType;
+          if (atkType === 0) {
+            // Move 0: Right Heavy Claw Swipe (twist back right -> explosive cross-slash left!)
+            bodyYaw += -windupVal * 0.58 + strikeVal * 0.64;
+            bodyPitch += -windupVal * 0.16 + strikeVal * 0.30 + followVal * 0.08;
+            bodyRoll += -windupVal * 0.12 + strikeVal * 0.16;
+            bodyZ += -windupVal * 0.22 + strikeVal * 0.58;
+            bodyY += windupVal * 0.12 - strikeVal * 0.10;
+            headPitch += -windupVal * 0.20 + strikeVal * 0.18;
+            headYaw += windupVal * 0.34 - strikeVal * 0.32;
+
+            rArmX = -0.25 - windupVal * 1.95 - strikeVal * 0.55 + followVal * 0.25;
+            rArmZ = 0.12 + windupVal * 0.68 - strikeVal * 0.85;
+            lArmX = -0.30 - windupVal * 0.40 + strikeVal * 0.52;
+            lArmZ = -0.14 - windupVal * 0.22 - strikeVal * 0.32;
+          } else if (atkType === 1) {
+            // Move 1: Left Power Cleave / Uppercut (coil left -> explosive slash right!)
+            bodyYaw += windupVal * 0.58 - strikeVal * 0.64;
+            bodyPitch += -windupVal * 0.14 + strikeVal * 0.28 + followVal * 0.08;
+            bodyRoll += windupVal * 0.12 - strikeVal * 0.16;
+            bodyZ += -windupVal * 0.22 + strikeVal * 0.58;
+            bodyY += windupVal * 0.10 - strikeVal * 0.08;
+            headPitch += -windupVal * 0.18 + strikeVal * 0.16;
+            headYaw += -windupVal * 0.34 + strikeVal * 0.32;
+
+            lArmX = -0.25 - windupVal * 1.95 - strikeVal * 0.55 + followVal * 0.25;
+            lArmZ = -0.12 - windupVal * 0.68 + strikeVal * 0.85;
+            rArmX = -0.30 - windupVal * 0.40 + strikeVal * 0.52;
+            rArmZ = 0.14 + windupVal * 0.22 + strikeVal * 0.32;
+          } else if (atkType === 2) {
+            // Move 2: Twin-Fist Overhead Crush (rear tall -> slam straight through the earth!)
+            bodyPitch += -windupVal * 0.34 + strikeVal * 0.44 + followVal * 0.14;
+            bodyZ += -windupVal * 0.32 + strikeVal * 0.72;
+            bodyY += windupVal * 0.42 - strikeVal * 0.16;
+            headPitch += -windupVal * 0.45 + strikeVal * 0.34;
+
+            lArmX = -0.20 - windupVal * 2.55 - strikeVal * 0.38 + followVal * 0.30;
+            rArmX = -0.20 - windupVal * 2.55 - strikeVal * 0.38 + followVal * 0.30;
+            lArmZ = -0.10 - windupVal * 0.36 + strikeVal * 0.28;
+            rArmZ = 0.10 + windupVal * 0.36 - strikeVal * 0.28;
+          } else {
+            // Move 3: Signature Colossal Ultimate (airborne leap roar -> earth-shattering twin slam!)
+            const leapArc = Math.sin(Math.min(1, boss.attackProgress / 0.54) * Math.PI);
+            bodyPitch += -windupVal * 0.42 + strikeVal * 0.52 + followVal * 0.16;
+            bodyZ += -windupVal * 0.38 + strikeVal * 0.88;
+            bodyY += leapArc * 0.88 - strikeVal * 0.18;
+            headPitch += -windupVal * 0.56 + strikeVal * 0.38;
+
+            lArmX = -0.20 - windupVal * 2.75 - strikeVal * 0.42 + followVal * 0.35;
+            rArmX = -0.20 - windupVal * 2.75 - strikeVal * 0.42 + followVal * 0.35;
+            lArmZ = -0.12 - windupVal * 0.55 + strikeVal * 0.42;
+            rArmZ = 0.12 + windupVal * 0.55 - strikeVal * 0.42;
+          }
         }
+
+        // Apply smooth full-body kinematics to bodyPivot, headPivot, arms, and counter-planted legs!
+        bossObj.bodyPivot.position.set(0, Math.max(-0.18, bodyY), bodyZ);
+        bossObj.bodyPivot.rotation.set(bodyPitch, bodyYaw, bodyRoll);
+        if (bossObj.headPivot) {
+          bossObj.headPivot.rotation.set(headPitch, headYaw, 0);
+        }
+
+        bossObj.leftArmPivot.rotation.set(lArmX, 0, lArmZ);
+        bossObj.rightArmPivot.rotation.set(rArmX, 0, rArmZ);
+
+        // Legs counter-balance bodyPitch so feet stay grounded during swipes & brace during slams!
+        const airTuck = bodyY > 0.25 ? (bodyY - 0.25) * 0.55 : 0;
+        bossObj.leftLegPivot.rotation.x = bLeg - bodyPitch * 0.65 + airTuck;
+        bossObj.rightLegPivot.rotation.x = -bLeg - bodyPitch * 0.65 + airTuck;
 
         if (bossObj.extraAnimParts && bossObj.extraAnimParts.length > 0) {
           for (let i = 0; i < bossObj.extraAnimParts.length; i++) {
             const p = bossObj.extraAnimParts[i];
             if (p.type === 'wing') {
-              p.pivot.rotation.y = p.side * (0.28 + Math.sin(boss.animTime * 5.2) * 0.34);
+              // Wings flare wide back on windup, snap powerfully forward on strike!
+              const wingCombatY = -windupVal * 0.58 + strikeVal * 0.72;
+              const wingCombatZ = windupVal * 0.34 - strikeVal * 0.28;
+              p.pivot.rotation.y = p.side * (0.25 + Math.sin(boss.animTime * 4.8) * 0.34 + wingCombatY);
+              p.pivot.rotation.z = p.side * (Math.cos(boss.animTime * 4.8) * 0.14 + wingCombatZ);
             } else if (p.type === 'spiderLeg') {
-              p.pivot.rotation.x = Math.sin(boss.animTime * 6.5 + p.idx * 1.4) * 0.22;
+              // Extra magma/sculk/forest limbs rear up & smash down with the main combo!
+              const slamLift = -windupVal * 1.15 + strikeVal * 0.55;
+              p.pivot.rotation.x = Math.sin(boss.animTime * 5.8 + p.idx * 1.4) * 0.20 + slamLift;
+            } else if (p.type === 'halo') {
+              // Crimson Halo super-accelerates and pulses larger during attacks!
+              const spinBoost = boss.attackActive ? 4.8 : 1.35;
+              p.pivot.rotation.z += dt * spinBoost;
+              const hScale = 1.0 + windupVal * 0.18 + strikeVal * 0.24;
+              p.pivot.scale.set(hScale, hScale, 1);
+            } else if (p.type === 'flame') {
+              // Frost Lich King shoulder flames blaze huge on windup & strike!
+              const pulse = 0.88 + Math.sin(boss.animTime * 11.5 + p.side) * 0.22 + windupVal * 0.55 + strikeVal * 0.85;
+              p.pivot.scale.set(1 + strikeVal * 0.3, pulse, 1 + strikeVal * 0.3);
+            } else if (p.type === 'tail') {
+              const tailWhip = (boss.attackActive ? Math.sin(boss.attackProgress * Math.PI * 2) * 0.55 : 0);
+              p.pivot.rotation.y = Math.sin(boss.animTime * 3.4) * 0.32 + tailWhip;
             }
           }
         }
 
-        const bossFlash = boss.dying ? 0.94 : (boss.hurtTimer > 0 ? 0.84 : 0);
+        const bossFlash = boss.dying ? 0.85 : (boss.hurtTimer > 0 ? 0.45 : 0);
         setTint(bossObj.materials, bossFlash, bossObj.baseEmissive);
       }
 
       // -----------------------------------------------------------------------
       // GOLDEN-ARC "CINEMA FIGHT" BEST-VIEW CAMERA (NO BLIND 360° BACK-SPIN!)
-      // Always stays in heroic front-hemisphere angles showing BOTH fighters
-      // side-by-side AND the endless 45-statue army stretching to the horizon!
+      // Always frames the colossal 5.2-5.5m Raid Titan, the Golem, and the 55-statue line!
       // -----------------------------------------------------------------------
       const focusGolemX = activeGolem ? activeGolem.x : (anchorX + 0.6);
       const focusGolemZ = activeGolem ? activeGolem.z : (-11.5 + anchorZ);
@@ -3383,37 +3710,35 @@
           }
         } else if (phase === 'BOSS_DEATH' || phase === 'BOSS_SPAWN') {
           camState.directorTime += dt * 1.1;
-          const ang = 0.22 + Math.sin(camState.directorTime * 0.7) * 0.48 + camState.userOrbitOffset;
+          const ang = -0.22 + Math.sin(camState.directorTime * 0.7) * 0.38 + camState.userOrbitOffset;
           camState.orbitAngle = ang;
-          const rad = 8.6;
-          const h = 2.95 + Math.cos(camState.directorTime * 0.9) * 0.35;
-          _camGoalLook.set(boss.x, Math.max(1.9, boss.y + 2.0), boss.z);
+          const rad = 11.4;
+          const h = 3.65 + Math.cos(camState.directorTime * 0.9) * 0.35;
+          _camGoalLook.set(boss.x, Math.max(2.6, boss.y + 2.6), boss.z);
           _camGoalPos.set(
             _camGoalLook.x + Math.sin(ang) * rad,
             h,
             _camGoalLook.z + Math.cos(ang) * rad
           );
         } else {
-          // Curated Golden-Arc Cinema Director: sweeps smoothly between -26° (left-front hero clash)
-          // through +22° (center-right power angle) to +58° (dramatic titan angle showcasing the endless 55-statue army)!
+          // Best-View Broadcast Cinema Director: heroic 3/4 FRONT showcase framing Boss face, Golem clash, slash arcs & endless statue queue!
           camState.directorTime += dt;
-          const sweep = 0.28 + Math.sin(camState.directorTime * 0.44) * 0.56 + Math.sin(camState.directorTime * 0.19) * 0.18;
-          const ang = THREE.MathUtils.clamp(sweep + camState.userOrbitOffset, -0.78, 1.08);
+          const sweep = -0.10 + Math.sin(camState.directorTime * 0.40) * 0.26 + Math.sin(camState.directorTime * 0.16) * 0.07;
+          const ang = THREE.MathUtils.clamp(sweep + camState.userOrbitOffset, -0.58, 0.36);
           camState.orbitAngle = ang;
 
           const distSep = Math.hypot(boss.x - focusGolemX, boss.z - focusGolemZ);
-          const inMelee = distSep < 3.5;
-          // Slightly tighter at low center-front, wider at dramatic 3/4 angles to showcase the endless statue army
-          const centerZoom = 1.0 - Math.min(1, Math.abs(ang - 0.22) / 0.85);
-          const targetRad = inMelee ? (9.1 - centerZoom * 1.1) : 10.0;
-          const targetH = inMelee ? (2.68 + (1 - centerZoom) * 0.62 + Math.sin(camState.directorTime * 0.85) * 0.22) : 3.40;
+          const inMelee = distSep < 4.2;
+          const centerZoom = 1.0 - Math.min(1, Math.abs(ang + 0.10) / 0.56);
+          const targetRad = inMelee ? (10.8 - centerZoom * 0.85) : 11.8;
+          const targetH = inMelee ? (3.20 + (1 - centerZoom) * 0.45 + Math.sin(camState.directorTime * 0.85) * 0.16) : 3.80;
 
-          camState.orbitRadius = THREE.MathUtils.lerp(camState.orbitRadius, targetRad, 1 - Math.exp(-3.0 * dt));
-          camState.orbitHeight = THREE.MathUtils.lerp(camState.orbitHeight, targetH, 1 - Math.exp(-3.0 * dt));
+          camState.orbitRadius = THREE.MathUtils.lerp(camState.orbitRadius, targetRad, 1 - Math.exp(-3.2 * dt));
+          camState.orbitHeight = THREE.MathUtils.lerp(camState.orbitHeight, targetH, 1 - Math.exp(-3.2 * dt));
 
-          const midX = focusGolemX * 0.50 + boss.x * 0.50;
-          const midZ = focusGolemZ * 0.50 + boss.z * 0.50;
-          _camGoalLook.set(midX - 0.35, 2.22, midZ);
+          const midX = focusGolemX * 0.46 + boss.x * 0.54;
+          const midZ = focusGolemZ * 0.46 + boss.z * 0.54;
+          _camGoalLook.set(midX - 0.36, 2.75, midZ);
           _camGoalPos.set(
             midX + Math.sin(ang) * camState.orbitRadius,
             camState.orbitHeight,
@@ -3503,6 +3828,23 @@
         const r = 0.35 + (sw.maxRadius - 0.35) * (1 - Math.pow(1 - t, 3));
         sw.mesh.scale.set(r, r, 1);
         sw.mat.opacity = Math.max(0, (1 - t) * 0.85);
+      }
+
+      // Update 3D glowing boss claw slash arcs
+      for (let i = slashArcs.length - 1; i >= 0; i--) {
+        const sa = slashArcs[i];
+        sa.life -= dt;
+        if (sa.life <= 0) {
+          scene.remove(sa.mesh);
+          sa.mat.dispose();
+          slashArcs.splice(i, 1);
+          continue;
+        }
+        const t = 1 - sa.life / sa.maxLife;
+        const s = sa.baseScale * (0.85 + t * 0.52);
+        sa.mesh.scale.set(s, s, s);
+        sa.mesh.rotation.z += sa.spinDir * dt * 6.5;
+        sa.mat.opacity = Math.max(0, (1 - t * t) * 0.92);
       }
 
       // Update 3D vertical spawn lightning/energy pillars
@@ -3621,20 +3963,19 @@
       }
       ctx.globalAlpha = 1;
 
-      // 2. Towering Boss Tag + Vertical Heart Wall (10 columns x ceil(maxHp/10) rows)
+      // 2. BIG, BOLD Boss Pixel Heart Wall ONLY (no name tag above head!)
       if (bossObj) {
-        const bAnchor = projectWorld(boss.x, boss.y + bossObj.height + 0.45, boss.z);
+        const bAnchor = projectWorld(boss.x, boss.y + bossObj.height + 0.38, boss.z);
         if (bAnchor) {
-          const cols = 10;
+          const cols = 14;
           const rows = Math.ceil(boss.maxHp / cols);
-          const scaleAdj = rows > 18 ? 0.145 : 0.165;
-          const cellW = Math.max(5, Math.min(10, Math.round(bAnchor.ppb * scaleAdj)));
-          const cellH = Math.max(4, Math.min(8, Math.round(bAnchor.ppb * (scaleAdj * 0.80))));
+          const cellW = Math.max(15, Math.min(20, Math.round(bAnchor.ppb * 0.275)));
+          const cellH = Math.max(13, Math.min(18, Math.round(cellW * 0.88)));
           const gridW = cols * cellW;
           const gridH = rows * cellH;
-          const gx0 = Math.round(bAnchor.x - gridW * 0.5);
-          const gyBottom = Math.round(bAnchor.y - 6);
-          const gyTop = gyBottom - gridH;
+          const gx0 = Math.max(10, Math.min(VP_W - gridW - 10, Math.round(bAnchor.x - gridW * 0.5)));
+          const gyBottom = Math.round(bAnchor.y - 8);
+          const gyTop = Math.max(12, gyBottom - gridH);
 
           const filledCount = Math.max(0, Math.min(boss.maxHp, Math.ceil(boss.hp)));
           for (let r = 0; r < rows; r++) {
@@ -3648,39 +3989,27 @@
                 gx0 + c * cellW,
                 gyTop + r * cellH,
                 cellW,
-                Math.max(cellH, Math.round(cellW * 0.92))
+                Math.max(cellH, Math.round(cellW * 0.94))
               );
             }
           }
-
-          const bFontPx = Math.max(13, Math.min(22, Math.round(bAnchor.ppb * 0.34)));
-          const bLabel = bossObj.config.name + ' (' + Math.ceil(boss.hp) + '/' + boss.maxHp + ')';
-          ctx.font = 'bold ' + bFontPx + 'px monospace';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'bottom';
-          ctx.fillStyle = 'rgba(0,0,0,0.78)';
-          ctx.fillText(bLabel, Math.round(bAnchor.x) + 2, gyTop - 3);
-          ctx.fillStyle = '#ffd21c';
-          ctx.fillText(bLabel, Math.round(bAnchor.x), gyTop - 5);
         }
       }
 
-      // 3. Block Golem Tag + Block-Hardness-Based Multi-Row Pixel Hearts (4♥ up to 50♥!)
-      let gTagX = 0, gTagY = 0, gTagZ = 0, gTagName = '', gTagHp = 10, gTagMaxHp = 10, showGolemTag = false;
+      // 3. Golem Multi-Row Pixel Hearts ONLY (no name tag above head!)
+      let gTagX = 0, gTagY = 0, gTagZ = 0, gTagHp = 10, gTagMaxHp = 10, showGolemTag = false;
       if (activeGolem) {
         gTagX = activeGolem.x;
-        gTagY = activeGolem.y + 3.05;
+        gTagY = activeGolem.y + activeGolem.obj.height + 0.32;
         gTagZ = activeGolem.z;
-        gTagName = activeGolem.obj.name;
         gTagHp = activeGolem.hp;
         gTagMaxHp = activeGolem.maxHp;
         showGolemTag = true;
       } else if (phase === 'PUMPKIN_ON' && statues[0]) {
         const asset = getGolemAsset(statues[0].typeIndex);
         gTagX = statues[0].x;
-        gTagY = 3.22;
+        gTagY = 3.10;
         gTagZ = statues[0].z;
-        gTagName = asset.name;
         gTagHp = asset.hearts;
         gTagMaxHp = asset.hearts;
         showGolemTag = true;
@@ -3689,17 +4018,12 @@
       if (showGolemTag) {
         const gAnchor = projectWorld(gTagX, gTagY, gTagZ);
         if (gAnchor) {
-          const perRow = Math.min(10, gTagMaxHp);
           const rows = Math.ceil(gTagMaxHp / 10);
-          // Compact scaling when golem has 30-50 hearts (Diamond / Obsidian / Bedrock)
-          const sizeFactor = rows >= 4 ? 0.25 : (rows >= 2 ? 0.32 : 0.42);
-          const heartPx = Math.max(9, Math.min(26, Math.round(gAnchor.ppb * sizeFactor)));
-          const stepX = Math.max(8, Math.round(heartPx * 0.96));
-          const stepY = Math.max(8, Math.round(heartPx * 0.92));
-          const totalW = perRow * stepX;
-          const startX = Math.round(gAnchor.x - totalW * 0.5);
+          const sizeFactor = rows >= 4 ? 0.18 : (rows >= 2 ? 0.24 : 0.30);
+          const heartPx = Math.max(10, Math.min(24, Math.round(gAnchor.ppb * sizeFactor)));
+          const stepX = Math.max(9, Math.round(heartPx * 0.96));
+          const stepY = Math.max(9, Math.round(heartPx * 0.92));
           const bottomY = Math.round(gAnchor.y - heartPx);
-          const topY = bottomY - (rows - 1) * stepY;
 
           const fullHearts = Math.ceil(gTagHp);
           for (let i = 0; i < gTagMaxHp; i++) {
@@ -3710,16 +4034,6 @@
             const spr = i < fullHearts ? heartRedSprite : heartBlackSprite;
             ctx.drawImage(spr, rowStartX + col * stepX, bottomY - rowFromBottom * stepY, heartPx, heartPx);
           }
-
-          const namePx = Math.max(13, Math.min(24, Math.round(gAnchor.ppb * 0.34)));
-          const label = gTagName + ' (' + Math.ceil(gTagHp) + '/' + gTagMaxHp + ')';
-          ctx.font = 'bold ' + namePx + 'px monospace';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'bottom';
-          ctx.fillStyle = 'rgba(0,0,0,0.78)';
-          ctx.fillText(label, Math.round(gAnchor.x) + 2, topY - 3);
-          ctx.fillStyle = '#ffffff';
-          ctx.fillText(label, Math.round(gAnchor.x), topY - 5);
         }
       }
 
@@ -3729,7 +4043,7 @@
         const pt = projectWorld(ft.x, ft.y, ft.z);
         if (!pt) continue;
         const frac = Math.max(0, ft.life / ft.maxLife);
-        const fontPx = Math.max(15, Math.min(32, Math.round(pt.ppb * 0.36 * ft.scale)));
+        const fontPx = Math.max(15, Math.min(32, Math.round(pt.ppb * 0.32 * ft.scale)));
         ctx.save();
         ctx.globalAlpha = Math.min(1, frac * 1.8);
         ctx.font = '900 ' + fontPx + 'px monospace';
@@ -3752,23 +4066,6 @@
         ctx.strokeStyle = impactFlashColor;
         ctx.lineWidth = 26;
         ctx.strokeRect(0, 0, VP_W, VP_H);
-        ctx.restore();
-      }
-
-      // 4. Brief Boss KO / New Boss Arrival Banner inside upper sky
-      if (toastTimer > 0 && toastText) {
-        const alpha = Math.min(1, toastTimer * 1.8);
-        ctx.save();
-        ctx.globalAlpha = alpha;
-        ctx.font = '900 34px Impact, "Arial Black", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.lineJoin = 'round';
-        ctx.lineWidth = 7;
-        ctx.strokeStyle = '#000000';
-        ctx.strokeText(toastText, VP_W * 0.5, 58);
-        ctx.fillStyle = toastColor;
-        ctx.fillText(toastText, VP_W * 0.5, 58);
         ctx.restore();
       }
 
@@ -3885,6 +4182,12 @@
         stepSimulation(d);
         remaining -= d;
       }
+      renderFrame();
+    };
+
+    window.__setBoss = function (idx) {
+      const safeIdx = ((idx % BOSS_TYPES.length) + BOSS_TYPES.length) % BOSS_TYPES.length;
+      spawnBossEntity(safeIdx, boss.x, boss.z, false);
       renderFrame();
     };
 
