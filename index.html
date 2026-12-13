@@ -1731,7 +1731,7 @@
     const scene = new THREE.Scene();
 
     const BASE_PITCH = -THREE.MathUtils.degToRad(11.39);
-    const camera = new THREE.PerspectiveCamera(80, VP_W / VP_H, 0.1, 700);
+    const camera = new THREE.PerspectiveCamera(72, VP_W / VP_H, 0.1, 700);
     camera.rotation.order = 'YXZ';
 
     const hemiLight = new THREE.HemisphereLight(0xf0f6ff, 0x6f737c, 0.88);
@@ -2848,19 +2848,8 @@
       });
     }
 
-    function spawnFloatingText(x, y, z, text, color, scale) {
-      floatingTexts.push({
-        x: x + (Math.random() - 0.5) * 0.7,
-        y,
-        z: z + (Math.random() - 0.5) * 0.7,
-        vy: 2.3 + Math.random() * 0.6,
-        text,
-        color: color || '#ffffff',
-        scale: scale || 1.0,
-        life: 0.85,
-        maxLife: 0.85
-      });
-    }
+    // Floating combat/hit text disabled for pure clean visual impact!
+    function spawnFloatingText() {}
 
     function spawnSparks(x, y, z, colorHex, count, speed) {
       for (let i = 0; i < count; i++) {
@@ -3384,19 +3373,19 @@
     // t=0 opens mid-clash: 2.70m Iron Golem vs Colossal 5.4m Tung Tung Tung Sahur in 3/4 front hero view!
     spawnGolemEntity(0, -0.25, -11.9, getGolemAsset(0).hearts);
 
-    // Camera state: Curated Golden-Arc Cinema Fight framed in heroic 3/4 FRONT view of all 10 colossal Brainrot Bosses!
+    // Camera state: Scroll-Stopper Hero Low-Angle 3/4 FRONT Cinema POV framing all 10 colossal Brainrot Bosses + Golem + endless statue line!
     const camState = {
-      x: -1.65,
-      y: 3.45,
-      z: -2.55,
-      lookX: 1.35,
-      lookY: 2.75,
-      lookZ: -13.4,
-      directorTime: 0.15,
-      orbitAngle: -0.24,
+      x: -2.05,
+      y: 2.52,
+      z: -3.65,
+      lookX: 0.65,
+      lookY: 2.70,
+      lookZ: -13.5,
+      directorTime: 0.10,
+      orbitAngle: -0.34,
       userOrbitOffset: 0.0,
-      orbitRadius: 10.9,
-      orbitHeight: 3.55,
+      orbitRadius: 10.1,
+      orbitHeight: 2.52,
       fovPunch: 0,
       swayTime: 0,
       shake: 0,
@@ -4296,41 +4285,48 @@
       if (povMode === 'cinema') {
         if (phase === 'MOVE_CREATE' || phase === 'PUMPKIN_ON') {
           if (nextStatue) {
-            // Dramatic pumpkin-placing shot looking straight down the endless 55-statue horizon line!
-            _camGoalPos.set(nextStatue.x + 2.15, 2.72, nextStatue.z + 3.15);
-            _camGoalLook.set(nextStatue.x - 1.45, 1.48, nextStatue.z - 0.90);
+            // Scroll-Stopper Over-The-Shoulder Pumpkin Drop: frames new Golem + endless rainbow queue + towering Brainrot Boss together (zero dead frames!)
+            _camGoalPos.set(nextStatue.x - 1.35, 2.52, nextStatue.z + 4.45);
+            _camGoalLook.set(
+              nextStatue.x * 0.58 + boss.x * 0.42,
+              2.12,
+              nextStatue.z * 0.58 + boss.z * 0.42
+            );
           }
         } else if (phase === 'BOSS_DEATH' || phase === 'BOSS_SPAWN') {
-          camState.directorTime += dt * 1.1;
-          const ang = -0.22 + Math.sin(camState.directorTime * 0.7) * 0.38 + camState.userOrbitOffset;
+          // Hero low-angle sky-drop & rainbow-pinata KO showcase!
+          camState.directorTime += dt * 1.05;
+          const ang = -0.26 + Math.sin(camState.directorTime * 0.65) * 0.30 + camState.userOrbitOffset;
           camState.orbitAngle = ang;
-          const rad = 11.4;
-          const h = 3.65 + Math.cos(camState.directorTime * 0.9) * 0.35;
-          _camGoalLook.set(boss.x, Math.max(2.6, boss.y + 2.6), boss.z);
+          const rad = 10.3;
+          const h = 2.65 + Math.cos(camState.directorTime * 0.85) * 0.28;
+          _camGoalLook.set(boss.x - 0.15, Math.max(2.55, boss.y + 2.55), boss.z);
           _camGoalPos.set(
             _camGoalLook.x + Math.sin(ang) * rad,
             h,
             _camGoalLook.z + Math.cos(ang) * rad
           );
         } else {
-          // Best-View Broadcast Cinema Director: heroic 3/4 FRONT showcase framing Boss face, Golem clash, slash arcs & endless statue queue!
+          // Scroll-Stopper Hero Low-Angle 3/4 FRONT Cinema Director:
+          // Simultaneously frames (1) endless rainbow statue queue on left, (2) active Golem clash center-left, and (3) colossal Brainrot Boss face towering center-right!
           camState.directorTime += dt;
-          const sweep = -0.18 + Math.sin(camState.directorTime * 0.40) * 0.22 + Math.sin(camState.directorTime * 0.16) * 0.06;
-          const ang = THREE.MathUtils.clamp(sweep + camState.userOrbitOffset, -0.56, 0.26);
+          const sweep = -0.34 + Math.sin(camState.directorTime * 0.34) * 0.15 + Math.sin(camState.directorTime * 0.14) * 0.04;
+          const ang = THREE.MathUtils.clamp(sweep + camState.userOrbitOffset, -0.54, 0.08);
           camState.orbitAngle = ang;
 
           const distSep = Math.hypot(boss.x - focusGolemX, boss.z - focusGolemZ);
-          const inMelee = distSep < 4.5;
-          const centerZoom = 1.0 - Math.min(1, Math.abs(ang + 0.18) / 0.54);
-          const targetRad = inMelee ? (10.7 - centerZoom * 0.75) : 11.6;
-          const targetH = inMelee ? (3.15 + (1 - centerZoom) * 0.42 + Math.sin(camState.directorTime * 0.85) * 0.15) : 3.72;
+          const inMelee = distSep < 4.6;
+          const centerZoom = 1.0 - Math.min(1, Math.abs(ang + 0.34) / 0.42);
+          const actionPull = (boss.attackActive || (activeGolem && activeGolem.attackSwing > 0.35)) ? 0.36 : 0.0;
+          const targetRad = inMelee ? (10.15 - centerZoom * 0.55 - actionPull) : 10.95;
+          const targetH = inMelee ? (2.42 + (1 - centerZoom) * 0.30 + Math.sin(camState.directorTime * 0.80) * 0.12) : 2.86;
 
-          camState.orbitRadius = THREE.MathUtils.lerp(camState.orbitRadius, targetRad, 1 - Math.exp(-3.2 * dt));
-          camState.orbitHeight = THREE.MathUtils.lerp(camState.orbitHeight, targetH, 1 - Math.exp(-3.2 * dt));
+          camState.orbitRadius = THREE.MathUtils.lerp(camState.orbitRadius, targetRad, 1 - Math.exp(-3.6 * dt));
+          camState.orbitHeight = THREE.MathUtils.lerp(camState.orbitHeight, targetH, 1 - Math.exp(-3.6 * dt));
 
-          const midX = focusGolemX * 0.45 + boss.x * 0.55;
-          const midZ = focusGolemZ * 0.45 + boss.z * 0.55;
-          _camGoalLook.set(midX - 0.30, 2.75, midZ);
+          const midX = focusGolemX * 0.46 + boss.x * 0.54;
+          const midZ = focusGolemZ * 0.46 + boss.z * 0.54;
+          _camGoalLook.set(midX - 0.78, 2.70, midZ);
           _camGoalPos.set(
             midX + Math.sin(ang) * camState.orbitRadius,
             camState.orbitHeight,
@@ -4340,18 +4336,18 @@
       } else {
         // Classic fixed-direction forward overview POV
         if ((phase === 'MOVE_CREATE' || phase === 'PUMPKIN_ON') && nextStatue) {
-          _camGoalPos.set(nextStatue.x + 1.85, 2.75, nextStatue.z + 3.25);
-          _camGoalLook.set(nextStatue.x - 1.15, 1.50, nextStatue.z - 0.75);
+          _camGoalPos.set(nextStatue.x - 1.15, 2.55, nextStatue.z + 4.35);
+          _camGoalLook.set(nextStatue.x * 0.6 + boss.x * 0.4, 2.10, nextStatue.z * 0.6 + boss.z * 0.4);
         } else {
           const cx = anchorX + 1.35;
           const cz = 0.55 + anchorZ;
-          _camGoalPos.set(cx, 2.85, cz);
+          _camGoalPos.set(cx, 2.65, cz);
           const yaw = camState.classicYaw + Math.sin(camState.swayTime * 1.15) * 0.022;
-          _camGoalLook.set(cx - Math.sin(yaw) * 14, 2.85 + Math.tan(BASE_PITCH) * 14, cz - Math.cos(yaw) * 14);
+          _camGoalLook.set(cx - Math.sin(yaw) * 14, 2.65 + Math.tan(BASE_PITCH) * 14, cz - Math.cos(yaw) * 14);
         }
       }
 
-      const camAlpha = 1 - Math.exp(-5.4 * dt);
+      const camAlpha = 1 - Math.exp(-5.8 * dt);
       _camCurrentPos.lerp(_camGoalPos, camAlpha);
       _camCurrentLook.lerp(_camGoalLook, camAlpha);
 
@@ -4365,7 +4361,7 @@
       } else {
         camState.fovPunch = 0;
       }
-      const targetFov = 80 - camState.fovPunch;
+      const targetFov = 72 - camState.fovPunch;
       if (Math.abs(camera.fov - targetFov) > 0.05) {
         camera.fov = targetFov;
         camera.updateProjectionMatrix();
@@ -4671,29 +4667,7 @@
         }
       }
 
-      // 3b. Bouncy Brainrot Arcade Damage Numbers & Action Callouts!
-      for (let i = 0; i < floatingTexts.length; i++) {
-        const ft = floatingTexts[i];
-        const pt = projectWorld(ft.x, ft.y, ft.z);
-        if (!pt) continue;
-        const frac = Math.max(0, ft.life / ft.maxLife);
-        const age = 1 - frac;
-        // Elastic cartoon pop-in overshoot in first 18% of lifetime!
-        const popScale = age < 0.18 ? (0.65 + Math.sin((age / 0.18) * Math.PI * 0.72) * 0.58) : 1.0;
-        const fontPx = Math.max(16, Math.min(38, Math.round(pt.ppb * 0.34 * ft.scale * popScale)));
-        ctx.save();
-        ctx.globalAlpha = Math.min(1, frac * 1.9);
-        ctx.font = '900 ' + fontPx + 'px Impact, "Arial Black", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.lineJoin = 'round';
-        ctx.lineWidth = Math.max(5, Math.round(fontPx * 0.18));
-        ctx.strokeStyle = '#000000';
-        ctx.strokeText(ft.text, Math.round(pt.x), Math.round(pt.y));
-        ctx.fillStyle = ft.color;
-        ctx.fillText(ft.text, Math.round(pt.x), Math.round(pt.y));
-        ctx.restore();
-      }
+      // 3b. Floating combat/hit text intentionally omitted for clean, unobstructed action view!
 
       // 3c. Subtle Screen-Edge Impact Flash on Heavy Slams, Crits & Boss KOs
       if (impactFlashTimer > 0) {
