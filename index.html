@@ -74,6 +74,234 @@
       pointer-events: none;
       z-index: 10;
     }
+    /* Viral Shorts Studio Overlay (Hidden in Live Mode; opens on Double-Click) */
+    #shortsStudio {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      flex-direction: column;
+      background: linear-gradient(180deg, rgba(8, 10, 18, 0.98) 0%, rgba(12, 14, 24, 0.98) 100%);
+      color: #ffffff;
+      font-family: "Arial Black", Impact, system-ui, -apple-system, sans-serif;
+      padding: 28px 24px 22px 24px;
+      pointer-events: auto;
+      cursor: default;
+    }
+    #shortsStudio.open {
+      display: flex;
+    }
+    .ss-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .ss-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .ss-title {
+      font-size: 30px;
+      letter-spacing: 0.5px;
+      color: #ffd21c;
+      text-shadow: 0 3px 0 #000;
+      line-height: 1.05;
+    }
+    .ss-sub {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #a4b4d8;
+    }
+    .ss-close-btn {
+      background: #ff2638;
+      color: #fff;
+      border: 3px solid #fff;
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-family: "Arial Black", sans-serif;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #7a0a16;
+      flex-shrink: 0;
+    }
+    .ss-close-btn:active { transform: translateY(2px); }
+    .ss-hero {
+      background: linear-gradient(135deg, #1b1e36 0%, #2a1842 100%);
+      border: 3px solid #ffd21c;
+      border-radius: 20px;
+      padding: 18px 18px 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .ss-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .ss-ep-badge {
+      background: #ffd21c;
+      color: #120d00;
+      font-size: 17px;
+      padding: 4px 12px;
+      border-radius: 8px;
+    }
+    .ss-fmt-badge {
+      background: #ff2a6d;
+      color: #fff;
+      font-size: 15px;
+      padding: 4px 12px;
+      border-radius: 8px;
+      text-transform: uppercase;
+    }
+    .ss-hero-hook {
+      font-size: 27px;
+      line-height: 1.12;
+      color: #ffffff;
+      text-shadow: 0 3px 0 #000;
+      margin-bottom: 6px;
+    }
+    .ss-hero-meta {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #6ef7ff;
+      margin-bottom: 14px;
+    }
+    .ss-actions {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      gap: 10px;
+    }
+    .ss-btn {
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      border-radius: 14px;
+      padding: 14px 10px;
+      font-family: "Arial Black", sans-serif;
+      font-size: 17px;
+      color: #fff;
+      cursor: pointer;
+      text-align: center;
+      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.65);
+    }
+    .ss-btn:active { transform: translateY(2px); }
+    .ss-btn-play {
+      background: linear-gradient(180deg, #2ee65a 0%, #14a83a 100%);
+      box-shadow: 0 4px 0 #0b5a1e;
+    }
+    .ss-btn-auto {
+      background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+      box-shadow: 0 4px 0 #102a7a;
+    }
+    .ss-btn-auto.active {
+      background: linear-gradient(180deg, #ffae00 0%, #e06d00 100%);
+      box-shadow: 0 4px 0 #7a3400;
+    }
+    .ss-btn-rec {
+      background: linear-gradient(180deg, #ff3b5c 0%, #c8102e 100%);
+      box-shadow: 0 4px 0 #6b0618;
+    }
+    .ss-btn-rec.recording {
+      background: linear-gradient(180deg, #ff002b 0%, #8f0018 100%);
+      animation: ssPulse 0.7s infinite alternate;
+    }
+    @keyframes ssPulse {
+      from { filter: brightness(1); }
+      to { filter: brightness(1.35); }
+    }
+    .ss-filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      flex-shrink: 0;
+    }
+    .ss-filters::-webkit-scrollbar { display: none; }
+    .ss-tab {
+      background: #1b2238;
+      color: #c8d4f0;
+      border: 2px solid #354166;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: "Arial Black", sans-serif;
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ss-tab.active {
+      background: #ffd21c;
+      color: #120d00;
+      border-color: #ffffff;
+    }
+    .ss-grid {
+      flex: 1;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-right: 4px;
+      align-content: start;
+      touch-action: pan-y;
+    }
+    .ss-card {
+      background: #161b2e;
+      border: 2px solid #2d385c;
+      border-radius: 14px;
+      padding: 12px 12px 10px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      text-align: left;
+      transition: transform 0.08s ease, border-color 0.12s ease;
+    }
+    .ss-card:hover { border-color: #6ef7ff; }
+    .ss-card.selected {
+      background: #232248;
+      border-color: #ffd21c;
+      box-shadow: 0 0 0 2px rgba(255, 210, 28, 0.35);
+    }
+    .ss-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+    .ss-card-num { color: #ffd21c; }
+    .ss-card-fmt {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: #fff;
+    }
+    .ss-card-title {
+      font-size: 16px;
+      line-height: 1.18;
+      color: #ffffff;
+    }
+    .ss-card-match {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #93a9d6;
+    }
+    .ss-footer {
+      margin-top: 10px;
+      text-align: center;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #8898be;
+      flex-shrink: 0;
+    }
   </style>
   <script id="threeCdn" src="/three.min.js"></script>
 </head>
@@ -84,6 +312,38 @@
       <canvas id="hudCanvas" width="720" height="1142"></canvas>
     </div>
     <canvas id="bannerCanvas" width="720" height="150"></canvas>
+    <div id="shortsStudio" aria-label="Viral Shorts Studio">
+      <div class="ss-header">
+        <div class="ss-title-wrap">
+          <div class="ss-title">🎬 50 VIRAL SHORTS STUDIO</div>
+          <div class="ss-sub">Pick any Short → Plays 100% clean for YT Shorts recording!</div>
+        </div>
+        <button id="ssExitLiveBtn" class="ss-close-btn" type="button">✕ LIVE</button>
+      </div>
+      <div class="ss-hero">
+        <div class="ss-hero-top">
+          <span id="ssHeroNum" class="ss-ep-badge">SHORT #01 / 50</span>
+          <span id="ssHeroFmt" class="ss-fmt-badge">UNDERDOG MIRACLE</span>
+        </div>
+        <div id="ssHeroHook" class="ss-hero-hook">GLASS GOLEM vs TUNG TUNG?!</div>
+        <div id="ssHeroMeta" class="ss-hero-meta">Tung Tung Tung Sahur • Glass → Bedrock Golem</div>
+        <div class="ss-actions">
+          <button id="ssPlayBtn" class="ss-btn ss-btn-play" type="button">▶ PLAY CLEAN</button>
+          <button id="ssAutoBtn" class="ss-btn ss-btn-auto" type="button">🔁 AUTO 1→50</button>
+          <button id="ssRecBtn" class="ss-btn ss-btn-rec" type="button">⏺ REC .WEBM</button>
+        </div>
+      </div>
+      <div id="ssFilters" class="ss-filters">
+        <button class="ss-tab active" data-fmt="all" type="button">ALL 50</button>
+        <button class="ss-tab" data-fmt="underdog" type="button">🔥 FAMILY (10)</button>
+        <button class="ss-tab" data-fmt="gauntlet" type="button">👑 NOOB→GOD (10)</button>
+        <button class="ss-tab" data-fmt="tnt" type="button">💥 1→100 TNT (10)</button>
+        <button class="ss-tab" data-fmt="clutch" type="button">😰 1 HP (10)</button>
+        <button class="ss-tab" data-fmt="vs" type="button">🏆 POLL (10)</button>
+      </div>
+      <div id="ssGrid" class="ss-grid"></div>
+      <div class="ss-footer">Double-click screen anytime for Studio • Keys: N Next • P Prev • R Replay • Esc Live</div>
+    </div>
   </div>
 
   <script id="gameScript">
@@ -1389,11 +1649,23 @@
     const Sound = {
       ctx: null,
       noiseBuf: null,
+      master: null,
+      recordDest: null,
+      out() {
+        return this.master || (this.ctx ? this.ctx.destination : null);
+      },
       unlock() {
         if (!this.ctx) {
           const AC = window.AudioContext || window.webkitAudioContext;
           if (!AC) return;
           this.ctx = new AC();
+          this.master = this.ctx.createGain();
+          this.master.gain.value = 1.0;
+          this.master.connect(this.ctx.destination);
+          if (typeof this.ctx.createMediaStreamDestination === 'function') {
+            this.recordDest = this.ctx.createMediaStreamDestination();
+            this.master.connect(this.recordDest);
+          }
           const len = this.ctx.sampleRate * 0.6;
           this.noiseBuf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
           const data = this.noiseBuf.getChannelData(0);
@@ -1414,7 +1686,7 @@
         gain.gain.setValueAtTime(0.30, t);
         gain.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
         osc.connect(gain);
-        gain.connect(this.ctx.destination);
+        gain.connect(this.out());
         osc.start(t);
         osc.stop(t + 0.14);
       },
@@ -1433,7 +1705,7 @@
         gain.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
         src.connect(filter);
         filter.connect(gain);
-        gain.connect(this.ctx.destination);
+        gain.connect(this.out());
         src.start(t);
         src.stop(t + 0.12);
       },
@@ -1454,7 +1726,7 @@
         gain.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
         osc.connect(filter);
         filter.connect(gain);
-        gain.connect(this.ctx.destination);
+        gain.connect(this.out());
         osc.start(t);
         osc.stop(t + 0.19);
       },
@@ -1470,7 +1742,7 @@
         g1.gain.setValueAtTime(0.36, t);
         g1.gain.exponentialRampToValueAtTime(0.001, t + 0.50);
         osc.connect(g1);
-        g1.connect(this.ctx.destination);
+        g1.connect(this.out());
         osc.start(t);
         osc.stop(t + 0.52);
 
@@ -1486,7 +1758,7 @@
         g2.gain.exponentialRampToValueAtTime(0.001, t + 0.46);
         src.connect(filter);
         filter.connect(g2);
-        g2.connect(this.ctx.destination);
+        g2.connect(this.out());
         src.start(t);
         src.stop(t + 0.48);
 
@@ -1500,7 +1772,7 @@
           cg.gain.setValueAtTime(0.14, t + 0.08 + i * 0.07);
           cg.gain.exponentialRampToValueAtTime(0.001, t + 0.34 + i * 0.07);
           ch.connect(cg);
-          cg.connect(this.ctx.destination);
+          cg.connect(this.out());
           ch.start(t + 0.08 + i * 0.07);
           ch.stop(t + 0.36 + i * 0.07);
         }
@@ -1517,7 +1789,7 @@
         g.gain.setValueAtTime(0.36, t);
         g.gain.exponentialRampToValueAtTime(0.001, t + 0.30);
         osc.connect(g);
-        g.connect(this.ctx.destination);
+        g.connect(this.out());
         osc.start(t);
         osc.stop(t + 0.31);
       },
@@ -1536,7 +1808,7 @@
         g.gain.exponentialRampToValueAtTime(0.001, t + 0.20);
         src.connect(filter);
         filter.connect(g);
-        g.connect(this.ctx.destination);
+        g.connect(this.out());
         src.start(t);
         src.stop(t + 0.21);
         const osc = this.ctx.createOscillator();
@@ -1548,7 +1820,7 @@
         og.gain.setValueAtTime(0.18, t);
         og.gain.exponentialRampToValueAtTime(0.001, t + 0.17);
         osc.connect(og);
-        og.connect(this.ctx.destination);
+        og.connect(this.out());
         osc.start(t);
         osc.stop(t + 0.18);
       },
@@ -1565,7 +1837,7 @@
         g.gain.setValueAtTime(0.26, t);
         g.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
         osc.connect(g);
-        g.connect(this.ctx.destination);
+        g.connect(this.out());
         osc.start(t);
         osc.stop(t + 0.39);
       },
@@ -1583,7 +1855,7 @@
         gain.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
         src.connect(filter);
         filter.connect(gain);
-        gain.connect(this.ctx.destination);
+        gain.connect(this.out());
         src.start(t);
         src.stop(t + 0.27);
       },
@@ -1604,7 +1876,7 @@
         gain.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
         src.connect(filter);
         filter.connect(gain);
-        gain.connect(this.ctx.destination);
+        gain.connect(this.out());
         src.start(t);
         src.stop(t + 0.21);
       },
@@ -1620,7 +1892,7 @@
         g.gain.setValueAtTime(0.36, t);
         g.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
         osc.connect(g);
-        g.connect(this.ctx.destination);
+        g.connect(this.out());
         osc.start(t);
         osc.stop(t + 0.14);
         // Hollow wood overtone knock
@@ -1632,7 +1904,7 @@
         g2.gain.setValueAtTime(0.22, t);
         g2.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
         o2.connect(g2);
-        g2.connect(this.ctx.destination);
+        g2.connect(this.out());
         o2.start(t);
         o2.stop(t + 0.09);
       },
@@ -1649,7 +1921,7 @@
         g.gain.setValueAtTime(0.24, t);
         g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
         osc.connect(g);
-        g.connect(this.ctx.destination);
+        g.connect(this.out());
         osc.start(t);
         osc.stop(t + 0.29);
       },
@@ -1665,9 +1937,64 @@
         g.gain.setValueAtTime(0.42, t);
         g.gain.exponentialRampToValueAtTime(0.001, t + 0.48);
         osc.connect(g);
-        g.connect(this.ctx.destination);
+        g.connect(this.out());
         osc.start(t);
         osc.stop(t + 0.50);
+      },
+      playWhoosh() {
+        if (!this.ctx || this.ctx.state !== 'running') return;
+        const t = this.ctx.currentTime;
+        const src = this.ctx.createBufferSource();
+        src.buffer = this.noiseBuf;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(320, t);
+        filter.frequency.exponentialRampToValueAtTime(2400, t + 0.16);
+        filter.frequency.exponentialRampToValueAtTime(260, t + 0.34);
+        filter.Q.value = 2.0;
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(0.01, t);
+        g.gain.linearRampToValueAtTime(0.32, t + 0.14);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+        src.connect(filter);
+        filter.connect(g);
+        g.connect(this.out());
+        src.start(t);
+        src.stop(t + 0.36);
+      },
+      playAirhorn() {
+        // Viral YouTube Shorts hype horn stinger!
+        if (!this.ctx || this.ctx.state !== 'running') return;
+        const t = this.ctx.currentTime;
+        [392, 494, 587, 784].forEach((freq) => {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq * 0.96, t);
+          osc.frequency.linearRampToValueAtTime(freq, t + 0.04);
+          g.gain.setValueAtTime(0.085, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
+          osc.connect(g);
+          g.connect(this.out());
+          osc.start(t);
+          osc.stop(t + 0.38);
+        });
+      },
+      playSlowMoDrop() {
+        // Epic 0.28x matrix slow-mo bass drop!
+        if (!this.ctx || this.ctx.state !== 'running') return;
+        const t = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(175, t);
+        osc.frequency.exponentialRampToValueAtTime(26, t + 0.72);
+        g.gain.setValueAtTime(0.46, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.78);
+        osc.connect(g);
+        g.connect(this.out());
+        osc.start(t);
+        osc.stop(t + 0.80);
       }
     };
 
@@ -3027,6 +3354,56 @@
       const ctx = bannerCtx;
       ctx.clearRect(0, 0, 720, 150);
 
+      if (shortsState && shortsState.active) {
+        const ep = SHORTS_CATALOG[shortsState.currentIndex];
+        if (ep) {
+          // Viral YouTube Shorts Top Hook Header (giant high-contrast 2-line hook + retention bar!)
+          ctx.save();
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.lineJoin = 'round';
+          ctx.miterLimit = 2;
+
+          // Line 1 (Electric Gold / Viral Yellow Hook)
+          const pulse = 1 + Math.sin(shortsState.elapsed * 7.5) * 0.025;
+          ctx.save();
+          ctx.translate(360, 46);
+          ctx.scale(pulse, pulse);
+          ctx.font = '900 44px Impact, "Arial Black", sans-serif';
+          ctx.lineWidth = 10;
+          ctx.strokeStyle = '#000000';
+          ctx.strokeText(ep.topHook1, 0, 0);
+          const g1 = ctx.createLinearGradient(0, -24, 0, 22);
+          g1.addColorStop(0, '#fff76b');
+          g1.addColorStop(0.55, '#ffd21c');
+          g1.addColorStop(1, '#ff8a00');
+          ctx.fillStyle = g1;
+          ctx.fillText(ep.topHook1, 0, 0);
+          ctx.restore();
+
+          // Line 2 (Crisp Bold White / Crimson Challenge Sub-Hook)
+          ctx.font = '900 32px Impact, "Arial Black", sans-serif';
+          ctx.lineWidth = 8;
+          ctx.strokeStyle = '#000000';
+          ctx.strokeText(ep.topHook2, 360, 96);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(ep.topHook2, 360, 96);
+
+          // Razor-thin Neon Rainbow Retention Progress Bar along bottom edge of top banner!
+          const prog = Math.max(0.03, Math.min(1, shortsState.elapsed / Math.max(1, shortsState.targetDuration)));
+          ctx.fillStyle = 'rgba(255,255,255,0.16)';
+          ctx.fillRect(0, 112, 720, 6);
+          const pg = ctx.createLinearGradient(0, 0, 720, 0);
+          pg.addColorStop(0, '#ff2a6d');
+          pg.addColorStop(0.5, '#ffd21c');
+          pg.addColorStop(1, '#05ffa1');
+          ctx.fillStyle = pg;
+          ctx.fillRect(0, 112, Math.round(720 * prog), 6);
+          ctx.restore();
+          return;
+        }
+      }
+
       const baselineY = 90;
       ctx.save();
       ctx.font = '900 56px Impact, "Arial Black", "Liberation Sans", sans-serif';
@@ -3448,7 +3825,18 @@
 
     function damageGolem(amount, isHeavySlam) {
       if (!activeGolem || activeGolem.dying) return;
-      activeGolem.hp = Math.max(0, activeGolem.hp - amount);
+      // In Viral Shorts 1-HP Clutch & Hero Final-Stage Beats, keep the Hero Golem alive at 1 HP for maximum suspense!
+      if (typeof shortsState !== 'undefined' && shortsState.active && !shortsState.studioOpen) {
+        const ep = SHORTS_CATALOG[shortsState.currentIndex];
+        const isFinalHero = shortsState.stageIndex >= (ep ? ep.golems.length - 1 : 0);
+        if ((ep && ep.format === 'clutch') || (isFinalHero && shortsState.elapsed > 6.0)) {
+          activeGolem.hp = Math.max(1, activeGolem.hp - amount);
+        } else {
+          activeGolem.hp = Math.max(0, activeGolem.hp - amount);
+        }
+      } else {
+        activeGolem.hp = Math.max(0, activeGolem.hp - amount);
+      }
       activeGolem.hurtTimer = 0.24;
       camState.shake = Math.min(0.32, camState.shake + (isHeavySlam ? 0.16 : 0.07));
       Sound.playGolemHit();
@@ -3520,7 +3908,23 @@
     const BRAINROT_CRIT_WORDS = ['SIGMA', 'BRUH', 'OHIO', 'W HIT', 'GG'];
     function damageBoss(amount, isPlayerPowerStrike, isCrit) {
       if (!bossObj || boss.dying || boss.dropping) return;
-      boss.hp = Math.max(0, boss.hp - amount);
+      if (shortsState && shortsState.active && !shortsState.studioOpen && !shortsState.koTriggered) {
+        // Viral 36-Second Pacing Guard: prevents premature KO so all 5 Acts (Underdogs -> Rage Storm -> LVL 999 -> Slow-Mo Climax) land on exact viral beats!
+        const ep = SHORTS_CATALOG[shortsState.currentIndex];
+        const koTime = ep ? ep.koTime : 33.0;
+        let minHp = 1;
+        if (shortsState.elapsed < 17.0) {
+          minHp = Math.ceil(boss.maxHp * 0.39); // Keep sunny sky until Act 3 Rage Storm Awakening!
+        } else if (shortsState.elapsed < koTime - 0.15) {
+          const actFrac = Math.min(1, (shortsState.elapsed - 17.0) / Math.max(1, (koTime - 17.0)));
+          minHp = Math.max(2, Math.ceil(boss.maxHp * (0.33 * (1 - actFrac) + 0.03)));
+        } else {
+          minHp = 0; // CLIMAX FINISHER UNLOCKED!
+        }
+        boss.hp = Math.min(boss.hp, Math.max(minHp, boss.hp - amount));
+      } else {
+        boss.hp = Math.max(0, boss.hp - amount);
+      }
       boss.hurtTimer = 0.13;
       const bigHit = !!(isPlayerPowerStrike || isCrit);
       boss.recoil = Math.max(boss.recoil, bigHit ? 1.0 : 0.62);
@@ -3577,6 +3981,9 @@
         bossKills++;
         Sound.playVineBoom();
         Sound.playBossExplode();
+        if (typeof shortsState !== 'undefined' && shortsState.active && !shortsState.studioOpen) {
+          onShortsBossKO();
+        }
         showToast(bossObj.config.name.toUpperCase() + ' DEFEATED!', '#ffd21c', 2.0);
         updateStatsBar();
         phase = 'BOSS_DEATH';
@@ -3645,11 +4052,37 @@
       }
     }
 
+    let lastTapTime = 0;
+    let lastTapX = 0;
+    let lastTapY = 0;
+    let lastDblToggleAt = 0;
+
+    function triggerDoubleTapShortsToggle() {
+      const now = performance.now();
+      if (now - lastDblToggleAt < 420) return;
+      lastDblToggleAt = now;
+      Sound.unlock();
+      if (!shortsState.active) {
+        openShortsStudio(true);
+      } else if (shortsState.studioOpen) {
+        closeShortsStudio();
+      } else {
+        openShortsStudio(false);
+      }
+    }
+
     stageEl.addEventListener('pointerdown', (e) => {
+      if (e.target && e.target.closest && e.target.closest('#shortsStudio')) return;
       Sound.unlock();
       isDragging = true;
       dragMoved = false;
       dragStartX = e.clientX;
+    });
+
+    stageEl.addEventListener('dblclick', (e) => {
+      if (e.target && e.target.closest && e.target.closest('#shortsStudio')) return;
+      e.preventDefault();
+      triggerDoubleTapShortsToggle();
     });
 
     window.addEventListener('pointermove', (e) => {
@@ -3666,8 +4099,22 @@
       }
     });
 
-    window.addEventListener('pointerup', () => {
-      if (isDragging && !dragMoved) handlePrimaryAction();
+    window.addEventListener('pointerup', (e) => {
+      if (isDragging && !dragMoved) {
+        const now = performance.now();
+        const dist = Math.hypot((e.clientX || 0) - lastTapX, (e.clientY || 0) - lastTapY);
+        if (now - lastTapTime < 340 && dist < 40) {
+          lastTapTime = 0;
+          triggerDoubleTapShortsToggle();
+        } else {
+          lastTapTime = now;
+          lastTapX = e.clientX || 0;
+          lastTapY = e.clientY || 0;
+          if (!shortsState.active) {
+            handlePrimaryAction();
+          }
+        }
+      }
       isDragging = false;
     });
 
@@ -3675,19 +4122,711 @@
 
     window.addEventListener('keydown', (e) => {
       if (e.code === 'Space' || e.code === 'Enter') {
+        if (shortsState.active && shortsState.studioOpen) return;
         e.preventDefault();
-        handlePrimaryAction();
+        if (!shortsState.active) handlePrimaryAction();
       } else if (e.code === 'KeyC') {
         povMode = (povMode === 'cinema') ? 'classic' : 'cinema';
+      } else if (e.code === 'KeyM') {
+        triggerDoubleTapShortsToggle();
+      } else if (shortsState.active && e.code === 'KeyN') {
+        startViralShort((shortsState.currentIndex + 1) % SHORTS_CATALOG.length, false);
+      } else if (shortsState.active && e.code === 'KeyP') {
+        startViralShort((shortsState.currentIndex - 1 + SHORTS_CATALOG.length) % SHORTS_CATALOG.length, false);
+      } else if (shortsState.active && e.code === 'KeyR') {
+        startViralShort(shortsState.currentIndex, false);
+      } else if (shortsState.active && e.code === 'Escape') {
+        exitShortsModeToLive();
       }
     });
 
     window.addEventListener('blur', () => { isDragging = false; });
 
     // =========================================================================
+    // 15b. 50 VIRAL YOUTUBE SHORTS STUDIO ENGINE (HOOKS, TWISTS, SLOW-MO & REC)
+    // =========================================================================
+    function findGolemIdx(keyword) {
+      const q = String(keyword || '').toLowerCase();
+      for (let i = 0; i < GOLEM_CATALOG.length; i++) {
+        if (GOLEM_CATALOG[i][0].toLowerCase() === q || GOLEM_CATALOG[i][0].toLowerCase() === q + ' golem') return i;
+      }
+      for (let i = 0; i < GOLEM_CATALOG.length; i++) {
+        if (GOLEM_CATALOG[i][0].toLowerCase().indexOf(q) >= 0) return i;
+      }
+      return 0;
+    }
+
+    const BOSS_SHORT_NAMES = [
+      'TUNG TUNG', 'TRALALERO', 'BOMBARDIRO', 'ASSASSINO', 'BANANINI',
+      'BALLERINA', 'PATAPIM', 'AMBALABU', 'LIRILI', 'MELON DUCK'
+    ];
+
+    const FORMAT_META = {
+      underdog: { label: 'FAMILY REVENGE',  badgeColor: '#ff5e1a' },
+      gauntlet: { label: 'NOOB → GOD 👑',  badgeColor: '#9b2cff' },
+      tnt:      { label: '1→100 TNT NUKE', badgeColor: '#ff1f44' },
+      clutch:   { label: '1 HP SURVIVAL',  badgeColor: '#00b4ff' },
+      vs:       { label: 'TITAN POLL 🏆',  badgeColor: '#16c75a' }
+    };
+
+    const SHORTS_CATALOG = (function build50ViralShorts() {
+      const tier1Weak = ['Glass', 'Copper', 'Ice', 'Glass', 'Copper', 'Ice', 'Glass', 'Copper', 'Ice', 'Glass'];
+      const tier2Mid  = ['Iron', 'Gold', 'Raw Iron', 'Sea Lantern', 'Iron Ore', 'Gold Ore', 'Raw Gold', 'Copper Ore', 'Iron', 'Lapis Ore'];
+      const tier3Adv  = ['TNT', 'Diamond', 'Emerald', 'Amethyst', 'TNT', 'Diamond Ore', 'Emerald Ore', 'Redstone Ore', 'TNT', 'Diamond'];
+      const tier4Pro  = ['Obsidian', 'Netherite', 'Crying Obsidian', 'Beacon Core', 'Ancient Debris', 'Obsidian', 'Netherite', 'Crying Obsidian', 'Beacon Core', 'Ancient Debris'];
+      const tier5God  = ['Bedrock', 'Command Block', 'Bedrock', 'Command Block', 'Netherite', 'Bedrock', 'Command Block', 'Bedrock', 'Command Block', 'Bedrock'];
+
+      const familyHooks = [
+        'GLASS GOLEM vs TUNG TUNG?!', 'TINY COPPER vs SHARK BOSS?!', 'ICE GOLEM vs BOMBER PLANE?!',
+        'GLASS vs NINJA COFFEE?!', 'COPPER vs BANANA MONKEY?!', 'ICE vs BALLERINA BOSS?!',
+        'GLASS vs GIANT NOSE BOSS?!', 'COPPER vs TIRE FROG?!', 'ICE vs MELON ELEPHANT?!',
+        'GLASS vs WATERMELON DUCK?!'
+      ];
+      const clutchHooks = [
+        '1 HP vs RAGE TUNG TUNG!!', '1 HP vs ANGRY SHARK!!', '1 HP vs RAGE BOMBARDIRO!!',
+        '1 HP vs NINJA COFFEE!!', '1 HP vs RAGE MONKEY!!', '1 HP vs RAGE BALLERINA!!',
+        '1 HP vs RAGE PATAPIM!!', '1 HP vs RAGE TIRE FROG!!', '1 HP vs RAGE ELEPHANT!!',
+        '1 HP vs RAGE MELON DUCK!!'
+      ];
+
+      const list = [];
+      for (let i = 0; i < 10; i++) {
+        const b0 = i;
+        const b1 = (i + 3) % 10;
+        const b2 = (i + 2) % 10;
+        const b3 = (i + 5) % 10;
+        const b4 = (i + 7) % 10;
+
+        // 1) FAMILY REVENGE (~37s • 5-Act Storyboard)
+        list.push({
+          format: 'underdog',
+          bossIdx: b0,
+          golems: [tier1Weak[i], tier2Mid[i], tier3Adv[i], tier4Pro[i], tier5God[i]],
+          stageLabels: ['#1 BABY', '#2 BRO', '#3 UNCLE', '#4 TITAN', '#5 DAD 👑'],
+          topHook1: familyHooks[i],
+          topHook2: 'HE CALLED HIS ENTIRE FAMILY!! 😱',
+          bossStartHpPct: 0.82,
+          koTime: 32.8,
+          targetDuration: 37.0,
+          beats: [
+            { t: 0.0,  cam: 'HOOK_ZOOM',   caption: 'TINY ' + tier1Weak[i].toUpperCase() + ' CHALLENGED ' + BOSS_SHORT_NAMES[b0] + '!! 😱', color: '#ffe828', stage: 0 },
+            { t: 4.0,  cam: 'TIGHT_BRAWL', caption: 'BRO GOT YEETED INTO ORBIT!! 💀🚀', color: '#ff4268', yeet: true },
+            { t: 6.0,  cam: 'HERO_WIDE',   caption: 'WAIT... HE CALLED BIG BROTHER!! ⚡', color: '#38f0ff', stage: 1, drop: true },
+            { t: 10.5, cam: 'TIGHT_BRAWL', caption: 'BIG BROTHER IS ACTUALLY COOKING!! 🔥', color: '#05ffa1' },
+            { t: 13.0, cam: 'HERO_WIDE',   caption: 'NAH ' + BOSS_SHORT_NAMES[b0] + ' SENT HIM FLYING TOO!! 😭', color: '#ff5e1a', yeet: true },
+            { t: 14.5, cam: 'HOOK_ZOOM',   caption: 'UNCLE ' + tier3Adv[i].toUpperCase() + ' JUST PULLED UP!! 💣', color: '#ffe828', stage: 2, drop: true, boom: true },
+            { t: 17.5, cam: 'RAGE_LOW',    caption: 'OH NO... BOSS ENTERED RAGE MODE!! 😡⚡', color: '#ff2a6d', rage: true },
+            { t: 21.0, cam: 'HERO_WIDE',   caption: 'RAGE BOSS ONE-SHOT UNCLE!! ONLY 2 LEFT!! 😰', color: '#ff4268', yeet: true },
+            { t: 22.5, cam: 'TIGHT_BRAWL', caption: tier4Pro[i].toUpperCase() + ' TITAN ENTERS THE STORM!! ⚡', color: '#38f0ff', stage: 3, drop: true },
+            { t: 26.5, cam: 'RAGE_LOW',    caption: 'WAIT FOR #5... GIGACHAD ' + tier5God[i].toUpperCase() + ' DAD!! 👑', color: '#ffe828', stage: 4, drop: true, airhorn: true },
+            { t: 30.2, cam: 'TIGHT_BRAWL', caption: '1 HIT LEFT!! DON\'T BLINK!! 😱🔥', color: '#05ffa1', boom: true }
+          ],
+          outroPop: 'GIGACHAD DAD WON!! COMMENT NEXT BOSS 👇👑'
+        });
+
+        // 2) NOOB -> PRO -> HACKER -> GOD GAUNTLET (~38s • 5-Act Storyboard)
+        list.push({
+          format: 'gauntlet',
+          bossIdx: b1,
+          golems: [tier1Weak[(i + 1) % 10], tier2Mid[(i + 2) % 10], tier3Adv[(i + 1) % 10], tier4Pro[(i + 2) % 10], tier5God[(i + 1) % 10]],
+          stageLabels: ['LVL 1', 'LVL 25', 'LVL 100', 'LVL 500', 'LVL 999 👑'],
+          topHook1: 'WAIT FOR LVL 999 GOLEM!! 👀🔥',
+          topHook2: 'NOOB → GOD vs ' + BOSS_SHORT_NAMES[b1] + '!',
+          bossStartHpPct: 0.86,
+          koTime: 33.5,
+          targetDuration: 38.0,
+          beats: [
+            { t: 0.0,  cam: 'HOOK_ZOOM',   caption: 'CAN 5 GOLEMS BEAT ' + BOSS_SHORT_NAMES[b1] + '?! 👀', color: '#ffe828', stage: 0 },
+            { t: 4.2,  cam: 'TIGHT_BRAWL', caption: 'LVL 1 NOOB LASTED 3 SECONDS!! 💀', color: '#ff4268', yeet: true },
+            { t: 6.2,  cam: 'HERO_WIDE',   caption: 'LVL 25 PRO ENTERS THE ARENA!! ⚡', color: '#38f0ff', stage: 1, drop: true },
+            { t: 10.8, cam: 'TIGHT_BRAWL', caption: 'BOSS LAUGHED AND BONKED LVL 25!! 😭', color: '#ff5e1a', yeet: true },
+            { t: 12.6, cam: 'HOOK_ZOOM',   caption: 'LVL 100 HACKER DROPPED FROM SKY!! 💎', color: '#05ffa1', stage: 2, drop: true, boom: true },
+            { t: 17.5, cam: 'RAGE_LOW',    caption: 'BOSS JUST UNLOCKED PHASE 2 RAGE!! 😡⚡', color: '#ff2a6d', rage: true },
+            { t: 20.8, cam: 'HERO_WIDE',   caption: 'EVEN LVL 100 GOT DESTROYED!! 😱', color: '#ff4268', yeet: true },
+            { t: 22.4, cam: 'TIGHT_BRAWL', caption: 'LVL 500 LEGEND STEPS UP!! 🔥', color: '#38f0ff', stage: 3, drop: true },
+            { t: 26.8, cam: 'RAGE_LOW',    caption: 'IT\'S TIME... LVL 999 GOD GOLEM!! 👑⚡', color: '#ffe828', stage: 4, drop: true, airhorn: true },
+            { t: 30.6, cam: 'TIGHT_BRAWL', caption: 'FINAL MYTHIC COMBO!! WHO WINS?! 🤯', color: '#05ffa1', boom: true }
+          ],
+          outroPop: 'LVL 999 DESTROYED HIM!! SUB FOR PART 2 🔔🔥'
+        });
+
+        // 3) 1 -> 10 -> 50 -> 100 TNT NUKE EXPERIMENT (~36s)
+        list.push({
+          format: 'tnt',
+          bossIdx: b2,
+          golems: ['TNT', tier2Mid[(i + 3) % 10], 'TNT', tier4Pro[(i + 3) % 10], 'TNT'],
+          stageLabels: ['1x TNT', '10x TNT', '50x TNT', 'RAGE 😡', '100x 💥'],
+          topHook1: '1 vs 100 TNT NUKE EXPERIMENT!! 💥',
+          topHook2: 'CAN ' + BOSS_SHORT_NAMES[b2] + ' SURVIVE 100x?!',
+          bossStartHpPct: 0.84,
+          koTime: 32.0,
+          targetDuration: 36.5,
+          beats: [
+            { t: 0.0,  cam: 'HOOK_ZOOM',   caption: 'TEST #1: 1x TNT vs ' + BOSS_SHORT_NAMES[b2] + '!! 💣', color: '#ffe828', stage: 0 },
+            { t: 4.5,  cam: 'TIGHT_BRAWL', caption: '3... 2... 1... BOOM!! 💥', color: '#ff8818', boom: true },
+            { t: 7.5,  cam: 'HERO_WIDE',   caption: 'HE BARELY FELT 1x TNT?! TRY 10x!! 😱', color: '#38f0ff', stage: 1, drop: true },
+            { t: 11.5, cam: 'TIGHT_BRAWL', caption: '10x MEGA TNT CHAIN BLAST!! 💥💥', color: '#ff8818', stage: 2, drop: true, boom: true },
+            { t: 15.0, cam: 'HERO_WIDE',   caption: '50x SUPER TNT DETONATION!! 💣🔥', color: '#ffe828', boom: true },
+            { t: 17.8, cam: 'RAGE_LOW',    caption: 'UH OH... WE MADE HIM ANGRY!! 😡⚡', color: '#ff2a6d', stage: 3, rage: true },
+            { t: 21.8, cam: 'TIGHT_BRAWL', caption: 'HE SURVIVED 50x?! CALL THE TITAN!! 😰', color: '#38f0ff', drop: true },
+            { t: 26.2, cam: 'RAGE_LOW',    caption: 'ACTIVATING 100x SUPER NOVA TNT!! ☢️💥', color: '#ffe828', stage: 4, drop: true, airhorn: true, boom: true },
+            { t: 29.8, cam: 'TIGHT_BRAWL', caption: 'FINAL COUNTDOWN: 3... 2... 1... 🔥', color: '#ff2a6d', boom: true }
+          ],
+          outroPop: '100x TNT OBLITERATED HIM!! COMMENT NEXT 👇💥'
+        });
+
+        // 4) 1 HP IMPOSSIBLE SURVIVAL CHALLENGE (~35.5s)
+        list.push({
+          format: 'clutch',
+          bossIdx: b3,
+          golems: [tier2Mid[(i + 4) % 10], tier4Pro[(i + 4) % 10], tier5God[(i + 4) % 10]],
+          stageLabels: ['1 HP 😰', 'DODGE 1', 'DODGE 2', 'AWAKEN ⚡', 'CLUTCH 👑'],
+          topHook1: clutchHooks[b3],
+          topHook2: '99% SAY HE LOSES AT 1 HP!! 😰',
+          bossStartHpPct: 0.72,
+          koTime: 31.5,
+          targetDuration: 35.8,
+          beats: [
+            { t: 0.0,  cam: 'HOOK_ZOOM',   caption: 'ONLY 1 HP LEFT vs FULL BOSS!! 😰❤️', color: '#ff4268', stage: 0 },
+            { t: 4.5,  cam: 'TIGHT_BRAWL', caption: 'HOW IS HE STILL ALIVE ON 1 HP?! 😱', color: '#ffe828', stage: 1 },
+            { t: 9.0,  cam: 'HERO_WIDE',   caption: 'INSANE DODGE!! HE REFUSES TO FALL!! 🔥', color: '#05ffa1' },
+            { t: 13.5, cam: 'TIGHT_BRAWL', caption: 'WAIT... IS HE ACTUALLY WINNING?! 🤯', color: '#38f0ff', stage: 2, boom: true },
+            { t: 17.5, cam: 'RAGE_LOW',    caption: 'BOSS WENT FULL RAGE MODE!! 😡⚡', color: '#ff2a6d', rage: true },
+            { t: 21.5, cam: 'HERO_WIDE',   caption: 'DOUBLE TAP ❤️ TO GIVE HIM POWER!!', color: '#ff4268' },
+            { t: 25.0, cam: 'RAGE_LOW',    caption: 'GOLDEN AWAKENING UNLOCKED!! 👑⚡', color: '#ffe828', stage: 3, drop: true, airhorn: true, boom: true },
+            { t: 28.8, cam: 'TIGHT_BRAWL', caption: '1 HP vs 1 HIT!! DON\'T BLINK!! 😱🔥', color: '#05ffa1', stage: 4 }
+          ],
+          outroPop: 'IMPOSSIBLE 1 HP CLUTCH!! DROP A ❤️🔥'
+        });
+
+        // 5) TITAN TOURNAMENT • COMMENT POLL (~37.5s)
+        list.push({
+          format: 'vs',
+          bossIdx: b4,
+          golems: [tier3Adv[(i + 5) % 10], tier4Pro[(i + 5) % 10], tier5God[(i + 5) % 10]],
+          stageLabels: ['RD 1', 'RD 2', 'RAGE 😡', 'FINAL ⚡', 'KING 👑'],
+          topHook1: tier5God[(i + 5) % 10].toUpperCase() + ' vs ' + BOSS_SHORT_NAMES[b4] + '!!',
+          topHook2: '99% PICK THE WRONG WINNER!! 👇',
+          bossStartHpPct: 0.84,
+          koTime: 33.2,
+          targetDuration: 37.5,
+          beats: [
+            { t: 0.0,  cam: 'HOOK_ZOOM',   caption: 'COMMENT YOUR TEAM BEFORE IT ENDS!! 👇🔥', color: '#ffe828', stage: 0 },
+            { t: 5.0,  cam: 'HERO_WIDE',   caption: 'ROUND 1: ' + tier3Adv[(i + 5) % 10].toUpperCase() + ' COMES OUT SWINGING!! ⚡', color: '#38f0ff' },
+            { t: 9.8,  cam: 'TIGHT_BRAWL', caption: 'MASSIVE COUNTER BY ' + BOSS_SHORT_NAMES[b4] + '!! 💀', color: '#ff4268', yeet: true },
+            { t: 11.8, cam: 'HERO_WIDE',   caption: 'ROUND 2: ' + tier4Pro[(i + 5) % 10].toUpperCase() + ' TAGS IN!! 🔥', color: '#05ffa1', stage: 1, drop: true },
+            { t: 17.5, cam: 'RAGE_LOW',    caption: 'BOSS JUST ENTERED RAGE STORM!! 😡⚡', color: '#ff2a6d', stage: 2, rage: true },
+            { t: 22.0, cam: 'TIGHT_BRAWL', caption: 'WHO ARE YOU BETTING ON NOW?! 👇😱', color: '#ffe828', yeet: true },
+            { t: 24.0, cam: 'RAGE_LOW',    caption: 'SUDDEN DEATH: ' + tier5God[(i + 5) % 10].toUpperCase() + ' KING!! 👑', color: '#ffe828', stage: 3, drop: true, airhorn: true },
+            { t: 29.2, cam: 'TIGHT_BRAWL', caption: 'BOTH ON LAST HEARTS!! FINAL BLOW!! ⚡🔥', color: '#05ffa1', stage: 4, boom: true }
+          ],
+          outroPop: 'DID YOU GUESS RIGHT?! COMMENT BELOW 👇👑'
+        });
+      }
+      for (let k = 0; k < list.length; k++) list[k].id = k + 1;
+      return list;
+    })();
+
+    var shortsState = {
+      active: false,
+      studioOpen: false,
+      currentIndex: 0,
+      filterFmt: 'all',
+      autoPlayAll: false,
+      recording: false,
+      elapsed: 0,
+      targetDuration: 37.0,
+      stageIndex: 0,
+      beatCursor: 0,
+      camShot: 'HERO_WIDE',
+      rageGrowth: 1.0,
+      koTriggered: false,
+      koHoldTimer: 0,
+      slowMoTimer: 0,
+      transitionTimer: 0,
+      captionText: '',
+      captionColor: '#ffe828',
+      captionAge: 0,
+      pendingDropKey: null,
+      pendingDropTimer: 0
+    };
+
+    // Built-in 720x1280 Composite Video Recorder (.webm)
+    const recCanvas = makeCanvas(STAGE_W, STAGE_H);
+    const recCtx = recCanvas.getContext('2d');
+    let mediaRecorder = null;
+    let recChunks = [];
+    let recFilename = '1SubGolem_Short.webm';
+
+    function startCompositeRecording(ep) {
+      if (typeof MediaRecorder === 'undefined' || typeof recCanvas.captureStream !== 'function') return;
+      stopCompositeRecording(false);
+      Sound.unlock();
+      recChunks = [];
+      const safeName = BOSS_SHORT_NAMES[ep.bossIdx].toLowerCase().replace(/[^a-z0-9]+/g, '_');
+      recFilename = '1SubGolem_Short_' + String(ep.id).padStart(2, '0') + '_' + safeName + '.webm';
+      try {
+        const videoStream = recCanvas.captureStream(30);
+        const tracks = videoStream.getVideoTracks().slice();
+        if (Sound.recordDest && Sound.recordDest.stream) {
+          const aTracks = Sound.recordDest.stream.getAudioTracks();
+          for (let i = 0; i < aTracks.length; i++) tracks.push(aTracks[i]);
+        }
+        const combined = new MediaStream(tracks);
+        const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
+          ? 'video/webm;codecs=vp9,opus'
+          : (MediaRecorder.isTypeSupported('video/webm;codecs=vp8,opus') ? 'video/webm;codecs=vp8,opus' : 'video/webm');
+        mediaRecorder = new MediaRecorder(combined, { mimeType: mime, videoBitsPerSecond: 6000000 });
+        mediaRecorder.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) recChunks.push(ev.data);
+        };
+        mediaRecorder.onstop = () => {
+          if (recChunks.length > 0) {
+            const blob = new Blob(recChunks, { type: 'video/webm' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = recFilename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
+          }
+          shortsState.recording = false;
+          updateShortsStudioUI();
+        };
+        mediaRecorder.start(250);
+        shortsState.recording = true;
+      } catch (err) {
+        shortsState.recording = false;
+      }
+    }
+
+    function stopCompositeRecording(saveFile) {
+      if (!mediaRecorder) {
+        shortsState.recording = false;
+        return;
+      }
+      try {
+        if (!saveFile) recChunks = [];
+        if (mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+      } catch (e) {}
+      mediaRecorder = null;
+      shortsState.recording = false;
+    }
+
+    function setShortsCaption(text, color) {
+      shortsState.captionText = text || '';
+      shortsState.captionColor = color || '#ffe828';
+      shortsState.captionAge = 0;
+    }
+
+    function onShortsBossKO() {
+      if (shortsState.koTriggered) return;
+      shortsState.koTriggered = true;
+      shortsState.koHoldTimer = 0;
+      shortsState.slowMoTimer = 1.85;
+      shortsState.camShot = 'SLOWMO_ORBIT';
+      const ep = SHORTS_CATALOG[shortsState.currentIndex];
+      camState.fovPunch = 17.5;
+      camState.shake = 0.58;
+      Sound.playSlowMoDrop();
+      Sound.playAirhorn();
+      spawnLightningBolt(boss.x, boss.z, 0xffe44d, 48, 0.45);
+      spawnLightBeam(boss.x, boss.z, 0xffd21c, 1.65, 0.72);
+      spawnShockwave(boss.x, boss.z, 0xffd21c, 11.2, 0.75);
+      spawnShockwave(boss.x, boss.z, 0x05ffa1, 8.0, 0.56);
+      spawnRainbowConfetti(boss.x, boss.y + 2.4, boss.z, 72, 3.6);
+      setShortsCaption(ep ? ep.outroPop : 'NO WAY HE WON!! 🤯👑', '#ffe828');
+    }
+
+    function spawnShortsStageGolem(golemKeyword, isDramaticDrop) {
+      const idx = findGolemIdx(golemKeyword);
+      const anchorX = currentRoundIndex * STATUE_STEP_X;
+      const anchorZ = currentRoundIndex * STATUE_STEP_Z;
+      const gx = anchorX - 0.30;
+      const gz = -11.8 + anchorZ;
+      const asset = getGolemAsset(idx);
+      const ep = SHORTS_CATALOG[shortsState.currentIndex];
+      const startHp = (ep && ep.format === 'clutch') ? 1 : asset.hearts;
+      spawnGolemEntity(idx, gx, gz, startHp);
+      if (activeGolem) {
+        const isLastStage = ep && shortsState.stageIndex >= ep.golems.length - 1;
+        activeGolem.atk = Math.max(activeGolem.atk, isLastStage ? 7 : 4);
+      }
+      if (isDramaticDrop) {
+        spawnLightningBolt(gx, gz, 0xffe44d, 42, 0.36);
+        spawnLightBeam(gx, gz, 0x38f0ff, 1.40, 0.54);
+        spawnShockwave(gx, gz, 0xffd21c, 6.8, 0.52);
+        spawnRainbowConfetti(gx, 1.8, gz, 28, 2.3);
+        triggerImpactFlash('#ffe828', 0.28);
+        camState.fovPunch = 12.0;
+        camState.shake = 0.36;
+        Sound.playVineBoom();
+      }
+    }
+
+    function startViralShort(index, recordVideo) {
+      const safeIdx = ((index % SHORTS_CATALOG.length) + SHORTS_CATALOG.length) % SHORTS_CATALOG.length;
+      const ep = SHORTS_CATALOG[safeIdx];
+      shortsState.active = true;
+      shortsState.studioOpen = false;
+      shortsState.currentIndex = safeIdx;
+      shortsState.elapsed = 0;
+      shortsState.targetDuration = ep.targetDuration;
+      shortsState.stageIndex = 0;
+      shortsState.beatCursor = 0;
+      shortsState.camShot = 'HOOK_ZOOM';
+      shortsState.rageGrowth = 1.0;
+      shortsState.koTriggered = false;
+      shortsState.koHoldTimer = 0;
+      shortsState.slowMoTimer = 0;
+      shortsState.transitionTimer = 0;
+      shortsState.pendingDropKey = null;
+      shortsState.pendingDropTimer = 0;
+
+      const studioEl = document.getElementById('shortsStudio');
+      if (studioEl) studioEl.classList.remove('open');
+
+      // Reset storm sky cleanly so Act 3 Rage Awakening hits HARD!
+      if (stormModeActive) {
+        stormModeActive = false;
+        skyDomeMat.map = skyTex;
+        skyDomeMat.needsUpdate = true;
+        hemiLight.color.setHex(0xf0f6ff);
+        hemiLight.intensity = 0.88;
+        cloudMat.color.setHex(0xffffff);
+      }
+
+      // Spawn curated Brainrot Boss & opening Golem immediately in Hero 3/4 clash!
+      const anchorX = currentRoundIndex * STATUE_STEP_X;
+      const anchorZ = currentRoundIndex * STATUE_STEP_Z;
+      spawnBossEntity(ep.bossIdx, anchorX + 2.55, -14.8 + anchorZ, false);
+      boss.hp = Math.max(40, Math.round(boss.maxHp * ep.bossStartHpPct));
+      spawnShortsStageGolem(ep.golems[0], false);
+
+      // Instant 0.0s Viral Scroll-Stopper Hook: Crash-Zoom + Vine Boom + Flash + Storyboard Beat #0!
+      phase = 'FIGHT';
+      phaseTimer = 0;
+      camState.fovPunch = 15.5;
+      camState.shake = 0.28;
+      camState.directorTime = 0.10;
+      triggerImpactFlash('#ffffff', 0.24);
+      Sound.unlock();
+      Sound.playVineBoom();
+      Sound.playWhoosh();
+
+      // Fire Beat #0 immediately at t=0
+      if (ep.beats && ep.beats.length > 0) {
+        setShortsCaption(ep.beats[0].caption, ep.beats[0].color);
+        shortsState.beatCursor = 1;
+      }
+      drawBanner();
+      updateShortsStudioUI();
+
+      if (recordVideo) {
+        startCompositeRecording(ep);
+      }
+    }
+
+    function executeShortsBeat(ep, beat) {
+      if (beat.cam) shortsState.camShot = beat.cam;
+      if (beat.caption) setShortsCaption(beat.caption, beat.color);
+      if (typeof beat.stage === 'number') shortsState.stageIndex = beat.stage;
+      if (beat.airhorn) Sound.playAirhorn();
+      else Sound.playWhoosh();
+
+      if (beat.yeet && activeGolem && !activeGolem.dying) {
+        // Comedic Team-Rocket YEET of current underdog golem!
+        activeGolem.hp = 0;
+        damageGolem(10, true);
+      }
+
+      if (beat.drop) {
+        const gIdx = Math.min(shortsState.stageIndex, ep.golems.length - 1);
+        const gKey = ep.golems[gIdx];
+        if (beat.yeet) {
+          shortsState.pendingDropKey = gKey;
+          shortsState.pendingDropTimer = 0.55;
+        } else {
+          spawnShortsStageGolem(gKey, true);
+          phase = 'FIGHT';
+          phaseTimer = 0;
+        }
+      }
+
+      if (beat.rage && bossObj && !boss.dying) {
+        // Boss Phase-2 Rage Storm Awakening! Darkens sky + 1.15x Giant Growth + Triple Sky Lightning!
+        boss.hp = Math.min(boss.hp, Math.round(boss.maxHp * 0.33));
+        shortsState.rageGrowth = 1.15;
+        Sound.playVineBoom();
+        Sound.playAirhorn();
+        spawnLightningBolt(boss.x, boss.z, 0xd8a4ff, 46, 0.38);
+        spawnLightningBolt(boss.x - 2.6, boss.z - 2.0, 0xff2a6d, 40, 0.32);
+        spawnShockwave(boss.x, boss.z, 0xff2a6d, 9.2, 0.62);
+        spawnSparks(boss.x, 2.2, boss.z, '#ff2626', 32, 9.2);
+        triggerImpactFlash('#c844ff', 0.36);
+        camState.fovPunch = 14.0;
+        camState.shake = 0.46;
+      }
+
+      if (beat.boom && bossObj && !boss.dying) {
+        Sound.playVineBoom();
+        spawnShockwave(boss.x, boss.z, 0xff7714, 8.2, 0.58);
+        spawnShockwave(boss.x, boss.z, 0xffd21c, 5.8, 0.44);
+        spawnLightningBolt(boss.x, boss.z, 0xffaa22, 38, 0.32);
+        spawnSparks(boss.x, 1.9, boss.z, '#ffaa22', 28, 8.8);
+        spawnRainbowConfetti(boss.x, 2.1, boss.z, 26, 2.5);
+        triggerImpactFlash('#ff7714', 0.30);
+        camState.fovPunch = 12.0;
+        camState.shake = 0.42;
+        hitStopTimer = 0.05;
+        damageBoss(16, true, true);
+      }
+    }
+
+    function stepShortsDirector(rawDt) {
+      if (!shortsState.active || shortsState.studioOpen) return;
+
+      if (shortsState.transitionTimer > 0) {
+        shortsState.transitionTimer -= rawDt;
+        if (shortsState.transitionTimer <= 0) {
+          startViralShort((shortsState.currentIndex + 1) % SHORTS_CATALOG.length, false);
+        }
+        return;
+      }
+
+      shortsState.elapsed += rawDt;
+      shortsState.captionAge += rawDt;
+      if (shortsState.slowMoTimer > 0) {
+        shortsState.slowMoTimer = Math.max(0, shortsState.slowMoTimer - rawDt);
+      }
+
+      const ep = SHORTS_CATALOG[shortsState.currentIndex];
+      if (!ep) return;
+
+      // Smooth Boss Phase-2 Rage scale boost!
+      if (bossObj && bossObj.root) {
+        const curS = bossObj.root.scale.x;
+        const nextS = THREE.MathUtils.lerp(curS, shortsState.rageGrowth, 1 - Math.exp(-4.5 * rawDt));
+        bossObj.root.scale.set(nextS, nextS, nextS);
+      }
+
+      // Refresh animated top progress bar & hook pulse cleanly
+      drawBanner();
+
+      // Handle Boss KO Outro Hold (4.2s epic celebration & Comment CTA) -> Auto-Next or clean Studio return
+      if (shortsState.koTriggered) {
+        shortsState.koHoldTimer += rawDt;
+        if (shortsState.koHoldTimer >= 4.2) {
+          if (shortsState.recording) {
+            stopCompositeRecording(true);
+          }
+          if (shortsState.autoPlayAll) {
+            shortsState.transitionTimer = 1.0;
+            Sound.playWhoosh();
+          } else {
+            openShortsStudio(false);
+          }
+        }
+        return;
+      }
+
+      // Handle delayed dramatic golem drop after comedic YEET
+      if (shortsState.pendingDropKey) {
+        shortsState.pendingDropTimer -= rawDt;
+        if (shortsState.pendingDropTimer <= 0) {
+          const dropKey = shortsState.pendingDropKey;
+          shortsState.pendingDropKey = null;
+          spawnShortsStageGolem(dropKey, true);
+          phase = 'FIGHT';
+          phaseTimer = 0;
+        }
+      }
+
+      // Execute scheduled 5-Act Viral Storyboard Beats!
+      while (ep.beats && shortsState.beatCursor < ep.beats.length && shortsState.elapsed >= ep.beats[shortsState.beatCursor].t) {
+        executeShortsBeat(ep, ep.beats[shortsState.beatCursor]);
+        shortsState.beatCursor++;
+      }
+
+      // If a golem falls between beats, immediately drop the current stage hero so there is ZERO dead air!
+      if (!shortsState.pendingDropKey && (phase === 'MOVE_CREATE' || phase === 'PUMPKIN_ON') && !shortsState.koTriggered) {
+        const fallbackKey = ep.golems[Math.min(shortsState.stageIndex, ep.golems.length - 1)];
+        spawnShortsStageGolem(fallbackKey, true);
+        phase = 'FIGHT';
+        phaseTimer = 0;
+      }
+
+      // Scheduled Climax Finisher right at ep.koTime (~32-33.5s) -> Total Short Duration = 36-38s!
+      if (!shortsState.koTriggered && bossObj && !boss.dying && shortsState.elapsed >= ep.koTime) {
+        if (activeGolem) activeGolem.attackSwing = 1.0;
+        damageBoss(boss.hp + 25, true, true);
+      }
+    }
+
+    // Studio UI Wiring
+    const ssStudioEl = document.getElementById('shortsStudio');
+    const ssGridEl = document.getElementById('ssGrid');
+    const ssHeroNumEl = document.getElementById('ssHeroNum');
+    const ssHeroFmtEl = document.getElementById('ssHeroFmt');
+    const ssHeroHookEl = document.getElementById('ssHeroHook');
+    const ssHeroMetaEl = document.getElementById('ssHeroMeta');
+    const ssPlayBtn = document.getElementById('ssPlayBtn');
+    const ssAutoBtn = document.getElementById('ssAutoBtn');
+    const ssRecBtn = document.getElementById('ssRecBtn');
+    const ssExitLiveBtn = document.getElementById('ssExitLiveBtn');
+    const ssFiltersEl = document.getElementById('ssFilters');
+
+    function updateShortsStudioUI() {
+      const ep = SHORTS_CATALOG[shortsState.currentIndex];
+      if (!ep) return;
+      const meta = FORMAT_META[ep.format];
+      if (ssHeroNumEl) ssHeroNumEl.textContent = 'SHORT #' + String(ep.id).padStart(2, '0') + ' / 50  •  ' + Math.round(ep.targetDuration) + 's';
+      if (ssHeroFmtEl) {
+        ssHeroFmtEl.textContent = meta.label;
+        ssHeroFmtEl.style.background = meta.badgeColor;
+      }
+      if (ssHeroHookEl) ssHeroHookEl.textContent = ep.topHook1;
+      if (ssHeroMetaEl) ssHeroMetaEl.textContent = BOSS_TYPES[ep.bossIdx].name + ' • ' + ep.golems.join(' → ');
+      if (ssAutoBtn) {
+        ssAutoBtn.classList.toggle('active', shortsState.autoPlayAll);
+        ssAutoBtn.textContent = shortsState.autoPlayAll ? '🔁 AUTO: ON' : '🔁 AUTO 1→50';
+      }
+      if (ssRecBtn) {
+        ssRecBtn.classList.toggle('recording', shortsState.recording);
+        ssRecBtn.textContent = shortsState.recording ? '⏹ RECORDING' : '⏺ REC .WEBM';
+      }
+      renderShortsGrid();
+    }
+
+    function renderShortsGrid() {
+      if (!ssGridEl) return;
+      ssGridEl.innerHTML = '';
+      for (let i = 0; i < SHORTS_CATALOG.length; i++) {
+        const ep = SHORTS_CATALOG[i];
+        if (shortsState.filterFmt !== 'all' && ep.format !== shortsState.filterFmt) continue;
+        const meta = FORMAT_META[ep.format];
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'ss-card' + (i === shortsState.currentIndex ? ' selected' : '');
+        card.innerHTML =
+          '<div class="ss-card-top">' +
+            '<span class="ss-card-num">#' + String(ep.id).padStart(2, '0') + ' • ' + Math.round(ep.targetDuration) + 's</span>' +
+            '<span class="ss-card-fmt" style="background:' + meta.badgeColor + '">' + meta.label + '</span>' +
+          '</div>' +
+          '<div class="ss-card-title">' + ep.topHook1 + '</div>' +
+          '<div class="ss-card-match">' + BOSS_SHORT_NAMES[ep.bossIdx] + ' • ' + ep.golems.slice(0, 3).join(' → ') + (ep.golems.length > 3 ? ' → 👑' : '') + '</div>';
+        card.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          shortsState.currentIndex = i;
+          startViralShort(i, false);
+        });
+        ssGridEl.appendChild(card);
+      }
+    }
+
+    function openShortsStudio(enterMode) {
+      if (enterMode) shortsState.active = true;
+      shortsState.studioOpen = true;
+      if (shortsState.recording) stopCompositeRecording(true);
+      updateShortsStudioUI();
+      if (ssStudioEl) ssStudioEl.classList.add('open');
+      drawBanner();
+    }
+
+    function closeShortsStudio() {
+      shortsState.studioOpen = false;
+      if (ssStudioEl) ssStudioEl.classList.remove('open');
+      drawBanner();
+    }
+
+    function exitShortsModeToLive() {
+      if (shortsState.recording) stopCompositeRecording(false);
+      shortsState.active = false;
+      shortsState.studioOpen = false;
+      shortsState.slowMoTimer = 0;
+      shortsState.bannerTimer = 0;
+      shortsState.transitionTimer = 0;
+      shortsState.koTriggered = false;
+      shortsState.koHoldTimer = 0;
+      shortsState.pendingDropKey = null;
+      shortsState.captionText = '';
+      shortsState.captionAge = 0;
+      shortsState.camShot = 'HERO_WIDE';
+      shortsState.rageGrowth = 1.0;
+      if (ssStudioEl) ssStudioEl.classList.remove('open');
+      // Restore clean Live Stream Mode banner & arena!
+      drawBanner();
+      if (bossObj && bossObj.root) {
+        bossObj.root.scale.set(1, 1, 1);
+        bossObj.root.visible = true;
+      }
+      if (!bossObj || boss.dying || boss.hp <= 0) {
+        spawnBossAtRound(currentRoundIndex, currentBossTypeIndex);
+      }
+      if (!activeGolem || activeGolem.dying) {
+        const anchorX = currentRoundIndex * STATUE_STEP_X;
+        const anchorZ = currentRoundIndex * STATUE_STEP_Z;
+        spawnGolemEntity(currentRoundIndex % GOLEM_CATALOG.length, anchorX - 0.25, -11.9 + anchorZ);
+        phase = 'FIGHT';
+        phaseTimer = 0;
+      }
+    }
+
+    if (ssPlayBtn) {
+      ssPlayBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        startViralShort(shortsState.currentIndex, false);
+      });
+    }
+    if (ssAutoBtn) {
+      ssAutoBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        shortsState.autoPlayAll = !shortsState.autoPlayAll;
+        updateShortsStudioUI();
+      });
+    }
+    if (ssRecBtn) {
+      ssRecBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        if (shortsState.recording) {
+          stopCompositeRecording(true);
+          updateShortsStudioUI();
+        } else {
+          startViralShort(shortsState.currentIndex, true);
+        }
+      });
+    }
+    if (ssExitLiveBtn) {
+      ssExitLiveBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        exitShortsModeToLive();
+      });
+    }
+    if (ssFiltersEl) {
+      ssFiltersEl.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const btn = ev.target && ev.target.closest ? ev.target.closest('.ss-tab') : null;
+        if (!btn) return;
+        shortsState.filterFmt = btn.getAttribute('data-fmt') || 'all';
+        const tabs = ssFiltersEl.querySelectorAll('.ss-tab');
+        for (let i = 0; i < tabs.length; i++) tabs[i].classList.toggle('active', tabs[i] === btn);
+        renderShortsGrid();
+      });
+    }
+
+    // =========================================================================
     // 16. SIMULATION STEP (Balanced Raid Combat, Golden-Arc Cinema POV & VFX)
     // =========================================================================
     function stepSimulation(dt) {
+      const rawDt = dt;
+      if (shortsState.active && !shortsState.studioOpen) {
+        stepShortsDirector(rawDt);
+        if (shortsState.slowMoTimer > 0) {
+          dt *= 0.28; // Epic 0.28x Matrix Slow-Motion Boss KO Climax!
+        }
+      }
       if (hitStopTimer > 0) {
         hitStopTimer = Math.max(0, hitStopTimer - dt);
         dt *= 0.14; // Brief cinematic hit-stop slow-mo punch!
@@ -3786,21 +4925,35 @@
           while (yawDiff < -Math.PI) yawDiff += Math.PI * 2;
           boss.rotY = rawBossYaw + yawDiff * 0.28;
 
-          const meleeRange = activeGolem.obj.isCopperMini ? 2.75 : 3.25;
+          const meleeRange = activeGolem.obj.isCopperMini ? 2.15 : 2.55;
+          const dirX = toBossX / distBetween;
+          const dirZ = toBossZ / distBetween;
           if (distBetween > meleeRange) {
-            const gSpeed = activeGolem.obj.isCopperMini ? 5.6 : 6.4;
-            activeGolem.x += (toBossX / distBetween) * gSpeed * dt;
-            activeGolem.z += (toBossZ / distBetween) * gSpeed * dt;
-            activeGolem.walkPhase += dt * (activeGolem.obj.isCopperMini ? 14.0 : 10.5);
+            // Snappy Minecraft Iron Golem pursuit charge!
+            const gSpeed = activeGolem.obj.isCopperMini ? 6.8 : 7.6;
+            activeGolem.x += dirX * gSpeed * dt;
+            activeGolem.z += dirZ * gSpeed * dt;
+            activeGolem.walkPhase += dt * (activeGolem.obj.isCopperMini ? 16.5 : 13.8);
           } else {
-            // Balanced weighty melee clash!
-            activeGolem.walkPhase += dt * 3.0;
+            // Active Minecraft combat footwork — subtle circling & spacing (never frozen in place!)
+            const strafeSign = (Math.floor(activeGolem.hitCounter / 2) % 2 === 0) ? 1 : -1;
+            const strafeSpeed = activeGolem.obj.isCopperMini ? 1.85 : 1.55;
+            activeGolem.x += (-dirZ * strafeSign) * strafeSpeed * dt;
+            activeGolem.z += (dirX * strafeSign) * strafeSpeed * dt;
+            if (distBetween < meleeRange * 0.72) {
+              activeGolem.x -= dirX * 1.6 * dt;
+              activeGolem.z -= dirZ * 1.6 * dt;
+            }
+            activeGolem.walkPhase += dt * (activeGolem.obj.isCopperMini ? 10.5 : 8.6);
 
             activeGolem.attackCooldown -= dt;
             if (activeGolem.attackCooldown <= 0) {
-              activeGolem.attackCooldown = 0.72;
+              activeGolem.attackCooldown = 0.56;
               activeGolem.attackSwing = 1.0;
               activeGolem.hitCounter++;
+              // Forward Minecraft Iron Golem punch lunge!
+              activeGolem.vx += dirX * 2.2;
+              activeGolem.vz += dirZ * 2.2;
               const gAsset = getGolemAsset(activeGolem.typeIndex);
               const isPowerProc = (activeGolem.hitCounter % 3 === 0);
               let dmg = isPowerProc ? Math.round(activeGolem.atk * 1.50) : activeGolem.atk;
@@ -3872,10 +5025,6 @@
             spawnBlockChips(activeGolem.x, activeGolem.y + 1.0, activeGolem.z, activeGolem.obj.chipColor, 24, 1.6);
             spawnShockwave(activeGolem.x, activeGolem.z, activeGolem.obj.chipColor, 4.2, 0.44);
             destroyActiveGolem();
-            // Tiny +4 heal so Boss rallies slightly but steadily falls across epic multi-golem battles!
-            if (bossObj && !boss.dying) {
-              boss.hp = Math.min(boss.maxHp, boss.hp + 4);
-            }
           }
         }
         if (!activeGolem && phaseTimer >= 0.78) {
@@ -3910,14 +5059,20 @@
               hemiLight.intensity = 0.88;
               cloudMat.color.setHex(0xffffff);
             }
-            // Spawn the NEXT towering Boss dropping from the sky!
-            const nextIdx = (currentBossIndex + 1) % BOSS_TYPES.length;
-            const spawnX = anchorX + 2.6;
-            const spawnZ = -13.4 + anchorZ;
-            spawnBossEntity(nextIdx, spawnX, spawnZ, true);
-            showToast('NEW BOSS: ' + BOSS_TYPES[nextIdx].name.toUpperCase() + '!', '#38f0ff', 2.2);
-            phase = 'BOSS_SPAWN';
-            phaseTimer = 0;
+            if (shortsState && shortsState.active) {
+              // In Viral Shorts Mode, let the victorious Golem celebrate in the rainbow confetti supernova!
+              if (bossObj) bossObj.root.visible = false;
+              boss.dying = false;
+            } else {
+              // Spawn the NEXT towering Boss dropping from the sky!
+              const nextIdx = (currentBossIndex + 1) % BOSS_TYPES.length;
+              const spawnX = anchorX + 2.6;
+              const spawnZ = -14.8 + anchorZ;
+              spawnBossEntity(nextIdx, spawnX, spawnZ, true);
+              showToast('NEW BOSS: ' + BOSS_TYPES[nextIdx].name.toUpperCase() + '!', '#38f0ff', 2.2);
+              phase = 'BOSS_SPAWN';
+              phaseTimer = 0;
+            }
           }
         }
       } else if (phase === 'BOSS_SPAWN') {
@@ -3972,24 +5127,48 @@
         activeGolem.vz *= damp;
 
         if (activeGolem.hurtTimer > 0) activeGolem.hurtTimer = Math.max(0, activeGolem.hurtTimer - dt);
-        if (activeGolem.attackSwing > 0) activeGolem.attackSwing = Math.max(0, activeGolem.attackSwing - dt * 4.2);
+        if (activeGolem.attackSwing > 0) activeGolem.attackSwing = Math.max(0, activeGolem.attackSwing - dt * 2.65);
 
         const g = activeGolem.obj;
         g.root.position.set(activeGolem.x, activeGolem.y, activeGolem.z);
         g.root.rotation.set(activeGolem.rotX, activeGolem.rotY, activeGolem.rotZ);
         g.shadow.visible = !activeGolem.dying;
 
-        const legSwing = Math.sin(activeGolem.walkPhase) * 0.56;
+        // Authentic Minecraft Iron Golem triangle-wave stomping gait & twin-arm upward uppercut!
+        const walkCycles = activeGolem.walkPhase / Math.PI;
+        const triWave = (Math.abs(((walkCycles % 2) + 2) % 2 - 1) - 0.5) * 2;
+        const legSwing = triWave * 0.72;
         g.leftLegPivot.rotation.x = legSwing;
         g.rightLegPivot.rotation.x = -legSwing;
 
+        const stepBob = Math.abs(Math.sin(activeGolem.walkPhase)) * (g.isCopperMini ? 0.05 : 0.09);
+        if (g.bodyPivot) {
+          g.bodyPivot.position.y = stepBob;
+          g.bodyPivot.rotation.z = triWave * 0.055;
+        }
+        if (g.headPivot) {
+          g.headPivot.rotation.x = -0.22;
+        }
+
         if (activeGolem.attackSwing > 0) {
-          const slam = Math.sin(activeGolem.attackSwing * Math.PI) * -1.75;
-          g.leftArmPivot.rotation.x = slam;
-          g.rightArmPivot.rotation.x = slam;
+          // Iconic Minecraft Iron Golem dual-arm snap-up fling (1.0 -> 0.72 fast upward snap to -2.22 rad, 0.72 -> 0 heavy recovery)
+          const p = 1 - activeGolem.attackSwing;
+          let fling;
+          if (p < 0.28) {
+            const t = p / 0.28;
+            fling = -0.25 - (1 - Math.pow(1 - t, 3)) * 1.98;
+          } else {
+            const t = (p - 0.28) / 0.72;
+            fling = -2.23 * (1 - t * t);
+          }
+          g.leftArmPivot.rotation.x = fling;
+          g.rightArmPivot.rotation.x = fling;
+          if (g.bodyPivot) g.bodyPivot.rotation.x = p < 0.30 ? -0.10 : 0.08 * (1 - p);
         } else {
-          g.leftArmPivot.rotation.x = -legSwing * 0.45;
-          g.rightArmPivot.rotation.x = legSwing * 0.45;
+          // Classic long hanging Minecraft Iron Golem counter-swing arms!
+          g.leftArmPivot.rotation.x = -legSwing * 0.92;
+          g.rightArmPivot.rotation.x = legSwing * 0.92;
+          if (g.bodyPivot) g.bodyPivot.rotation.x = 0.06;
         }
 
         const redFlash = activeGolem.dying ? 0.92 : (activeGolem.hurtTimer > 0 ? 0.85 : 0);
@@ -4065,7 +5244,7 @@
               const atkType = boss.attackType;
               const isHeavySlam = (atkType === 2 || atkType === 3);
               const isUlt = (atkType === 3);
-              const bDmg = isUlt ? boss.atk * 1.55 : (atkType === 2 ? boss.atk * 1.25 : boss.atk);
+              const bDmg = 5;
               const elemHex = bossObj.config.chipColor;
               const elemNum = parseInt(elemHex.replace('#', ''), 16);
               const hitX = (boss.x * 0.35 + activeGolem.x * 0.65);
@@ -4307,26 +5486,57 @@
             _camGoalLook.z + Math.cos(ang) * rad
           );
         } else {
-          // Scroll-Stopper Hero Low-Angle 3/4 FRONT Cinema Director:
-          // Simultaneously frames (1) endless rainbow statue queue on left, (2) active Golem clash center-left, and (3) colossal Brainrot Boss face towering center-right!
+          // Scroll-Stopper Hero Low-Angle 3/4 FRONT Cinema Director
+          // In Shorts Mode, dynamically switches shot angles across Acts (HOOK_ZOOM -> HERO_WIDE -> TIGHT_BRAWL -> RAGE_LOW -> SLOWMO_ORBIT)!
           camState.directorTime += dt;
           const sweep = -0.34 + Math.sin(camState.directorTime * 0.34) * 0.15 + Math.sin(camState.directorTime * 0.14) * 0.04;
-          const ang = THREE.MathUtils.clamp(sweep + camState.userOrbitOffset, -0.54, 0.08);
-          camState.orbitAngle = ang;
+          let ang = THREE.MathUtils.clamp(sweep + camState.userOrbitOffset, -0.54, 0.08);
 
           const distSep = Math.hypot(boss.x - focusGolemX, boss.z - focusGolemZ);
           const inMelee = distSep < 4.6;
           const centerZoom = 1.0 - Math.min(1, Math.abs(ang + 0.34) / 0.42);
           const actionPull = (boss.attackActive || (activeGolem && activeGolem.attackSwing > 0.35)) ? 0.36 : 0.0;
-          const targetRad = inMelee ? (10.15 - centerZoom * 0.55 - actionPull) : 10.95;
-          const targetH = inMelee ? (2.42 + (1 - centerZoom) * 0.30 + Math.sin(camState.directorTime * 0.80) * 0.12) : 2.86;
+          let targetRad = inMelee ? (10.15 - centerZoom * 0.55 - actionPull) : 10.95;
+          let targetH = inMelee ? (2.42 + (1 - centerZoom) * 0.30 + Math.sin(camState.directorTime * 0.80) * 0.12) : 2.86;
+          let lookOffsetX = -0.78;
+          let lookY = 2.70;
 
-          camState.orbitRadius = THREE.MathUtils.lerp(camState.orbitRadius, targetRad, 1 - Math.exp(-3.6 * dt));
-          camState.orbitHeight = THREE.MathUtils.lerp(camState.orbitHeight, targetH, 1 - Math.exp(-3.6 * dt));
+          if (shortsState && shortsState.active && !shortsState.studioOpen) {
+            if (shortsState.camShot === 'HOOK_ZOOM') {
+              targetRad = 8.85;
+              targetH = 2.30;
+              ang = -0.26 + Math.sin(camState.directorTime * 0.55) * 0.10;
+              lookOffsetX = -0.45;
+              lookY = 2.85;
+            } else if (shortsState.camShot === 'TIGHT_BRAWL') {
+              targetRad = 8.45 - actionPull;
+              targetH = 2.12 + Math.sin(camState.directorTime * 1.1) * 0.12;
+              ang = -0.20 + Math.sin(camState.directorTime * 0.48) * 0.18;
+              lookOffsetX = -0.38;
+              lookY = 2.65;
+            } else if (shortsState.camShot === 'RAGE_LOW') {
+              targetRad = 9.25;
+              targetH = 1.82;
+              ang = -0.32 + Math.sin(camState.directorTime * 0.65) * 0.20;
+              lookOffsetX = -0.42;
+              lookY = 3.05;
+            } else if (shortsState.camShot === 'SLOWMO_ORBIT') {
+              targetRad = 7.15;
+              targetH = 2.10;
+              ang = -0.22 + Math.sin(camState.directorTime * 1.15) * 0.16;
+              lookOffsetX = 0.0;
+              lookY = 2.15;
+            }
+          }
 
-          const midX = focusGolemX * 0.46 + boss.x * 0.54;
-          const midZ = focusGolemZ * 0.46 + boss.z * 0.54;
-          _camGoalLook.set(midX - 0.78, 2.70, midZ);
+          camState.orbitAngle = ang;
+          camState.orbitRadius = THREE.MathUtils.lerp(camState.orbitRadius, targetRad, 1 - Math.exp(-4.2 * dt));
+          camState.orbitHeight = THREE.MathUtils.lerp(camState.orbitHeight, targetH, 1 - Math.exp(-4.2 * dt));
+
+          const koHeroFocus = !!(shortsState && shortsState.active && shortsState.koTriggered && activeGolem);
+          const midX = koHeroFocus ? activeGolem.x : (focusGolemX * 0.46 + boss.x * 0.54);
+          const midZ = koHeroFocus ? activeGolem.z : (focusGolemZ * 0.46 + boss.z * 0.54);
+          _camGoalLook.set(midX + lookOffsetX, lookY, midZ);
           _camGoalPos.set(
             midX + Math.sin(ang) * camState.orbitRadius,
             camState.orbitHeight,
@@ -4593,8 +5803,8 @@
       }
       ctx.globalAlpha = 1;
 
-      // 2. BIG, BOLD Boss Pixel Heart Wall ONLY (no name tag above head!)
-      if (bossObj) {
+      // 2. BIG, BOLD Boss Pixel Heart Wall ONLY (no name tag above head; hidden cleanly once Boss is KO'd!)
+      if (bossObj && bossObj.root && bossObj.root.visible && !boss.dying && boss.hp > 0) {
         const bAnchor = projectWorld(boss.x, boss.y + bossObj.height + 0.38, boss.z);
         if (bAnchor) {
           const cols = 14;
@@ -4680,6 +5890,156 @@
         ctx.restore();
       }
 
+      // 3d. Viral Shorts Mode 5-Stage Retention Tracker, MrBeast Captions & Slow-Mo Bars (100% hidden in Live Mode!)
+      if (shortsState.active && !shortsState.studioOpen) {
+        const ep = SHORTS_CATALOG[shortsState.currentIndex];
+
+        // Slow-motion Matrix Cinema Bars during 0.25x Boss KO Climax & Victory Outro!
+        if (shortsState.slowMoTimer > 0 || shortsState.koTriggered) {
+          const barH = shortsState.slowMoTimer > 0
+            ? Math.round(52 * Math.min(1, shortsState.slowMoTimer * 2.2))
+            : 40;
+          ctx.fillStyle = 'rgba(0,0,0,0.88)';
+          ctx.fillRect(0, 0, VP_W, barH);
+          ctx.fillRect(0, VP_H - barH, VP_W, barH);
+        }
+
+        // 5-Stage Evolution / Escalation Retention Tracker across top of 3D viewport!
+        if (ep && ep.stageLabels && ep.stageLabels.length === 5) {
+          ctx.save();
+          const pillW = 128;
+          const gap = 8;
+          const startX = Math.round((VP_W - (5 * pillW + 4 * gap)) * 0.5);
+          const by = (shortsState.slowMoTimer > 0 || shortsState.koTriggered) ? 54 : 18;
+          for (let s = 0; s < 5; s++) {
+            const bx = startX + s * (pillW + gap);
+            const isCur = s === shortsState.stageIndex && !shortsState.koTriggered;
+            const isDone = s < shortsState.stageIndex || shortsState.koTriggered;
+            const isLocked = s > shortsState.stageIndex && !shortsState.koTriggered;
+            ctx.fillStyle = isCur
+              ? '#ffd21c'
+              : (isDone ? (s < 4 && !shortsState.koTriggered ? 'rgba(136, 18, 34, 0.92)' : 'rgba(16, 172, 76, 0.94)') : 'rgba(12, 16, 30, 0.86)');
+            ctx.strokeStyle = isCur ? '#ffffff' : (isDone && s < 4 && !shortsState.koTriggered ? 'rgba(255,110,130,0.75)' : 'rgba(255,255,255,0.42)');
+            ctx.lineWidth = isCur ? 3.5 : 1.8;
+            ctx.beginPath();
+            ctx.roundRect(bx, by, pillW, 38, 10);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.font = '900 15px "Arial Black", Impact, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = isCur ? '#120d00' : '#ffffff';
+            const cleanLbl = ep.stageLabels[s].replace(/^#\d\s*/, '');
+            const lbl = (isDone && s < 4 && !shortsState.koTriggered)
+              ? ('✖ ' + cleanLbl)
+              : (isLocked && s === 4 ? '🔒 #5 ???' : ep.stageLabels[s]);
+            ctx.fillText(lbl, bx + pillW * 0.5, by + 20, pillW - 12);
+          }
+          ctx.restore();
+        }
+
+        // Giant Viral K.O. Victory Stamp during Boss KO Celebration!
+        if (shortsState.koTriggered) {
+          const koPop = shortsState.koHoldTimer < 0.30
+            ? (0.45 + Math.sin((shortsState.koHoldTimer / 0.30) * Math.PI * 0.72) * 0.72)
+            : (1.0 + Math.sin(shortsState.koHoldTimer * 5.2) * 0.035);
+          ctx.save();
+          ctx.translate(VP_W * 0.5, 178);
+          ctx.scale(koPop, koPop);
+          ctx.font = '900 84px Impact, "Arial Black", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = 14;
+          ctx.strokeStyle = '#000000';
+          ctx.strokeText('K.O.!! 💥', 0, 0);
+          const koGrad = ctx.createLinearGradient(0, -40, 0, 40);
+          koGrad.addColorStop(0, '#fff799');
+          koGrad.addColorStop(0.5, '#ffd21c');
+          koGrad.addColorStop(1, '#ff6b00');
+          ctx.fillStyle = koGrad;
+          ctx.fillText('K.O.!! 💥', 0, 0);
+          ctx.restore();
+        }
+
+        // Who Wins? Comment Engagement Poll Bar (for VS format)
+        if (ep && ep.format === 'vs' && !shortsState.koTriggered) {
+          ctx.save();
+          const py = VP_H - 96;
+          ctx.fillStyle = 'rgba(10, 12, 24, 0.90)';
+          ctx.strokeStyle = '#ffd21c';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.roundRect(108, py, 504, 46, 14);
+          ctx.fill();
+          ctx.stroke();
+          ctx.font = '900 22px "Arial Black", Impact, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = '#05ffa1';
+          ctx.fillText('👍 LIKE = GOLEM', 238, py + 24);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText('|', 360, py + 23);
+          ctx.fillStyle = '#ff4268';
+          ctx.fillText('SUB = BOSS 💀', 484, py + 24);
+          ctx.restore();
+        }
+
+        // MrBeast / Hormozi Viral Kinetic Storyteller Captions (Lower-Center Sweet Spot — NEVER blocks Boss face!)
+        if (shortsState.captionText) {
+          const pop = shortsState.captionAge < 0.22
+            ? (0.62 + Math.sin((shortsState.captionAge / 0.22) * Math.PI * 0.72) * 0.48)
+            : 1.0;
+          const capY = (ep && ep.format === 'vs' && !shortsState.koTriggered)
+            ? (VP_H - 154)
+            : (shortsState.koTriggered ? (VP_H - 134) : (VP_H - 122));
+          ctx.save();
+          ctx.translate(VP_W * 0.5, capY);
+          ctx.scale(pop, pop);
+          ctx.font = '900 32px Impact, "Arial Black", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          const textStr = shortsState.captionText;
+          // Measure text + generous symmetrical padding FIRST, then scale pill+text together so text NEVER overflows!
+          const rawW = ctx.measureText(textStr).width;
+          const boxW = rawW + 64;
+          const fitScale = boxW > 684 ? (684 / boxW) : 1.0;
+          ctx.scale(fitScale, fitScale);
+          ctx.fillStyle = 'rgba(8, 10, 22, 0.88)';
+          ctx.strokeStyle = shortsState.captionColor;
+          ctx.lineWidth = 4.5;
+          ctx.beginPath();
+          ctx.roundRect(-boxW * 0.5, -32, boxW, 64, 16);
+          ctx.fill();
+          ctx.stroke();
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = 8;
+          ctx.strokeStyle = '#000000';
+          ctx.strokeText(textStr, 0, 2);
+          ctx.fillStyle = shortsState.captionColor;
+          ctx.fillText(textStr, 0, 2);
+          ctx.restore();
+        }
+
+        // Clean Auto-Next Transition Swipe between Shorts (when AUTO 1->50 is ON)
+        if (shortsState.transitionTimer > 0) {
+          const nextNum = ((shortsState.currentIndex + 1) % SHORTS_CATALOG.length) + 1;
+          ctx.save();
+          ctx.fillStyle = 'rgba(6, 8, 18, 0.94)';
+          ctx.fillRect(0, 0, VP_W, VP_H);
+          ctx.font = '900 56px Impact, "Arial Black", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = '#ffd21c';
+          ctx.fillText('SHORT #' + String(nextNum).padStart(2, '0') + ' / 50', VP_W * 0.5, VP_H * 0.45);
+          ctx.font = '900 30px "Arial Black", sans-serif';
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(SHORTS_CATALOG[nextNum - 1].topHook1, VP_W * 0.5, VP_H * 0.53);
+          ctx.restore();
+        }
+      }
+
       // 5. Center Crosshair ("+")
       const cx = VP_W * 0.5;
       const cy = VP_H * 0.5;
@@ -4745,6 +6105,13 @@
       renderer.clearDepth();
       renderer.render(handScene, handCamera);
       renderOverlay();
+      if (shortsState.recording && recCtx) {
+        recCtx.fillStyle = '#000000';
+        recCtx.fillRect(0, 0, STAGE_W, STAGE_H);
+        recCtx.drawImage(glCanvas, 0, 138, VP_W, VP_H);
+        recCtx.drawImage(hudCanvas, 0, 138, VP_W, VP_H);
+        recCtx.drawImage(bannerCanvas, 0, 26, 720, 150);
+      }
     }
 
     function afterDraw(cb) {
@@ -4802,10 +6169,29 @@
       renderFrame();
     };
 
+    window.__openShortsStudio = function () {
+      openShortsStudio(true);
+      renderFrame();
+    };
+
+    window.__playShort = function (num) {
+      startViralShort((num || 1) - 1, false);
+      renderFrame();
+    };
+
+    window.__exitShortsMode = function () {
+      exitShortsModeToLive();
+      renderFrame();
+    };
+
     window.__getState = function () {
       return {
         phase,
         povMode,
+        shortsActive: shortsState.active,
+        shortsStudioOpen: shortsState.studioOpen,
+        shortsCount: SHORTS_CATALOG.length,
+        currentShortId: shortsState.active ? SHORTS_CATALOG[shortsState.currentIndex].id : null,
         totalGolemTypes: GOLEM_CATALOG.length,
         totalBossTypes: BOSS_TYPES.length,
         round: currentRoundIndex,
